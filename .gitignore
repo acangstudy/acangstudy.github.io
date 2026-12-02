@@ -1,0 +1,15 @@
+.DS_Store
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.zip
+*.rar
+*.7z
+*.heic
+*.jpg
+*.jpeg
+*.env*
+*.key
+*.pem

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12月 Qクラス 全能互动刷题系统</title>
+  <style>
+    :root {
+      --bg: #faf8f5; --surface: #fff; --alt: #f3efe8; --border: #e3ddd2;
+      --text: #1f2937; --muted: #5b6472; --indigo: #1e3a5f; --indigo-l: #eef3f9;
+      --red: #d94f3d; --red-l: #fdf0ee; --green: #2e7d5b; --green-l: #edf7f2;
+      --amber: #b45309; --amber-l: #fef6e7;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: "Hiragino Sans","PingFang SC","Noto Sans JP","Microsoft YaHei",sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    body.hide-furi rt { visibility: hidden; }
+    rt { font-size: 0.62em; color: var(--muted); }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .topbar-in { max-width: 980px; margin: 0 auto; padding: 12px 16px 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar h1 { margin: 0; font-size: 1.12rem; color: var(--indigo); }
+    .nav { max-width: 980px; margin: 0 auto; padding: 0 16px 10px; display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .nav button { border: 1px solid var(--border); background: var(--bg); padding: 8px 13px; border-radius: 9px; font-weight: 600; cursor: pointer; white-space: nowrap; min-height: 44px; touch-action: manipulation; }
+    .nav button.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .wrap { max-width: 980px; margin: 16px auto 50px; padding: 0 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .btn { border: 1px solid transparent; border-radius: 9px; padding: 8px 14px; font-weight: 600; cursor: pointer; min-height: 44px; touch-action: manipulation; }
+    .btn-primary { background: var(--indigo); color: #fff; }
+    .btn-outline { background: #fff; color: var(--indigo); border-color: var(--indigo); }
+    .btn-outline.active { background: var(--indigo); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--indigo-l); color: var(--indigo); }
+    .tag-red { background: var(--red-l); color: var(--red); }
+    .tag-green { background: var(--green-l); color: var(--green); }
+    .task-row { display: flex; gap: 8px; align-items: flex-start; padding: 7px 0; border-top: 1px dashed var(--border); }
+    .task-row input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--green); }
+    .task-row.done label { text-decoration: line-through; color: var(--muted); }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+    .opt-btn { background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; text-align: left; min-height: 44px; }
+    .opt-btn.ok { border-color: var(--green); background: var(--green-l); color: var(--green); }
+    .opt-btn.err { border-color: var(--red); background: var(--red-l); color: var(--red); }
+    .fb { margin-top: 12px; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
+    .fb.ok { border-color: var(--green); background: var(--green-l); }
+    .fb.err { border-color: var(--red); background: var(--red-l); }
+    .flash { background: var(--bg); border: 2px solid var(--border); border-radius: 14px; padding: 24px 18px; text-align: center; cursor: pointer; min-height: 200px; }
+    .hidden { display: none !important; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill { border: 1px solid var(--border); background: var(--bg); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; min-height: 38px; }
+    .pill.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div>
+        <h1>12月 Qクラス 全能互动刷题系统</h1>
+        <div style="font-size:0.82rem;color:var(--muted);">20天逐日打卡 · 汉字双向闯关 · L19-22闪卡 · 40题模拟</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="tag tag-green" id="progPill">打卡 0%</span>
+        <button class="btn btn-outline" id="furiBtn" type="button">假名：开</button>
+      </div>
+    </div>
+    <nav class="nav" id="mainNav">
+      <button class="active" data-t="plan" type="button">1. 20天逐日打卡</button>
+      <button data-t="kanji" type="button">2. 汉字 L11-20 闯关</button>
+      <button data-t="vocab" type="button">3. L19-22 单词闪卡</button>
+      <button data-t="quiz" type="button">4. 40题全真模拟</button>
+      <button data-t="essay" type="button">5. 作文模板 &amp; 20金句</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel active" id="p-plan"></section>
+    <section class="panel" id="p-kanji"></section>
+    <section class="panel" id="p-vocab"></section>
+    <section class="panel" id="p-quiz"></section>
+    <section class="panel" id="p-essay"></section>
+  </main>
+
+  <script>
+window.Q_PLAN_DATA = {
+  exams: [
+    { id: "e1", date: "12/03 (木)", name: "漢字 L11～15", type: "汉字读写", book: "02号手册", strategy: "先背48个高频汉字的读音与中日字形差异，考前做一遍看假名写汉字。" },
+    { id: "e2", date: "12/04 (金)", name: "L17～19 单元大考", type: "红字重点语法", book: "01号手册", strategy: "用3秒判动词分类+8大伪装者打底，死盯ない形/辞书形/た形触发词秒杀填空。" },
+    { id: "e3", date: "12/09 (水)", name: "L19.20 ことば", type: "单词小测", book: "03号手册", strategy: "死磕L19与L20约43个高频词，重点抓片假名长音、动词自他及固定搭配。" },
+    { id: "e4", date: "12/15 (火)", name: "L21.22 ことば", type: "单词小测", book: "03号手册", strategy: "重点突破L22穿戴5动词（着/はき/かぶり/かけ/し）与L21社会日常词。" },
+    { id: "e5", date: "12/17 (木)", name: "L20～22 单元大考", type: "红字重点语法", book: "03号手册", strategy: "核心是普通形四态转换、と思います加だ陷阱、连体修饰主语用が。" },
+    { id: "e6", date: "12/18 (金)", name: "作文テスト", type: "手写作文", book: "04号手册", strategy: "提前背熟2篇万能骨架范文+10句加分金句，考场直接套词凑足300字。" },
+    { id: "e7", date: "12/21 (月)", name: "漢字 L16～20", type: "汉字读写", book: "02号手册", strategy: "重点攻克交通场所（駅/図/銀）与身体医疗（薬/病/体）48个核心汉字。" }
+  ],
+
+  dailyPlan: [
+    {
+      day: "12/02 (水) · 今天", tag: "Day 1 · 急救明天汉字+后天大考", hours: "2.5～3h",
+      blocks: [
+        { id: "p02-1", time: "50分钟", text: "【圆圆标日 L15】按顺序看1集标日第15课（现在进行时），保持视频底子不断档。" },
+        { id: "p02-2", time: "60分钟", text: "【明天救命：漢字 L11～15】看《02号手册》Part A 速背48个汉字，重点盯红字中日字形差，做完看假名写汉字自测。" },
+        { id: "p02-3", time: "50分钟", text: "【后天预热：L17～19】看《01号手册》动词3秒分类法+8大二类伪装者，拿下L17ない形（い→わ+ない、あります→ない）。" }
+      ]
+    },
+    {
+      day: "12/03 (木)", tag: "Day 2 · 考漢字L11-15 + 死磕L17-19大考", hours: "3h",
+      blocks: [
+        { id: "p03-1", time: "20分钟", text: "【早读急救】考前再过一遍昨天《02号手册》L11-15 错过的汉字手写。" },
+        { id: "p03-2", time: "45分钟", text: "【圆圆标日 L16】看1集标日第16课（形容词中顿与连词）。" },
+        { id: "p03-3", time: "100分钟", text: "【全力冲刺明天 L17～19 大考】吃透《01号手册》L18辞书形+L19た形/たり/くなります・になります，刷完20道L17-19模拟题并清零错题。" }
+      ]
+    },
+    {
+      day: "12/04 (金)", tag: "Day 3 · 考L17-19大考 + 启动L1-16补漏", hours: "2.5h",
+      blocks: [
+        { id: "p04-1", time: "20分钟", text: "【考前扫盲】进考场前5分钟再扫一眼《01号手册》触发词秒杀表与三大雷区。" },
+        { id: "p04-2", time: "45分钟", text: "【圆圆标日 L17】看1集标日第17课（たい/てほしい）。" },
+        { id: "p04-3", time: "75分钟", text: "【旧债补漏①】学《01号手册》L1-16底层补漏：片假名长音/浊音坑 + 助词十大金刚（は/が/を/に/で/へ）。" }
+      ]
+    },
+    {
+      day: "12/05 (土) · 周末", tag: "Day 4 · 周末补牢L1-16 + 开启L19单词", hours: "4h",
+      blocks: [
+        { id: "p05-1", time: "60分钟", text: "【圆圆标日 L18】看1集标日第18课（なります/します），复习昨天片假名与助词。" },
+        { id: "p05-2", time: "90分钟", text: "【旧债补漏②】吃透《01号手册》数字/日期/星期/量词急救卡 + い形/な形全变形表（否定、过去、中顿くて/で）。" },
+        { id: "p05-3", time: "90分钟", text: "【12/9 单词预备】用《03号手册》或互动闪卡背熟 L19 全部22个必考单词，绑定例句读熟。" }
+      ]
+    },
+    {
+      day: "12/06 (日) · 周末", tag: "Day 5 · 攻克L20普通形 + L20单词", hours: "4h",
+      blocks: [
+        { id: "p06-1", time: "60分钟", text: "【圆圆标日 L19】看标日第19课（正好对应大家的日语L17ない形！顺手完美复盘）。" },
+        { id: "p06-2", time: "90分钟", text: "【核心底座：L20普通形】学《03号手册》L20普通形转换总表（动词/い形/な形/名词的现在肯定/否定/过去/过去否定）。" },
+        { id: "p06-3", time: "90分钟", text: "【12/9 单词冲刺】背熟 L20 全部21个高频词，在互动闪卡里把 L19+L20 刷到全部掌握。" }
+      ]
+    },
+    {
+      day: "12/07 (月)", tag: "Day 6 · L19.20单词强化 + L20普通形练习", hours: "2.5h",
+      blocks: [
+        { id: "p07-1", time: "45分钟", text: "【圆圆标日 L20】看标日第20课（对应大家的日语L18辞书形！再次巩固）。" },
+        { id: "p07-2", time: "60分钟", text: "【L19.20 ことば默写】盖住中文/假名，在《03号手册》把43个词过两遍，标出记不住的词。" },
+        { id: "p07-3", time: "50分钟", text: "【L20会话应用】练习敬体句改普通形（ました→た形，ませんでした→なかった，でした→だった）。" }
+      ]
+    },
+    {
+      day: "12/08 (火)", tag: "Day 7 · 明天考L19.20单词终极过筛", hours: "2.5h",
+      blocks: [
+        { id: "p08-1", time: "45分钟", text: "【圆圆标日 L21】看标日第21课（对应大家的日语L19た形，彻底打通！）。" },
+        { id: "p08-2", time: "70分钟", text: "【明天考前突击】只刷 L19.20 未掌握词汇，重点盯「要ります/調べます/修理します/僕/君/いろいろ」。" },
+        { id: "p08-3", time: "40分钟", text: "【L21预习】看一眼《03号手册》L21「～と思います / ～と言いました」。" }
+      ]
+    },
+    {
+      day: "12/09 (水)", tag: "Day 8 · 考L19.20单词 + 攻克L21语法", hours: "2.5h",
+      blocks: [
+        { id: "p09-1", time: "20分钟", text: "【考前早读】最后扫一遍昨天标红的 L19.20 易错词。" },
+        { id: "p09-2", time: "60分钟", text: "【圆圆标日 L22】看标日第22课（对应大家的日语L20普通形！视频正式接上语校新课！）。" },
+        { id: "p09-3", time: "70分钟", text: "【L21核心语法】吃透《03号手册》「普通形＋と思います（な形/名词要加だ！）」「～と言いました」「でしょう？」。" }
+      ]
+    },
+    {
+      day: "12/10 (木)", tag: "Day 9 · L21巩固 + 开启L22连体修饰", hours: "2.5h",
+      blocks: [
+        { id: "p10-1", time: "45分钟", text: "【圆圆标日 L23】看标日第23课，顺手复习前一天内容。" },
+        { id: "p10-2", time: "60分钟", text: "【L22核心语法】学《03号手册》动词/普通形修饰名词（连体修饰），牢记「从句主语用が不用は」「な形+な+名词」。" },
+        { id: "p10-3", time: "50分钟", text: "【12/15 单词预备】开始背 L21 高频21词。" }
+      ]
+    },
+    {
+      day: "12/11 (金)", tag: "Day 10 · 穿戴动词5兄弟 + 背L22单词", hours: "2.5h",
+      blocks: [
+        { id: "p11-1", time: "50分钟", text: "【圆圆标日 L24】看标日第24课（对应大家的日语L21 と思います！双线正式合龙！）。" },
+        { id: "p11-2", time: "60分钟", text: "【L22难点突破】背熟穿戴5动词（着ます/はきます/かぶります/かけます/します），做互动题库L20-22前10题。" },
+        { id: "p11-3", time: "50分钟", text: "【12/15 单词预备】背 L22 高频21词，重点区分穿戴动词搭配的身体部位与衣物。" }
+      ]
+    },
+    {
+      day: "12/12 (土) · 周末", tag: "Day 11 · L21.22单词强化 + 预热汉字L16-20", hours: "4h",
+      blocks: [
+        { id: "p12-1", time: "60分钟", text: "【圆圆标日 L25】看标日第25课（对应大家的日语L22连体修饰！视频进度彻底追平语校！）。" },
+        { id: "p12-2", time: "90分钟", text: "【L21.22 ことば首轮大扫荡】刷完互动闪卡 L21+L22 共42词，记不住的标星反复刷。" },
+        { id: "p12-3", time: "90分钟", text: "【预热 12/21 汉字】先背《02号手册》Part B 汉字 L16～20 前24个（身体、交通、场所）。" }
+      ]
+    },
+    {
+      day: "12/13 (日) · 周末", tag: "Day 12 · L20-22全真模拟 + 汉字L16-20后半", hours: "4h",
+      blocks: [
+        { id: "p13-1", time: "90分钟", text: "【L20～22 模拟实战】在互动题库或《03号手册》刷完 L20-22 全部20道选择题，逐题核对解析。" },
+        { id: "p13-2", time: "90分钟", text: "【预热 12/21 汉字】背《02号手册》Part B 汉字 L16～20 后24个，做第一轮看汉字写假名。" },
+        { id: "p13-3", time: "60分钟", text: "【L21.22 单词复盘】再过一遍昨天标星未掌握的单词。" }
+      ]
+    },
+    {
+      day: "12/14 (月)", tag: "Day 13 · 冲刺明天 L21.22 ことば", hours: "2.5h",
+      blocks: [
+        { id: "p14-1", time: "80分钟", text: "【明天考前突击】把 L21.22 全部42个单词默写两遍，重点盯「役に立ちます/足りません/約束/意見/家賃/生け花」。" },
+        { id: "p14-2", time: "50分钟", text: "【L20-22 错题复盘】重刷昨天 L20-22 做错的语法题。" },
+        { id: "p14-3", time: "30分钟", text: "【作文提前挑题】浏览《04号手册》4篇范文，选定2篇自己最顺手的准备套写。" }
+      ]
+    },
+    {
+      day: "12/15 (火)", tag: "Day 14 · 考L21.22单词 + 全力转战L20-22大考", hours: "3h",
+      blocks: [
+        { id: "p15-1", time: "20分钟", text: "【考前早读】再扫一遍 L21.22 易错词。" },
+        { id: "p15-2", time: "100分钟", text: "【L20～22 大考第一轮冲刺】重点过「普通形现在肯定名词/な形+だ+と思います」「は→が替换」「连体修饰接续」。" },
+        { id: "p15-3", time: "60分钟", text: "【专项刷题】再刷一遍《03号手册》20道模拟题，确保正确率85%以上。" }
+      ]
+    },
+    {
+      day: "12/16 (水)", tag: "Day 15 · 明天L20-22红字大考终极冲刺", hours: "3h",
+      blocks: [
+        { id: "p16-1", time: "90分钟", text: "【L20～22 终极清零】重做所有错题 + 默写普通形转换表（特别是 いい→よかった/よくなかった，来ます→こない/きた/こなかった）。" },
+        { id: "p16-2", time: "60分钟", text: "【综合串联】把 L17～L22 所有语法触发词放一起对比一遍，防止考场上和 L17-19 混了。" },
+        { id: "p16-3", time: "30分钟", text: "【作文热身】读熟《04号手册》20句万能加分金句。" }
+      ]
+    },
+    {
+      day: "12/17 (木)", tag: "Day 16 · 考L20-22大考 + 冲刺明天作文", hours: "2.5～3h",
+      blocks: [
+        { id: "p17-1", time: "20分钟", text: "【考前扫盲】进考场前再看一眼「普通形+と思います/と言いました」与「穿戴5动词」。" },
+        { id: "p17-2", time: "120分钟", text: "【全力冲刺明天作文テスト】背熟《04号手册》2篇核心模板范文（日本生活+周末/爱好），拿草稿纸手写练一遍300字（注意原稿纸格式与だ/である或です/ます统一）。" }
+      ]
+    },
+    {
+      day: "12/18 (金)", tag: "Day 17 · 考作文 + 启动最后一场汉字冲刺", hours: "2.5h",
+      blocks: [
+        { id: "p18-1", time: "20分钟", text: "【考前背骨架】把开头句、转折句、结尾感想句默念一遍，上考场直接套用。" },
+        { id: "p18-2", time: "120分钟", text: "【汉字 L16～20 全面启动】完整过一遍《02号手册》Part B 全部48个汉字，做第一轮双向自测。" }
+      ]
+    },
+    {
+      day: "12/19 (土) · 周末", tag: "Day 18 · 汉字L16-20两轮默写扫荡", hours: "4h",
+      blocks: [
+        { id: "p19-1", time: "120分钟", text: "【汉字 L16～20 默写】完整做一遍《02号手册》Part B 看汉字写假名25题 + 看假名写汉字25题，错字抄写5遍。" },
+        { id: "p19-2", time: "90分钟", text: "【全月总复盘】用互动刷题器重刷错题本里的汉字和语法题，巩固寒假前的全部基础。" }
+      ]
+    },
+    {
+      day: "12/20 (日) · 周末", tag: "Day 19 · 明天收官考最后过筛", hours: "3～4h",
+      blocks: [
+        { id: "p20-1", time: "120分钟", text: "【汉字 L16～20 终极二轮】只默写昨天做错的字和中日字形差异字（如 薬/駅/図/銀/漢/転/写/真），确保100%过关。" },
+        { id: "p20-2", time: "60分钟", text: "【L1～L22 知识树总览】把全月学过的助词、形容词、动词四形+普通形串着默想一遍。" }
+      ]
+    },
+    {
+      day: "12/21 (月)", tag: "Day 20 · 考漢字L16-20 完美收官！", hours: "1h",
+      blocks: [
+        { id: "p21-1", time: "30分钟", text: "【考前早读】最后扫一遍《02号手册》L16-20 易错汉字表，自信进考场！" },
+        { id: "p21-2", time: "—", text: "【收官庆祝】考完就是 12/22 运动会和 12/23 寒假，12月全部7场硬仗顺利通关！" }
+      ]
+    }
+  ],
+
+  // 汉字 L11-15（48个核心高频汉字）
+  kanjiL11_15: [
+    { id: "k11_01", kanji: "一つ", reading: "ひとつ", meaning: "一个", group: "数量时间", tip: "和数词「一(いち)」区分，单独数东西读 ひとつ。" },
+    { id: "k11_02", kanji: "二つ", reading: "ふたつ", meaning: "两个", group: "数量时间", tip: "特殊训读：ふたつ。" },
+    { id: "k11_03", kanji: "三人", reading: "さんにん", meaning: "三个人", group: "数量时间", tip: "1人ひとり、2人ふたり、3人开始读 さんにん！" },
+    { id: "k11_04", kanji: "時間", reading: "じかん", meaning: "时间；小时", group: "数量时间", tip: "「間」注意里面是「日」，不是「月」。" },
+    { id: "k11_05", kanji: "週間", reading: "しゅうかん", meaning: "星期（时长）", group: "数量时间", tip: "「週」是走之旁，别写成「周」。" },
+    { id: "k11_06", kanji: "半年", reading: "はんとし", meaning: "半年", group: "数量时间", tip: "注意读音是 はんとし（也可作 はんねん，初级多考はんとし）。" },
+    { id: "k11_07", kanji: "全部", reading: "ぜんぶ", meaning: "全部", group: "数量时间", tip: "「全」人字头下是「王」。" },
+    { id: "k11_08", kanji: "家族", reading: "かぞく", meaning: "家人、家族", group: "人际称谓", tip: "「族」右边是「矢」，别少写一撇。" },
+    { id: "k11_09", kanji: "両親", reading: "りょうしん", meaning: "父母、双亲", group: "人际称谓", tip: "「両」中日写法不同！日文是一横+门+入/山形；「親」左边立+木+右见。" },
+    { id: "k11_10", kanji: "兄弟", reading: "きょうだい", meaning: "兄弟姐妹", group: "人际称谓", tip: "注意浊音 だ，长音 きょう。" },
+    { id: "k11_11", kanji: "姉", reading: "あね", meaning: "姐姐（谦称）", group: "人际称谓", tip: "「姉」右边是「市」，别写成中文「姊」。" },
+    { id: "k11_12", kanji: "妹", reading: "いもうと", meaning: "妹妹（谦称）", group: "人际称谓", tip: "长音 いもうと，别漏掉 う。" },
+    { id: "k11_13", kanji: "子供", reading: "こども", meaning: "孩子", group: "人际称谓", tip: "「供」读 ども（浊音）。" },
+    { id: "k11_14", kanji: "外国", reading: "がいこく", meaning: "外国", group: "场所自然", tip: "「国」里面是「玉」，不是中文简体「玉」少点或繁体「國」。" },
+    { id: "k11_15", kanji: "学校", reading: "がっこう", meaning: "学校", group: "场所自然", tip: "有促音 っ 和长音 う：がっこう。" },
+    { id: "k11_16", kanji: "会社", reading: "かいしゃ", meaning: "公司", group: "场所自然", tip: "「社」左边是示字旁「礻」（两点或一点注意日文标准是一点）。" },
+    { id: "k11_17", kanji: "春", reading: "はる", meaning: "春天", group: "季节天气", tip: "三横+人+日。" },
+    { id: "k11_18", kanji: "夏", reading: "なつ", meaning: "夏天", group: "季节天气", tip: "一横+自+夊。" },
+    { id: "k11_19", kanji: "秋", reading: "あき", meaning: "秋天", group: "季节天气", tip: "禾+火。" },
+    { id: "k11_20", kanji: "冬", reading: "ふゆ", meaning: "冬天", group: "季节天气", tip: "夂+两点。" },
+    { id: "k11_21", kanji: "天気", reading: "てんき", meaning: "天气", group: "季节天气", tip: "「気」里面是「メ」，不是中文的「气」！超爱扣分。" },
+    { id: "k11_22", kanji: "雨", reading: "あめ", meaning: "雨", group: "季节天气", tip: "「雨が降ります（下雨）」。" },
+    { id: "k11_23", kanji: "雪", reading: "ゆき", meaning: "雪", group: "季节天气", tip: "雨字头+ヨ。" },
+    { id: "k11_24", kanji: "空", reading: "そら", meaning: "天空", group: "季节天气", tip: "穴宝盖+工。" },
+    { id: "k11_25", kanji: "海", reading: "うみ", meaning: "大海", group: "场所自然", tip: "「毎」日文写法中间是一竖贯穿，别写错。" },
+    { id: "k11_26", kanji: "山", reading: "やま", meaning: "山", group: "场所自然", tip: "「山に登ります」。" },
+    { id: "k11_27", kanji: "川", reading: "かわ", meaning: "河流", group: "场所自然", tip: "三笔顺写。" },
+    { id: "k11_28", kanji: "花", reading: "はな", meaning: "花", group: "场所自然", tip: "草字头+化。" },
+    { id: "k11_29", kanji: "近い", reading: "ちかい", meaning: "近的", group: "形容词", tip: "走之旁+斤。" },
+    { id: "k11_30", kanji: "遠い", reading: "とおい", meaning: "远的", group: "形容词", tip: "双「お」长音：とおい，别写成 とうい！" },
+    { id: "k11_31", kanji: "速い", reading: "はやい", meaning: "快的（速度）", group: "形容词", tip: "速度用「速い」，时间早用「早い」。" },
+    { id: "k11_32", kanji: "遅い", reading: "おそい", meaning: "慢的；晚的", group: "形容词", tip: "「遅」里面是「羊」字变体，注意日文写法是 辶+尸+牛/羊。" },
+    { id: "k11_33", kanji: "多い", reading: "おおい", meaning: "多的", group: "形容词", tip: "双「お」长音：おおい！" },
+    { id: "k11_34", kanji: "少ない", reading: "すくない", meaning: "少的", group: "形容词", tip: "注意送假名是「ない」一起。" },
+    { id: "k11_35", kanji: "広い", reading: "ひろい", meaning: "宽广的", group: "形容词", tip: "「広」日文是广+ム，不是中文繁体「廣」。" },
+    { id: "k11_36", kanji: "狭い", reading: "せまい", meaning: "狭窄的", group: "形容词", tip: "反犬旁+夹（日文夹字里面是两撇点还是两点：夹/挟注意写法）。" },
+    { id: "k11_37", kanji: "強い", reading: "つよい", meaning: "强的", group: "形容词", tip: "弓+虽（日文口下是虫）。" },
+    { id: "k11_38", kanji: "弱い", reading: "よわい", meaning: "弱的", group: "形容词", tip: "两个「弓+两点」。" },
+    { id: "k11_39", kanji: "帰ります", reading: "かえります", meaning: "回家、回去", group: "高频动词", tip: "「帰」左边两笔（竖撇+竖），右边「彐+冖+巾」，别写成中文「归」！正宗一类动词。" },
+    { id: "k11_40", kanji: "送ります", reading: "おくります", meaning: "寄、送", group: "高频动词", tip: "「送」里面是「关」还是「天」：一点一撇一横+天（関/送注意）。" },
+    { id: "k11_41", kanji: "買います", reading: "かいます", meaning: "买", group: "高频动词", tip: "「買」上面是横目「罒」，下面是「貝」。" },
+    { id: "k11_42", kanji: "売ります", reading: "うります", meaning: "卖", group: "高频动词", tip: "「売」上面是「士」（上长下短）+秃宝盖+几，别写成中文「卖」！" },
+    { id: "k11_43", kanji: "待ちます", reading: "まちます", meaning: "等待", group: "高频动词", tip: "双人旁+寺。" },
+    { id: "k11_44", kanji: "持ちます", reading: "もちます", meaning: "拿、持有", group: "高频动词", tip: "提手旁+寺；「持っています」表拥有。" },
+    { id: "k11_45", kanji: "使います", reading: "つかいます", meaning: "使用", group: "高频动词", tip: "单人旁+吏。" },
+    { id: "k11_46", kanji: "作ります", reading: "つくります", meaning: "制作、做", group: "高频动词", tip: "单人旁+乍。" },
+    { id: "k11_47", kanji: "仕事", reading: "しごと", meaning: "工作", group: "高频名词", tip: "「事」读 ごと（浊音）。" },
+    { id: "k11_48", kanji: "写真", reading: "しゃしん", meaning: "照片", group: "高频名词", tip: "「写」日文秃宝盖+与；「真」里面三横且下面是「八」，不是中文「真」！" }
+  ],
+
+  // 汉字 L16-20（48个核心高频汉字）
+  kanjiL16_20: [
+    { id: "k16_01", kanji: "体", reading: "からだ", meaning: "身体", group: "身体医疗", tip: "「体」单人旁+本。" },
+    { id: "k16_02", kanji: "頭", reading: "あたま", meaning: "头", group: "身体医疗", tip: "豆+頁。" },
+    { id: "k16_03", kanji: "顔", reading: "かお", meaning: "脸", group: "身体医疗", tip: "「顔」注意左边是彦（文+厂+彡），右边頁。" },
+    { id: "k16_04", kanji: "目", reading: "め", meaning: "眼睛", group: "身体医疗", tip: "「目にいい」对眼睛好。" },
+    { id: "k16_05", kanji: "耳", reading: "みみ", meaning: "耳朵", group: "身体医疗", tip: "别和「目」混了。" },
+    { id: "k16_06", kanji: "口", reading: "くち", meaning: "嘴；入口", group: "身体医疗", tip: "「入口（いりぐち）」「出口（でぐち）」。" },
+    { id: "k16_07", kanji: "手", reading: "て", meaning: "手", group: "身体医疗", tip: "「手紙（てがみ）」「上手（じょうず）」。" },
+    { id: "k16_08", kanji: "足", reading: "あし", meaning: "脚、腿", group: "身体医疗", tip: "动词「足ります（足够）」也是这个字。" },
+    { id: "k16_09", kanji: "病院", reading: "びょういん", meaning: "医院", group: "身体医疗", tip: "长音 びょう，注意「病」里面是「丙」。" },
+    { id: "k16_10", kanji: "病気", reading: "びょうき", meaning: "生病", group: "身体医疗", tip: "「気」里面是「メ」。" },
+    { id: "k16_11", kanji: "薬", reading: "くすり", meaning: "药", group: "身体医疗", tip: "「薬」草字头+楽（白+幺幺+木），别写成中文「药」！「薬を飲みます（吃药）」。" },
+    { id: "k16_12", kanji: "痛い", reading: "いたい", meaning: "疼、痛", group: "身体医疗", tip: "病字旁+甬。" },
+    { id: "k16_13", kanji: "駅", reading: "えき", meaning: "车站", group: "交通场所", tip: "「駅」左边是「馬」，右边是「尺」，别写成中文「驿」！。" },
+    { id: "k16_14", kanji: "電車", reading: "でんしゃ", meaning: "电车", group: "交通场所", tip: "「電」日文雨字头+田+乚。" },
+    { id: "k16_15", kanji: "自転車", reading: "じてんしゃ", meaning: "自行车", group: "交通场所", tip: "「転」左边車，右边「云」，别写成中文「转」！。" },
+    { id: "k16_16", kanji: "飛行機", reading: "ひこうき", meaning: "飞机", group: "交通场所", tip: "「飛」日文写法注意中间是「升」字变形。" },
+    { id: "k16_17", kanji: "図書館", reading: "としょかん", meaning: "图书馆", group: "交通场所", tip: "「図」国字框里是「ツ+一+メ」，不是中文「图」！。" },
+    { id: "k16_18", kanji: "銀行", reading: "ぎんこう", meaning: "银行", group: "交通场所", tip: "「銀」左边金字旁，右边艮。" },
+    { id: "k16_19", kanji: "郵便局", reading: "ゆうびんきょく", meaning: "邮局", group: "交通场所", tip: "「郵」左边垂+右耳刀；「便」单人旁+更。" },
+    { id: "k16_20", kanji: "店", reading: "みせ", meaning: "商店", group: "交通场所", tip: "广+占。" },
+    { id: "k16_21", kanji: "部屋", reading: "へや", meaning: "房间", group: "交通场所", tip: "「部」立+口+阝；「屋」尸+至。" },
+    { id: "k16_22", kanji: "道", reading: "みち", meaning: "道路", group: "交通场所", tip: "走之旁+首。" },
+    { id: "k16_23", kanji: "黒", reading: "くろ", meaning: "黑色", group: "状态形容", tip: "「黒」上面是「里」（一竖贯通），下面是四点底，不是中文「黑」！" },
+    { id: "k16_24", kanji: "白", reading: "しろ", meaning: "白色", group: "状态形容", tip: "形容词「白い（しろい）」。" },
+    { id: "k16_25", kanji: "赤", reading: "あか", meaning: "红色", group: "状态形容", tip: "形容词「赤い（あかい）」。" },
+    { id: "k16_26", kanji: "青", reading: "あお", meaning: "蓝色", group: "状态形容", tip: "「青」下面是「月」（竖起笔，非撇），形容词「青い」。" },
+    { id: "k16_27", kanji: "新しい", reading: "あたらしい", meaning: "新的", group: "状态形容", tip: "立+木+斤。" },
+    { id: "k16_28", kanji: "古い", reading: "ふるい", meaning: "旧的", group: "状态形容", tip: "十+口。" },
+    { id: "k16_29", kanji: "長い", reading: "ながい", meaning: "长的", group: "状态形容", tip: "别写成「長」简体。" },
+    { id: "k16_30", kanji: "短い", reading: "みじかい", meaning: "短的", group: "状态形容", tip: "矢+豆。" },
+    { id: "k16_31", kanji: "明るい", reading: "あかるい", meaning: "明亮的", group: "状态形容", tip: "日+月。" },
+    { id: "k16_32", kanji: "暗い", reading: "くらい", meaning: "暗的", group: "状态形容", tip: "日+音。" },
+    { id: "k16_33", kanji: "重い", reading: "おもい", meaning: "重的", group: "状态形容", tip: "「重」注意笔顺。" },
+    { id: "k16_34", kanji: "軽い", reading: "かるい", meaning: "轻的", group: "状态形容", tip: "「軽」車+圣，不是中文「轻」！。" },
+    { id: "k16_35", kanji: "乗ります", reading: "のります", meaning: "乘坐", group: "高频动词", tip: "「乗」日文千+北+木，注意和中文「乘」区别！助词用「に」。" },
+    { id: "k16_36", kanji: "降ります", reading: "おります", meaning: "下（车）", group: "高频动词", tip: "表示下车读 おります（二类伪装者），助词用「を」。" },
+    { id: "k16_37", kanji: "歩きます", reading: "あるきます", meaning: "步行、走", group: "高频动词", tip: "「歩」下面少字没有一点（中文「步」多一点），超爱扣分！" },
+    { id: "k16_38", kanji: "走ります", reading: "はしります", meaning: "跑", group: "高频动词", tip: "土+走字底，一类动词（走って）。" },
+    { id: "k16_39", kanji: "入ります", reading: "はいります", meaning: "进入", group: "高频动词", tip: "注意：入ります 是一类动词（入って），入れます 才是二类！" },
+    { id: "k16_40", kanji: "出ます", reading: "でます", meaning: "出去、离开", group: "高频动词", tip: "二类动词，「部屋を出ます」。" },
+    { id: "k16_41", kanji: "飲みます", reading: "のみます", meaning: "喝", group: "高频动词", tip: "「飲」左边食字旁（日文是人+良），右边欠。" },
+    { id: "k16_42", kanji: "読みます", reading: "よみます", meaning: "读", group: "高频动词", tip: "「読」言+売，不是中文「读」！。" },
+    { id: "k16_43", kanji: "書きます", reading: "かきます", meaning: "写", group: "高频动词", tip: "上面是聿，下面是日。" },
+    { id: "k16_44", kanji: "話します", reading: "はなします", meaning: "说、讲", group: "高频动词", tip: "言+舌。" },
+    { id: "k16_45", kanji: "聞きます", reading: "ききます", meaning: "听；问", group: "高频动词", tip: "門+耳。" },
+    { id: "k16_46", kanji: "見ます", reading: "みます", meaning: "看", group: "高频动词", tip: "目+儿，二类伪装者。" },
+    { id: "k16_47", kanji: "英語", reading: "えいご", meaning: "英语", group: "语言学习", tip: "「英」草字头+央；「語」言+吾。" },
+    { id: "k16_48", kanji: "漢字", reading: "かんじ", meaning: "汉字", group: "语言学习", tip: "「漢」三点水+廿+口+夫，不是中文「汉」！。" }
+  ],
+
+  // L19-22 ことば 单词（85个高频核心词）
+  vocabL19_22: [
+    // L19 (22个)
+    { id: "v19_01", lesson: "L19", jp: "<ruby>登<rt>のぼ</rt></ruby>ります", pos: "1类动", cn: "登、爬（山）", tip: "山に登ります / 登ったことがあります" },
+    { id: "v19_02", lesson: "L19", jp: "<ruby>泊<rt>と</rt></ruby>まります", pos: "1类动", cn: "住（酒店/朋友家）", tip: "ホテルに泊まります（助词に）" },
+    { id: "v19_03", lesson: "L19", jp: "<ruby>掃除<rt>そうじ</rt></ruby>します", pos: "3类动", cn: "打扫", tip: "部屋を掃除したりします" },
+    { id: "v19_04", lesson: "L19", jp: "<ruby>洗濯<rt>せんたく</rt></ruby>します", pos: "3类动", cn: "洗衣服", tip: "掃除したり、洗濯したりします" },
+    { id: "v19_05", lesson: "L19", jp: "<ruby>練習<rt>れんしゅう</rt></ruby>します", pos: "3类动", cn: "练习", tip: "毎日日本語を練習します" },
+    { id: "v19_06", lesson: "L19", jp: "なります", pos: "1类动", cn: "变成、成为", tip: "い形→く / な形・名词→に" },
+    { id: "v19_07", lesson: "L19", jp: "<ruby>眠<rt>ねむ</rt></ruby>い", pos: "い形", cn: "困、想睡", tip: "眠くなります（变困）" },
+    { id: "v19_08", lesson: "L19", jp: "<ruby>強<rt>つよ</rt></ruby>い", pos: "い形", cn: "强、烈", tip: "風が強くなりました" },
+    { id: "v19_09", lesson: "L19", jp: "<ruby>弱<rt>よわ</rt></ruby>い", pos: "い形", cn: "弱", tip: "体が弱い" },
+    { id: "v19_10", lesson: "L19", jp: "<ruby>調子<rt>ちょうし</rt></ruby>", pos: "名词", cn: "状态、情况", tip: "調子がいい / 調子が悪い" },
+    { id: "v19_11", lesson: "L19", jp: "<ruby>調子<rt>ちょうし</rt></ruby>が いい", pos: "词组", cn: "状态好、运转正常", tip: "电脑/身体都可用" },
+    { id: "v19_12", lesson: "L19", jp: "<ruby>無理<rt>むり</rt></ruby>を します", pos: "词组", cn: "勉强", tip: "無理をしないでください" },
+    { id: "v19_13", lesson: "L19", jp: "ゴルフ", pos: "名词", cn: "高尔夫球", tip: "ゴルフをしたことがあります" },
+    { id: "v19_14", lesson: "L19", jp: "<ruby>相撲<rt>すもう</rt></ruby>", pos: "名词", cn: "相扑", tip: "相撲を見ます" },
+    { id: "v19_15", lesson: "L19", jp: "お<ruby>茶<rt>ちゃ</rt></ruby>", pos: "名词", cn: "茶道；茶", tip: "お茶を習います" },
+    { id: "v19_16", lesson: "L19", jp: "<ruby>日<rt>ひ</rt></ruby>", pos: "名词", cn: "日子、天", tip: "休みの日" },
+    { id: "v19_17", lesson: "L19", jp: "<ruby>一度<rt>いちど</rt></ruby>", pos: "副词", cn: "一次", tip: "一度も～ません（一次也没…）" },
+    { id: "v19_18", lesson: "L19", jp: "<ruby>一度<rt>いちど</rt></ruby>も", pos: "副词", cn: "一次也（不）", tip: "必须接否定形式！" },
+    { id: "v19_19", lesson: "L19", jp: "だんだん", pos: "副词", cn: "渐渐地", tip: "常接 ～くなります / ～になります" },
+    { id: "v19_20", lesson: "L19", jp: "もうすぐ", pos: "副词", cn: "马上、很快", tip: "もうすぐ春になります" },
+    { id: "v19_21", lesson: "L19", jp: "おかげさまで", pos: "寒暄", cn: "托您的福", tip: "回答别人关心时用" },
+    { id: "v19_22", lesson: "L19", jp: "<ruby>乾杯<rt>かんぱい</rt></ruby>", pos: "寒暄", cn: "干杯", tip: "注意长音 い" },
+
+    // L20 (21个)
+    { id: "v20_01", lesson: "L20", jp: "<ruby>要<rt>い</rt></ruby>ります", pos: "1类动", cn: "需要", tip: "注意！いります是一类（要って/要らない），前面助词用「が」！ビザが要ります。" },
+    { id: "v20_02", lesson: "L20", jp: "<ruby>調<rt>しら</rt></ruby>べます", pos: "2类动", cn: "调查、查资料", tip: "え段二类：調べて / 調べない" },
+    { id: "v20_03", lesson: "L20", jp: "<ruby>修理<rt>しゅうり</rt></ruby>します", pos: "3类动", cn: "修理", tip: "自転車を修理します" },
+    { id: "v20_04", lesson: "L20", jp: "<ruby>僕<rt>ぼく</rt></ruby>", pos: "代词", cn: "我（男性普通体）", tip: "对应敬体的 わたし" },
+    { id: "v20_05", lesson: "L20", jp: "<ruby>君<rt>きみ</rt></ruby>", pos: "代词", cn: "你（普通体）", tip: "男性对平辈/晚辈用" },
+    { id: "v20_06", lesson: "L20", jp: "～くん", pos: "后缀", cn: "……君（称呼）", tip: "接在男性或晚辈名字后" },
+    { id: "v20_07", lesson: "L20", jp: "うん", pos: "叹词", cn: "嗯（普通体 是）", tip: "对应敬体的 はい" },
+    { id: "v20_08", lesson: "L20", jp: "ううん", pos: "叹词", cn: "不（普通体 不是）", tip: "对应敬体的 いいえ（两个う）" },
+    { id: "v20_09", lesson: "L20", jp: "<ruby>言葉<rt>ことば</rt></ruby>", pos: "名词", cn: "词、语言", tip: "L19.20ことば考试标题就是这个词！" },
+    { id: "v20_10", lesson: "L20", jp: "<ruby>着物<rt>きもの</rt></ruby>", pos: "名词", cn: "和服", tip: "着ます＋物" },
+    { id: "v20_11", lesson: "L20", jp: "ビザ", pos: "名词", cn: "签证", tip: "ビザが要ります" },
+    { id: "v20_12", lesson: "L20", jp: "<ruby>初<rt>はじ</rt></ruby>め", pos: "名词", cn: "开始、起初", tip: "初めに（首先）" },
+    { id: "v20_13", lesson: "L20", jp: "<ruby>終<rt>お</rt></ruby>わり", pos: "名词", cn: "结束", tip: "动词是 終わります" },
+    { id: "v20_14", lesson: "L20", jp: "こっち", pos: "代词", cn: "这边（口语）", tip: "对应敬体 こちら" },
+    { id: "v20_15", lesson: "L20", jp: "そっち", pos: "代词", cn: "那边（口语）", tip: "对应敬体 そちら" },
+    { id: "v20_16", lesson: "L20", jp: "あっち", pos: "代词", cn: "那一边（口语）", tip: "对应敬体 あちら" },
+    { id: "v20_17", lesson: "L20", jp: "どっち", pos: "代词", cn: "哪边（口语）", tip: "对应敬体 どちら" },
+    { id: "v20_18", lesson: "L20", jp: "みんなで", pos: "副词", cn: "大家一起", tip: "みんな＋で（表全体一起）" },
+    { id: "v20_19", lesson: "L20", jp: "～けど", pos: "接续", cn: "……但是（口语）", tip: "对应敬体 ～が" },
+    { id: "v20_20", lesson: "L20", jp: "よかったら", pos: "词组", cn: "如果可以的话", tip: "邀请别人时常用" },
+    { id: "v20_21", lesson: "L20", jp: "いろいろ", pos: "な形/副", cn: "各种各样的", tip: "いろいろな人" },
+
+    // L21 (21个)
+    { id: "v21_01", lesson: "L21", jp: "<ruby>思<rt>おも</rt></ruby>います", pos: "1类动", cn: "想、认为", tip: "～と思います（い→わ+ない：思わない）" },
+    { id: "v21_02", lesson: "L21", jp: "<ruby>言<rt>い</rt></ruby>います", pos: "1类动", cn: "说", tip: "～と言いました（言って/言わない/言った）" },
+    { id: "v21_03", lesson: "L21", jp: "<ruby>足<rt>た</rt></ruby>ります", pos: "2类动", cn: "足够", tip: "注意！二类动词！足りて/足りない/足りる" },
+    { id: "v21_04", lesson: "L21", jp: "<ruby>勝<rt>か</rt></ruby>ちます", pos: "1类动", cn: "赢、获胜", tip: "試合に勝ちます（助词に）" },
+    { id: "v21_05", lesson: "L21", jp: "<ruby>負<rt>ま</rt></ruby>けます", pos: "2类动", cn: "输、败", tip: "試合に負けます（え段二类）" },
+    { id: "v21_06", lesson: "L21", jp: "あります", pos: "1类动", cn: "举行、举办（活动）", tip: "お祭りがあります（有庙会）" },
+    { id: "v21_07", lesson: "L21", jp: "<ruby>役<rt>やく</rt></ruby>に <ruby>立<rt>た</rt></ruby>ちます", pos: "词组", cn: "有用、派上用场", tip: "助词固定：～に 役に立ちます" },
+    { id: "v21_08", lesson: "L21", jp: "むだ", pos: "な形", cn: "浪费、徒劳", tip: "むだだと思います" },
+    { id: "v21_09", lesson: "L21", jp: "<ruby>不便<rt>ふべん</rt></ruby>", pos: "な形", cn: "不方便", tip: "反义词：便利（べんり）" },
+    { id: "v21_10", lesson: "L21", jp: "<ruby>同<rt>おな</rt></ruby>じ", pos: "特殊", cn: "相同的", tip: "直接接名词，不加の/な：同じ国！" },
+    { id: "v21_11", lesson: "L21", jp: "すごい", pos: "い形", cn: "厉害、惊人", tip: "すごいです / すごいですね" },
+    { id: "v21_12", lesson: "L21", jp: "<ruby>首相<rt>しゅしょう</rt></ruby>", pos: "名词", cn: "首相", tip: "注意长音 しゅしょう" },
+    { id: "v21_13", lesson: "L21", jp: "<ruby>大統領<rt>だいとうりょう</rt></ruby>", pos: "名词", cn: "总统", tip: "常考读音" },
+    { id: "v21_14", lesson: "L21", jp: "<ruby>政治<rt>せいじ</rt></ruby>", pos: "名词", cn: "政治", tip: "せいじ（浊音じ）" },
+    { id: "v21_15", lesson: "L21", jp: "ニュース", pos: "名词", cn: "新闻", tip: "ニュースを見ます" },
+    { id: "v21_16", lesson: "L21", jp: "スピーチ", pos: "名词", cn: "演讲", tip: "スピーチをします" },
+    { id: "v21_17", lesson: "L21", jp: "<ruby>試合<rt>しあい</rt></ruby>", pos: "名词", cn: "比赛", tip: "サッカーの試合" },
+    { id: "v21_18", lesson: "L21", jp: "<ruby>意見<rt>いけん</rt></ruby>", pos: "名词", cn: "意见", tip: "意見を言います" },
+    { id: "v21_19", lesson: "L21", jp: "<ruby>話<rt>はなし</rt></ruby>", pos: "名词", cn: "话、故事", tip: "お話を聞きます" },
+    { id: "v21_20", lesson: "L21", jp: "たぶん", pos: "副词", cn: "大概、也许", tip: "常与 ～と思います 呼应！" },
+    { id: "v21_21", lesson: "L21", jp: "きっと", pos: "副词", cn: "一定", tip: "きっと勝つと思います" },
+
+    // L22 (21个)
+    { id: "v22_01", lesson: "L22", jp: "<ruby>着<rt>き</rt></ruby>ます", pos: "2类动", cn: "穿（上衣/外套/连衣裙）", tip: "【穿戴5兄弟①】二类伪装者，着て/着ない" },
+    { id: "v22_02", lesson: "L22", jp: "はきます", pos: "1类动", cn: "穿（裤子/裙子/鞋/袜）", tip: "【穿戴5兄弟②】腰部以下全用はきます（はいて/はかない）" },
+    { id: "v22_03", lesson: "L22", jp: "かぶります", pos: "1类动", cn: "戴（帽子）", tip: "【穿戴5兄弟③】一类：かぶって/かぶらない" },
+    { id: "v22_04", lesson: "L22", jp: "かけます", pos: "2类动", cn: "戴（眼镜）", tip: "【穿戴5兄弟④】眼鏡をかけます（二类：かけて）" },
+    { id: "v22_05", lesson: "L22", jp: "します", pos: "3类动", cn: "系（领带）/戴（手表/首饰）", tip: "【穿戴5兄弟⑤】ネクタイをします" },
+    { id: "v22_06", lesson: "L22", jp: "<ruby>生<rt>う</rt></ruby>まれます", pos: "2类动", cn: "出生", tip: "日本に生まれました（え段二类）" },
+    { id: "v22_07", lesson: "L22", jp: "コート", pos: "名词", cn: "大衣、外套", tip: "搭配 着ます" },
+    { id: "v22_08", lesson: "L22", jp: "セーター", pos: "名词", cn: "毛衣", tip: "搭配 着ます" },
+    { id: "v22_09", lesson: "L22", jp: "スーツ", pos: "名词", cn: "西服套装", tip: "搭配 着ます" },
+    { id: "v22_10", lesson: "L22", jp: "<ruby>帽子<rt>ぼうし</rt></ruby>", pos: "名词", cn: "帽子", tip: "搭配 かぶります" },
+    { id: "v22_11", lesson: "L22", jp: "<ruby>眼鏡<rt>めがね</rt></ruby>", pos: "名词", cn: "眼镜", tip: "搭配 かけます" },
+    { id: "v22_12", lesson: "L22", jp: "ケーキ", pos: "名词", cn: "蛋糕", tip: "ケーキを作ります" },
+    { id: "v22_13", lesson: "L22", jp: "お<ruby>弁当<rt>べんとう</rt></ruby>", pos: "名词", cn: "便当", tip: "注意长音 とう" },
+    { id: "v22_14", lesson: "L22", jp: "ロボット", pos: "名词", cn: "机器人", tip: "促音 ッ" },
+    { id: "v22_15", lesson: "L22", jp: "ユーモア", pos: "名词", cn: "幽默", tip: "注意写法 ユーモア" },
+    { id: "v22_16", lesson: "L22", jp: "<ruby>都合<rt>つごう</rt></ruby>", pos: "名词", cn: "方便、情况（时间）", tip: "都合がいい / 都合が悪い" },
+    { id: "v22_17", lesson: "L22", jp: "<ruby>家賃<rt>やちん</rt></ruby>", pos: "名词", cn: "房租", tip: "家賃が高い" },
+    { id: "v22_18", lesson: "L22", jp: "ダイニングキッチン", pos: "名词", cn: "带餐厅的厨房", tip: "常考片假名" },
+    { id: "v22_19", lesson: "L22", jp: "<ruby>和室<rt>わしつ</rt></ruby>", pos: "名词", cn: "日式房间", tip: "榻榻米房间" },
+    { id: "v22_20", lesson: "L22", jp: "<ruby>押<rt>お</rt></ruby>し<ruby>入<rt>い</rt></ruby>れ", pos: "名词", cn: "壁橱（日式）", tip: "和室里的壁橱" },
+    { id: "v22_21", lesson: "L22", jp: "よく", pos: "副词", cn: "经常；好好地", tip: "よく行きます" }
+  ],
+
+  // 40道综合模拟题（20道L17-19 + 20道L20-22）
+  quizBank: [
+    // L17-19 (20题)
+    { id: "q01", unit: "L17-19", lesson: "L17", stem: "ここで 写真を（　　　）ないで ください。", options: ["撮ら", "撮り", "撮って", "撮る"], answerIndex: 0, explain: "「～ないでください」前接 ない形（去掉ない）。「撮ります」是一类动词（り→ら）。" },
+    { id: "q02", unit: "L17-19", lesson: "L17", stem: "明日 早く（　　　）なくても いいです。（起きます）", options: ["起か", "起き", "起きて", "起きる"], answerIndex: 1, explain: "「起きます」是8大二类伪装者，直接去ます＋なくてもいいです → 起きなくてもいいです。" },
+    { id: "q03", unit: "L17-19", lesson: "L17", stem: "今日 会社へ（　　　）なければ なりません。（来ます）", options: ["き", "こ", "く", "きた"], answerIndex: 1, explain: "三类「来ます」的 ない形 是「こない」，去掉ない就是「こ」→ こなければなりません。" },
+    { id: "q04", unit: "L17-19", lesson: "L17", stem: "薬を（　　　）なければ なりませんか。（飲みます）", options: ["飲ま", "飲み", "飲んで", "飲ん"], answerIndex: 0, explain: "「飲みます」是一类动词（み→ま）→ 飲まなければなりませんか。" },
+    { id: "q05", unit: "L17-19", lesson: "L17", stem: "お金を（　　　）ないで ください。（使います）", options: ["使あ", "使わ", "使い", "使って"], answerIndex: 1, explain: "い段的「い」变あ段必须是「わ」：使います → 使わない → 使わないでください。" },
+    { id: "q06", unit: "L17-19", lesson: "L17", stem: "時間が（　　　）から、タクシーで 行きます。（あります）", options: ["あらない", "ない", "いない", "ありません"], answerIndex: 1, explain: "「あります」的ない形是超级特例「ない」。" },
+    { id: "q07", unit: "L17-19", lesson: "L17", stem: "パスポートを（　　　）なければ なりません。（見せます）", options: ["見せ", "見さ", "見せて", "見せる"], answerIndex: 0, explain: "「見せます」ます前是え段「せ」，100%二类动词，直接去ます → 見せなければなりません。" },
+    { id: "q08", unit: "L17-19", lesson: "L18", stem: "ミラーさんは 漢字を（　　　）ことが できます。", options: ["読み", "読んで", "読む", "読んだ"], answerIndex: 2, explain: "「～ことができます」前接 辞书形：読みます → 読む。" },
+    { id: "q09", unit: "L17-19", lesson: "L18", stem: "私の 趣味は 料理を（　　　）ことです。", options: ["作って", "作った", "作る", "作ります"], answerIndex: 2, explain: "「趣味は ～ことです」前接 辞书形：作ります → 作る。" },
+    { id: "q10", unit: "L17-19", lesson: "L18", stem: "国へ（　　　）まえに、お土産を 買いました。（帰ります）", options: ["帰った", "帰って", "帰る", "帰ります"], answerIndex: 2, explain: "「～まえに」前面永远只接 辞书形！帰ります是正宗一类，辞书形「帰る」。" },
+    { id: "q11", unit: "L17-19", lesson: "L18", stem: "日本へ（　　　）まえに、日本語を 勉強しました。（来ます）", options: ["きた", "きて", "くる", "こない"], answerIndex: 2, explain: "「～まえに」接辞书形。「来ます」辞书形读作「くる」。" },
+    { id: "q12", unit: "L17-19", lesson: "L18", stem: "ここで 本を（　　　）ことが できます。（借ります）", options: ["借る", "借りる", "借りて", "借りた"], answerIndex: 1, explain: "「借ります」是8大二类伪装者，去ます＋る → 借りる。" },
+    { id: "q13", unit: "L17-19", lesson: "L19", stem: "私は 富士山に（　　　）ことが あります。", options: ["登る", "登った", "登って", "登ります"], answerIndex: 1, explain: "「～たことがあります」表曾经做过，需接 た形：登ります → 登った。" },
+    { id: "q14", unit: "L17-19", lesson: "L19", stem: "A：日本料理を 食べたことが ありますか。 B：いいえ、（　　　）。", options: ["食べませんでした", "ありません", "しません", "ありました"], answerIndex: 1, explain: "「～たことがありますか」否定回答只能用「いいえ、ありません」。" },
+    { id: "q15", unit: "L17-19", lesson: "L19", stem: "去年 家族と 北海道へ（　　　）。", options: ["行ったことが あります", "行きました", "行くことが できます", "行ったり します"], answerIndex: 1, explain: "有具体过去时间「去年」，禁止用「～たことがあります」，用普通过去式「行きました」。" },
+    { id: "q16", unit: "L17-19", lesson: "L19", stem: "休みの日は 本を（　　　）、音楽を 聞いたり します。", options: ["読んだり", "読んたり", "読んでり", "読むたり"], answerIndex: 0, explain: "「読みます」た形是浊音「読んだ」，接り也浊化为「読んだり」。" },
+    { id: "q17", unit: "L17-19", lesson: "L19", stem: "昨日 部屋を 掃除したり、洗濯したり（　　　）。", options: ["します", "しました", "した", "しています"], answerIndex: 1, explain: "「昨日」决定句尾 します 要变成过去式「しました」。" },
+    { id: "q18", unit: "L17-19", lesson: "L19", stem: "毎日 練習して、日本語が（　　　）なりました。", options: ["いいく", "よいく", "よく", "いいに"], answerIndex: 2, explain: "「いい」变 く形 是「よくなります」。" },
+    { id: "q19", unit: "L17-19", lesson: "L19", stem: "掃除して、部屋が（　　　）なりました。", options: ["きれいく", "きれいに", "きれく", "きれいで"], answerIndex: 1, explain: "「きれい」是 な形容词，接 なります 用「に」→ きれいになります。" },
+    { id: "q20", unit: "L17-19", lesson: "L19", stem: "（　　　）暖かく なりましたね。", options: ["だんだん", "一度も", "あまり", "ぜんぜん"], answerIndex: 0, explain: "「だんだん（渐渐地）」常与「～くなります / ～になります」搭配；其余三项多接否定。" },
+
+    // L20-22 (20题)
+    { id: "q21", unit: "L20-22", lesson: "L20", stem: "「昨日 映画を 見ました」的普通形是（　　　）。", options: ["見る", "見て", "見た", "見なかった"], answerIndex: 2, explain: "过去肯定「～ました」对应普通形的「た形」→ 見た。" },
+    { id: "q22", unit: "L20-22", lesson: "L20", stem: "「あした 雨が 降りません」的普通形是（　　　）。", options: ["降る", "降らない", "降った", "降らなかった"], answerIndex: 1, explain: "现在/将来否定「～ません」对应普通形的「ない形」→ 降らない。" },
+    { id: "q23", unit: "L20-22", lesson: "L20", stem: "「先週は 忙しく なかったです」的普通形是（　　　）。", options: ["忙しくない", "忙しかった", "忙しくなかった", "忙しいだった"], answerIndex: 2, explain: "い形容词过去否定只要把最后的「です」去掉即可 → 忙しくなかった。" },
+    { id: "q24", unit: "L20-22", lesson: "L20", stem: "「昨日は 休みでした」的普通形是（　　　）。", options: ["休みだ", "休みだった", "休みじゃない", "休みではなかった"], answerIndex: 1, explain: "名词/な形容词过去肯定「～でした」对应普通形「～だった」。" },
+    { id: "q25", unit: "L20-22", lesson: "L20", stem: "A：あした 東京へ 行く？ B：うん、（　　　）。", options: ["行きます", "行く", "行かない", "行った"], answerIndex: 1, explain: "普通体对话，肯定回答「うん」后面用动词辞书形「行く」。" },
+    { id: "q26", unit: "L20-22", lesson: "L20", stem: "A：もう 昼ごはんを 食べた？ B：ううん、まだ（　　　）。", options: ["食べない", "食べた", "食べていない", "食べなかった"], answerIndex: 2, explain: "「まだ（还没）」回答「吃了吗？」要用「まだ 食べていない（还没吃）」。" },
+    { id: "q27", unit: "L20-22", lesson: "L20", stem: "日本へ 行くのに ビザ（　　　）要りますか。", options: ["を", "が", "に", "で"], answerIndex: 1, explain: "「要ります（需要）」的对象用助词「が」提示：ビザが要ります。" },
+    { id: "q28", unit: "L20-22", lesson: "L21", stem: "あしたは 雨が（　　　）と思います。", options: ["降ります", "降る", "降って", "降り"], answerIndex: 1, explain: "「～と思います」前面必须接「普通形」：降ります → 降ると思います。" },
+    { id: "q29", unit: "L20-22", lesson: "L21", stem: "東京は とても（　　　）と思います。", options: ["便利", "便利な", "便利だ", "便利で"], answerIndex: 2, explain: "超级大坑！な形容词（便利）和名词接「と思います」现在肯定时，必须保留「だ」→ 便利だと思います！" },
+    { id: "q30", unit: "L20-22", lesson: "L21", stem: "ミラーさんは 日本語の 先生（　　　）と思います。", options: ["が", "は", "だ", "な"], answerIndex: 2, explain: "名词（先生）接「と思います」必须加「だ」→ 先生だと思います。" },
+    { id: "q31", unit: "L20-22", lesson: "L21", stem: "テストは（　　　）と思います。（難しい，否定）", options: ["難しくない", "難しくないだ", "難しいじゃない", "難しくなかった"], answerIndex: 0, explain: "い形容词现在否定直接是「難しくない」，后面绝对不能加 だ！" },
+    { id: "q32", unit: "L20-22", lesson: "L21", stem: "社長は 来月 アメリカへ 行く（　　　）言いました。", options: ["が", "を", "と", "に"], answerIndex: 2, explain: "转述别人说的话：「普通形 ＋ と言いました」。" },
+    { id: "q33", unit: "L20-22", lesson: "L21", stem: "日本の 生活は どうですか。― 忙しいですが、（　　　）と思います。", options: ["楽しいだ", "楽しい", "楽しく", "楽しいな"], answerIndex: 1, explain: "い形容词「楽しい」直接接「と思います」，不加だ。" },
+    { id: "q34", unit: "L20-22", lesson: "L21", stem: "パーティーの 料理は これで（　　　）と思います。（足ります）", options: ["足りる", "足る", "足りて", "足り"], answerIndex: 0, explain: "「足ります（足够）」是二类动词！普通形辞书形是「足りる」→ 足りると思います。" },
+    { id: "q35", unit: "L20-22", lesson: "L22", stem: "これは 私が 昨日（　　　）本です。", options: ["買います", "買って", "買った", "買うの"], answerIndex: 2, explain: "L22 连体修饰名词「本」，因为是昨天买的（过去动作），用「買った本」。" },
+    { id: "q36", unit: "L20-22", lesson: "L22", stem: "あそこに いる 人は だれですか。（从句里的主语助词）→「私（　　　）撮った 写真」", options: ["は", "が", "を", "に"], answerIndex: 1, explain: "L22 必考规则！名词修饰从句里的主语，要把「は」换成「が」→ 私が撮った写真。" },
+    { id: "q37", unit: "L20-22", lesson: "L22", stem: "メガネを（　　　）いる 人が 山田さんです。", options: ["着て", "はいて", "かぶって", "かけて"], answerIndex: 3, explain: "穿戴5动词：「眼镜（メガネ）」固定搭配「かけます」→ かけている人。" },
+    { id: "q38", unit: "L20-22", lesson: "L22", stem: "赤い 靴を（　　　）いる 人は ミラーさんです。", options: ["着て", "はいて", "かぶって", "して"], answerIndex: 1, explain: "穿戴5动词：「鞋子/裤子/裙子/袜子」腰部以下全部用「はきます」→ はいている人。" },
+    { id: "q39", unit: "L20-22", lesson: "L22", stem: "白い 帽子を（　　　）いる 男の子は けんちゃんです。", options: ["着て", "はいて", "かぶって", "かけて"], answerIndex: 2, explain: "穿戴5动词：「帽子（ぼうし）」固定用「かぶります」→ かぶっている。" },
+    { id: "q40", unit: "L20-22", lesson: "L22", stem: "私は 静か（　　　）アパートに 住みたいです。", options: ["だ", "な", "の", "に"], answerIndex: 1, explain: "な形容词修饰名词必须加「な」→ 静かなアパート。" }
+  ],
+
+  // 4篇作文范文与20金句
+  essays: [
+    {
+      id: "es1",
+      title: "范文①：日本での生活（在日本的生活）",
+      theme: "最热门高频题 · 串用 L16/L19/L21",
+      jpHtml: `<ruby>私<rt>わたし</rt></ruby>は <ruby>今年<rt>ことし</rt></ruby>の <ruby>十月<rt>じゅうがつ</rt></ruby>に <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>き</rt></ruby>ました。<ruby>日本<rt>にほん</rt></ruby>の <ruby>生活<rt>せいかつ</rt></ruby>は とても <ruby>便利<rt>べんり</rt></ruby>で、おもしろいと <ruby>思<rt>おも</rt></ruby>います。<br><br>
+<ruby>毎日<rt>まいにち</rt></ruby> <ruby>朝<rt>あさ</rt></ruby> 9<ruby>時<rt>じ</rt></ruby>から <ruby>日本語学校<rt>にほんごがっこう</rt></ruby>で <ruby>勉強<rt>べんきょう</rt></ruby>しています。<ruby>最初<rt>さいしょ</rt></ruby>は <ruby>日本語<rt>にほんご</rt></ruby>が あまり わかりませんでした。でも、<ruby>先生<rt>せんせい</rt></ruby>は とても <ruby>親切<rt>しんせつ</rt></ruby>ですから、だんだん <ruby>日本語<rt>にほんご</rt></ruby>が わかるように なりました。<br><br>
+<ruby>日本<rt>にほん</rt></ruby>の <ruby>料理<rt>りょうり</rt></ruby>は とても おいしいです。とくに ラーメンが <ruby>大好<rt>だいす</rt></ruby>きです。これからも <ruby>一生懸命<rt>いっしょうけんめい</rt></ruby> <ruby>勉強<rt>べんきょう</rt></ruby>して、<ruby>大学<rt>だいがく</rt></ruby>（または <ruby>仕事<rt>しごと</rt></ruby>）へ <ruby>行<rt>い</rt></ruby>きたいと <ruby>思<rt>おも</rt></ruby>います。`,
+      cn: "我今年10月来到日本。我觉得日本的生活非常方便且有趣。每天早上9点起在日语学校学习。起初不太懂日语，但是因为老师非常亲切，渐渐地开始听懂日语了。日本料理非常好吃，特别是很喜欢拉面。今后我也会拼命学习，想去考大学（或找工作）。"
+    },
+    {
+      id: "es2",
+      title: "范文②：私の趣味と週末（我的爱好与周末）",
+      theme: "必考 L18 趣味は～ことです + L19 ～たりします",
+      jpHtml: `<ruby>私<rt>わたし</rt></ruby>の <ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>ることと 料理を <ruby>作<rt>つく</rt></ruby>ることです。<ruby>暇<rt>ひま</rt></ruby>な <ruby>時<rt>とき</rt></ruby>、よく <ruby>家<rt>いえ</rt></ruby>で <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>ます。<br><br>
+<ruby>日曜日<rt>にちようび</rt></ruby>は <ruby>部屋<rt>へや</rt></ruby>を <ruby>掃除<rt>そうじ</rt></ruby>したり、スーパーで <ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>を したり します。<ruby>午後<rt>ごご</rt></ruby>は ときどき <ruby>友達<rt>ともだち</rt></ruby>と カフェで お<ruby>茶<rt>ちゃ</rt></ruby>を <ruby>飲<rt>の</rt></ruby>んだり、<ruby>日本語<rt>にほんご</rt></ruby>で <ruby>話<rt>はな</rt></ruby>したり します。<br><br>
+<ruby>週末<rt>しゅうまつ</rt></ruby>は とても <ruby>楽<rt>たの</rt></ruby>しいです。また <ruby>来週<rt>らいしゅう</rt></ruby>から <ruby>元気<rt>げんき</rt></ruby>に <ruby>勉強<rt>べんきょう</rt></ruby>することが できます。`,
+      cn: "我的爱好是看电影和做菜。有空的时候，经常在家里看电影。星期天我有时打扫房间，有时去超市买东西。下午有时和朋友在咖啡店喝茶、用日语聊天。周末非常开心。下周开始又能精神满满地学习了。"
+    },
+    {
+      id: "es3",
+      title: "范文③：私の国・ふるさと（我的国家与家乡）",
+      theme: "串用 L16 中顿 + L19 たことがあります",
+      jpHtml: `<ruby>私<rt>わたし</rt></ruby>の <ruby>国<rt>くに</rt></ruby>は <ruby>中国<rt>ちゅうごく</rt></ruby>です。<ruby>私<rt>わたし</rt></ruby>の ふるさとは とても <ruby>広<rt>ひろ</rt></ruby>くて、<ruby>賑<rt>にぎ</rt></ruby>やかな <ruby>町<rt>まち</rt></ruby>です。<br><br>
+<ruby>春<rt>はる</rt></ruby>は <ruby>暖<rt>あたた</rt></ruby>かくて、<ruby>花<rt>はな</rt></ruby>が きれいです。<ruby>夏<rt>なつ</rt></ruby>は ちょっと <ruby>暑<rt>あつ</rt></ruby>いですが、<ruby>冬<rt>ふゆ</rt></ruby>は あまり <ruby>寒<rt>さむ</rt></ruby>くありません。ふるさとの <ruby>料理<rt>りょうり</rt></ruby>は 安くて おいしいと <ruby>思<rt>おも</rt></ruby>います。<br><br>
+<ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>く</rt></ruby>るまえに、よく <ruby>家族<rt>かぞく</rt></ruby>と <ruby>公園<rt>こうえん</rt></ruby>を <ruby>散歩<rt>さんぽ</rt></ruby>しました。ぜひ <ruby>私<rt>わたし</rt></ruby>の ふるさとへ <ruby>遊<rt>あそ</rt></ruby>びに <ruby>来<rt>き</rt></ruby>て ください。`,
+      cn: "我的国家是中国。我的家乡是一个非常宽广且热闹的城市。春天暖和，花很漂亮。夏天有点热，但冬天不太冷。我觉得家乡的菜既便宜又好吃。来日本之前，经常和家人去公园散步。请一定要来我的家乡玩。"
+    },
+    {
+      id: "es4",
+      title: "范文④：冬休みの予定（寒假计划）",
+      theme: "12月考场超应景题 · L18 まえに + L19 たり + L21 と思います",
+      jpHtml: `もうすぐ <ruby>冬休<rt>ふゆやす</rt></ruby>みに なります。<ruby>私<rt>わたし</rt></ruby>は <ruby>冬休<rt>ふゆやす</rt></ruby>みに いろいろな ことを したいと <ruby>思<rt>おも</rt></ruby>います。<br><br>
+まず、<ruby>部屋<rt>へや</rt></ruby>を きれいに <ruby>掃除<rt>そうじ</rt></ruby>したいです。それから、<ruby>友達<rt>ともだち</rt></ruby>と <ruby>京都<rt>きょうと</rt></ruby>へ <ruby>旅行<rt>りょこう</rt></ruby>に <ruby>行<rt>い</rt></ruby>きたいです。<ruby>私<rt>わたし</rt></ruby>は まだ <ruby>京都<rt>きょうと</rt></ruby>へ <ruby>行<rt>い</rt></ruby>ったことが ありませんから、とても <ruby>楽<rt>たの</rt></ruby>しみです。<ruby>京都<rt>きょうと</rt></ruby>で お<ruby>寺<rt>てら</rt></ruby>を <ruby>見<rt>み</rt></ruby>たり、お<ruby>土産<rt>みやげ</rt></ruby>を <ruby>買<rt>か</rt></ruby>ったり します。<br><br>
+<ruby>冬休<rt>ふゆやす</rt></ruby>みが <ruby>終<rt>お</rt></ruby>わる まえに、<ruby>漢字<rt>かんじ</rt></ruby>と <ruby>言葉<rt>ことば</rt></ruby>も しっかり <ruby>復習<rt>ふくしゅう</rt></ruby>しようと <ruby>思<rt>おも</rt></ruby>います。`,
+      cn: "马上就要放寒假了。我想在寒假做各种各样的事情。首先想把房间打扫干净。然后想和朋友去京都旅行。因为我还没去过京都，所以非常期待。在京都看看寺庙、买买伴手礼。在寒假结束之前，也想好好复习一下汉字和单词。"
+    }
+  ],
+
+  goldenSentences: [
+    "① 私は 今年の 10月に 日本へ 来ました。（我今年10月来到日本。）",
+    "② 日本の 生活は 便利で、おもしろいと 思います。（我觉得日本生活方便又有趣。）",
+    "③ 最初は 大変でしたが、だんだん 慣れました。（起初很辛苦，但渐渐习惯了。）",
+    "④ 先生は とても 親切で、やさしいです。（老师非常亲切温柔。）",
+    "⑤ 私の 趣味は ～（辞书形）ことです。（我的爱好是……。）",
+    "⑥ 休みの日は ～たり、～たり します。（休息日会……、也会……。）",
+    "⑦ 私は まだ ～たことが ありません。（我还没……过。）",
+    "⑧ 日本へ 来るまえに、～ました。（来日本之前……了。）",
+    "⑨ ～てから、～ます。（……之后，就……。）",
+    "⑩ ～ですから、～なければなりません。（因为……，所以必须……。）",
+    "⑪ 最近、だんだん 寒く なりました。（最近渐渐变冷了。）",
+    "⑫ 毎日 練習して、上手に なりました。（每天练习，变得擅长了。）",
+    "⑬ これが 私が 一番 好きな ～です。（这是我最喜欢的……。）",
+    "⑭ 日本の 料理は 安くて おいしいと 思います。（我觉得日本菜便宜又好吃。）",
+    "⑮ クラスには いろいろな 国の 人が います。（班里有来自各国的人。）",
+    "⑯ わからない 時、先生に 質問します。（不懂的时候会向老师提问。）",
+    "⑰ 漢字は 難しいですが、おもしろいです。（汉字很难，但很有趣。）",
+    "⑱ これからも 一生懸命 頑張りたいです。（今后也想拼命加油。）",
+    "⑲ 日本で いろいろな 経験を したいです。（想在日本体验各种经历。）",
+    "⑳ ぜひ 遊びに 来て ください。（请一定来玩。）"
+  ]
+};
+
+  </script>
+  <script>
+(function(){
+  const KEY = "q_class_dec_plan_v1";
+  const D = window.Q_PLAN_DATA;
+  let st = { furi: true, tab: "plan", done: {}, mastered: {}, wrong: [], kSet: "L11-15", kDir: "k2r", kStreak: 0, vCat: "all", vUnm: false, vIdx: 0, vFlip: false, qFilter: "all", qIdx: 0 };
+  try { const r = localStorage.getItem(KEY); if (r) st = { ...st, ...JSON.parse(r) }; } catch(e){}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} updateProg(); };
+
+  function updateProg(){
+    const tot = D.dailyPlan.reduce((s,d)=>s+d.blocks.length,0);
+    const dn = Object.values(st.done).filter(Boolean).length;
+    document.getElementById("progPill").textContent = "打卡 " + Math.round(dn/tot*100) + "%";
+  }
+  function applyFuri(){
+    document.body.classList.toggle("hide-furi", !st.furi);
+    document.getElementById("furiBtn").textContent = st.furi ? "假名：开" : "假名：关";
+  }
+  function switchTab(t){
+    st.tab = t;
+    document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("active", b.dataset.t===t));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="p-"+t));
+    save();
+  }
+
+  function renderPlan(){
+    const el = document.getElementById("p-plan");
+    el.innerHTML = '<div class="card"><h3 style="margin:0 0 8px;color:var(--indigo);">12月7场考试清单</h3>' +
+      D.exams.map(e=>'<div style="padding:5px 0;border-top:1px dashed var(--border);"><strong>'+e.date+'</strong> · '+e.name+' <span class="tag">'+e.book+'</span></div>').join("") + '</div>' +
+      D.dailyPlan.map(d=>'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>'+d.day+'</strong><span class="tag">'+d.hours+'</span></div><div style="font-size:0.85rem;color:var(--red);margin:3px 0 6px;">'+d.tag+'</div>'+
+        d.blocks.map(b=>{
+          const c = !!st.done[b.id];
+          return '<div class="task-row '+(c?"done":"")+'"><input type="checkbox" id="c-'+b.id+'" data-id="'+b.id+'" '+(c?"checked":"")+'><label for="c-'+b.id+'" style="cursor:pointer;flex:1;"><strong>['+b.time+']</strong> '+b.text+'</label></div>';
+        }).join("") + '</div>').join("");
+    el.querySelectorAll("input[type=checkbox]").forEach(chk=>{
+      chk.addEventListener("change", ()=>{ st.done[chk.dataset.id]=chk.checked; save(); renderPlan(); });
+    });
+  }
+
+  let curK = null, kAns = false;
+  function shuffle(a){ const x=a.slice(); for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; }
+  function pickKanji(){
+    const pool = st.kSet==="L11-15" ? D.kanjiL11_15 : D.kanjiL16_20;
+    const item = pool[Math.floor(Math.random()*pool.length)];
+    const correct = st.kDir==="k2r" ? item.reading : item.kanji;
+    const others = shuffle(pool.filter(x=>x.id!==item.id)).slice(0,3).map(x=>st.kDir==="k2r"?x.reading:x.kanji);
+    curK = { item, correct, opts: shuffle([correct, ...others]) };
+    kAns = false;
+  }
+  function renderKanji(){
+    if(!curK) pickKanji();
+    const el = document.getElementById("p-kanji");
+    const qText = st.kDir==="k2r" ? curK.item.kanji : curK.item.reading;
+    el.innerHTML = '<div class="card"><div class="pills">'+
+      '<button class="pill '+(st.kSet==="L11-15"?"active":"")+'" data-ks="L11-15">漢字 L11-15 (12/3考)</button>'+
+      '<button class="pill '+(st.kSet==="L16-20"?"active":"")+'" data-ks="L16-20">漢字 L16-20 (12/21考)</button>'+
+      '<button class="pill '+(st.kDir==="k2r"?"active":"")+'" data-kd="k2r">看汉字选假名</button>'+
+      '<button class="pill '+(st.kDir==="r2k"?"active":"")+'" data-kd="r2k">看假名选汉字</button>'+
+      '<span class="tag tag-green" style="margin-left:auto;">连胜 '+st.kStreak+'</span></div>'+
+      '<div style="text-align:center;padding:18px;background:var(--bg);border-radius:12px;"><div style="font-size:2rem;font-weight:700;color:var(--indigo);">'+qText+'</div><div style="color:var(--muted);">中文意思：'+curK.item.meaning+'</div></div>'+
+      '<div class="opts">'+curK.opts.map(o=>'<button class="opt-btn" data-o="'+o+'">'+o+'</button>').join("")+'</div><div id="kFb"></div></div>';
+    el.querySelectorAll("[data-ks]").forEach(b=>b.addEventListener("click",()=>{ st.kSet=b.dataset.ks; pickKanji(); renderKanji(); save(); }));
+    el.querySelectorAll("[data-kd]").forEach(b=>b.addEventListener("click",()=>{ st.kDir=b.dataset.kd; pickKanji(); renderKanji(); save(); }));
+    el.querySelectorAll(".opt-btn").forEach(b=>b.addEventListener("click",()=>{
+      if(kAns) return; kAns=true;
+      const ok = b.dataset.o===curK.correct;
+      st.kStreak = ok ? st.kStreak+1 : 0; save();
+      el.querySelectorAll(".opt-btn").forEach(x=>{ x.disabled=true; if(x.dataset.o===curK.correct) x.classList.add("ok"); else if(x===b) x.classList.add("err"); });
+      document.getElementById("kFb").innerHTML = '<div class="fb '+(ok?"ok":"err")+'"><strong>'+(ok?"正确！":"错啦，答案是："+curK.correct)+'</strong><br>'+curK.item.tip+'<div style="margin-top:8px;"><button class="btn btn-primary" id="kNext">下一题 →</button></div></div>';
+      document.getElementById("kNext").addEventListener("click",()=>{ pickKanji(); renderKanji(); });
+    }));
+  }
+
+  function renderVocab(){
+    const el = document.getElementById("p-vocab");
+    const list = D.vocabL19_22.filter(v => (st.vCat==="all"||v.lesson===st.vCat) && (!st.vUnm||!st.mastered[v.id]));
+    const tot = D.vocabL19_22.length, dn = Object.values(st.mastered).filter(Boolean).length;
+    let body = "";
+    if(!list.length){ body='<div class="flash"><h3>当前分类已全部掌握！</h3></div>'; }
+    else {
+      if(st.vIdx>=list.length) st.vIdx=0;
+      const c = list[st.vIdx];
+      body = '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>第 '+(st.vIdx+1)+'/'+list.length+' 张</span><span class="tag '+(st.mastered[c.id]?"tag-green":"")+'">'+(st.mastered[c.id]?"已掌握":"待记")+'</span></div>'+
+        '<div class="flash" id="vCard"><span class="tag">'+c.lesson+' · '+c.pos+'</span><div style="font-size:1.9rem;font-weight:700;color:var(--indigo);margin:12px 0;">'+c.jp+'</div>'+
+        '<div class="'+(st.vFlip?"":"hidden")+'" style="border-top:1px dashed var(--border);padding-top:12px;margin-top:10px;"><div><strong>中文：</strong>'+c.cn+'</div><div style="color:var(--red);margin-top:4px;">⚠ '+c.tip+'</div></div>'+
+        '<div style="font-size:0.84rem;color:var(--muted);margin-top:8px;">'+(st.vFlip?"点击收起":"点击卡片翻转")+'</div></div>'+
+        '<div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;">'+
+        '<div><button class="btn btn-outline" id="vPrev">← 上一张</button> <button class="btn btn-outline" id="vNext">下一张 →</button></div>'+
+        '<div><button class="btn btn-amber" id="vRev">再刷</button> <button class="btn btn-green" id="vOk">记住了 ✓</button></div></div>';
+    }
+    el.innerHTML = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;"><strong>L19-22 ことば闪卡（已掌握 '+dn+'/'+tot+'）</strong><label><input type="checkbox" id="vUnmChk" '+(st.vUnm?"checked":"")+'> 只看未掌握</label></div>'+
+      '<div class="pills">'+["all","L19","L20","L21","L22"].map(k=>'<button class="pill '+(st.vCat===k?"active":"")+'" data-vc="'+k+'">'+(k==="all"?"全部(85)":k)+'</button>').join("")+'</div>'+body+'</div>';
+    el.querySelectorAll("[data-vc]").forEach(b=>b.addEventListener("click",()=>{ st.vCat=b.dataset.vc; st.vIdx=0; st.vFlip=false; renderVocab(); }));
+    document.getElementById("vUnmChk").addEventListener("change",(e)=>{ st.vUnm=e.target.checked; st.vIdx=0; st.vFlip=false; renderVocab(); });
+    if(list.length){
+      const c = list[st.vIdx];
+      document.getElementById("vCard").addEventListener("click",()=>{ st.vFlip=!st.vFlip; renderVocab(); });
+      document.getElementById("vPrev").addEventListener("click",()=>{ st.vIdx=(st.vIdx-1+list.length)%list.length; st.vFlip=false; renderVocab(); });
+      document.getElementById("vNext").addEventListener("click",()=>{ st.vIdx=(st.vIdx+1)%list.length; st.vFlip=false; renderVocab(); });
+      document.getElementById("vRev").addEventListener("click",()=>{ st.mastered[c.id]=false; st.vIdx=(st.vIdx+1)%list.length; st.vFlip=false; save(); renderVocab(); });
+      document.getElementById("vOk").addEventListener("click",()=>{ st.mastered[c.id]=true; st.vIdx=Math.min(st.vIdx+1,Math.max(0,list.length-1)); st.vFlip=false; save(); renderVocab(); });
+    }
+  }
+
+  let qAns = false;
+  function renderQuiz(){
+    const el = document.getElementById("p-quiz");
+    const pool = st.qFilter==="wrong" ? D.quizBank.filter(q=>st.wrong.includes(q.id)) : (st.qFilter==="all" ? D.quizBank : D.quizBank.filter(q=>q.unit===st.qFilter));
+    let body = "";
+    if(!pool.length){ body='<div style="text-align:center;padding:24px;"><h3>暂无题目（错题本已清空！）</h3></div>'; }
+    else {
+      if(st.qIdx>=pool.length) st.qIdx=0;
+      const q = pool[st.qIdx]; qAns = false;
+      body = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>第 '+(st.qIdx+1)+'/'+pool.length+' 题 · <span class="tag">'+q.lesson+'</span></strong>'+
+        '<div><button class="btn btn-outline" id="qPrev">←</button> <button class="btn btn-outline" id="qNext">→</button></div></div>'+
+        '<div style="font-size:1.1rem;font-weight:600;padding:12px;background:var(--bg);border-radius:10px;">'+q.stem+'</div>'+
+        '<div class="opts">'+q.options.map((o,i)=>'<button class="opt-btn" data-qi="'+i+'">'+String.fromCharCode(65+i)+'. '+o+'</button>').join("")+'</div><div id="qFb"></div>';
+    }
+    el.innerHTML = '<div class="card"><div class="pills">'+
+      '<button class="pill '+(st.qFilter==="all"?"active":"")+'" data-qf="all">全部40题</button>'+
+      '<button class="pill '+(st.qFilter==="L17-19"?"active":"")+'" data-qf="L17-19">L17-19 (20题)</button>'+
+      '<button class="pill '+(st.qFilter==="L20-22"?"active":"")+'" data-qf="L20-22">L20-22 (20题)</button>'+
+      '<button class="pill '+(st.qFilter==="wrong"?"active":"")+'" data-qf="wrong">错题本 ('+st.wrong.length+')</button></div>'+body+'</div>';
+    el.querySelectorAll("[data-qf]").forEach(b=>b.addEventListener("click",()=>{ st.qFilter=b.dataset.qf; st.qIdx=0; renderQuiz(); }));
+    if(pool.length){
+      const q = pool[st.qIdx];
+      document.getElementById("qPrev").addEventListener("click",()=>{ st.qIdx=(st.qIdx-1+pool.length)%pool.length; renderQuiz(); });
+      document.getElementById("qNext").addEventListener("click",()=>{ st.qIdx=(st.qIdx+1)%pool.length; renderQuiz(); });
+      el.querySelectorAll("[data-qi]").forEach(b=>b.addEventListener("click",()=>{
+        if(qAns) return; qAns=true;
+        const idx = Number(b.dataset.qi), ok = idx===q.answerIndex;
+        if(ok){ if(st.qFilter==="wrong") st.wrong=st.wrong.filter(id=>id!==q.id); }
+        else { if(!st.wrong.includes(q.id)) st.wrong.push(q.id); }
+        save();
+        el.querySelectorAll("[data-qi]").forEach(x=>{ x.disabled=true; const i=Number(x.dataset.qi); if(i===q.answerIndex) x.classList.add("ok"); else if(i===idx) x.classList.add("err"); });
+        document.getElementById("qFb").innerHTML = '<div class="fb '+(ok?"ok":"err")+'"><strong>'+(ok?"回答正确！":"错啦，选 "+String.fromCharCode(65+q.answerIndex))+'</strong><br>'+q.explain+'</div>';
+      }));
+    }
+  }
+
+  function renderEssay(){
+    const el = document.getElementById("p-essay");
+    el.innerHTML = D.essays.map(es=>'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong>'+es.title+'</strong><span class="tag">'+es.theme+'</span></div><p style="line-height:1.8;">'+es.jpHtml+'</p><p style="color:var(--muted);font-size:0.9rem;border-top:1px dashed var(--border);padding-top:6px;">'+es.cn+'</p></div>').join("") +
+      '<div class="card"><h3 style="margin:0 0 8px;color:var(--indigo);">20句考场万能加分金句</h3><ul style="padding-left:18px;margin:0;">'+D.goldenSentences.map(s=>'<li>'+s+'</li>').join("")+'</ul></div>';
+  }
+
+  document.getElementById("furiBtn").addEventListener("click",()=>{ st.furi=!st.furi; applyFuri(); save(); });
+  document.querySelectorAll("#mainNav button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.t)));
+  applyFuri(); updateProg(); renderPlan(); renderKanji(); renderVocab(); renderQuiz(); renderEssay(); switchTab(st.tab||"plan");
+})();
+  </script>
+</body>
+</html>
