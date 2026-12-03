@@ -2,10 +2,29 @@
 window.STUDY_HUB_CONFIG = {
   siteTitle: "我的随身学习空间",
   siteSubtitle: "互动刷题 · 竖屏讲义 · 随时点开即学",
-  updatedAt: "2026-12-02"
+  updatedAt: "2026-12-03"
 };
 
 window.STUDY_COURSES = [
+  {
+    id: "day-1204",
+    code: "05",
+    category: "每日3小时闯关",
+    badge: "12/04 明日专属",
+    accent: "emerald",
+    title: "12/04 图书馆 3 小时闯关包（15:20–18:20）",
+    desc: "第1关L14て形破冰+圆圆L15 · 第2关语校作业 · 第3关助词十大金刚+片假名(20题) · 第4关L19全22词三轮通关。",
+    date: "2026-12-03",
+    tags: ["12/04专属", "3小时闯关", "L14-15", "助词补漏", "L19单词"],
+    appUrl: "./courses/day-1204/",
+    appLabel: "进入今日 3 小时闯关",
+    pdfs: [
+      {
+        label: "12/04 手机竖屏精排讲义 PDF",
+        url: "./courses/day-1204/handout.pdf"
+      }
+    ]
+  },
   {
     id: "kanji-u11-15",
     code: "04",
