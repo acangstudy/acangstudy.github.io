@@ -50,14 +50,62 @@
     .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .pill { border: 1px solid var(--border); background: var(--bg); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; min-height: 38px; }
     .pill.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .home-back { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: 0.84rem; font-weight: 700; color: var(--indigo); background: var(--indigo-l); border: 1px solid #cbd9ec; border-radius: 999px; padding: 6px 12px; min-height: 36px; white-space: nowrap; transition: background 0.15s; }
+    .home-back:hover { background: #dce8f6; }
+    .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .step-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .step-btn { border: 1.5px solid var(--border); background: var(--surface); border-radius: 11px; padding: 10px 11px; text-align: left; cursor: pointer; transition: all 0.15s; min-height: 58px; }
+    .step-btn .s-kicker { font-size: 0.74rem; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .step-btn .s-title { font-size: 0.9rem; font-weight: 700; color: var(--indigo); margin-top: 2px; }
+    .step-btn.active { border-color: var(--indigo); background: var(--indigo); color: #fff; }
+    .step-btn.active .s-kicker { color: #d6e4f5; }
+    .step-btn.active .s-title { color: #fff; }
+    .study-h3 { margin: 0 0 8px; color: var(--indigo); font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .study-h4 { margin: 14px 0 6px; color: var(--indigo); font-size: 0.96rem; }
+    .rule-box { background: var(--indigo-l); border-left: 4px solid var(--indigo); border-radius: 8px; padding: 11px 13px; margin: 10px 0; font-size: 0.94rem; }
+    .trap-box { background: var(--red-l); border-left: 4px solid var(--red); border-radius: 8px; padding: 11px 13px; margin: 10px 0; font-size: 0.93rem; }
+    .ok-box { background: var(--green-l); border-left: 4px solid var(--green); border-radius: 8px; padding: 11px 13px; margin: 10px 0; font-size: 0.93rem; }
+    .amber-box { background: var(--amber-l); border-left: 4px solid var(--amber); border-radius: 8px; padding: 11px 13px; margin: 10px 0; font-size: 0.93rem; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; }
+    .study-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; min-width: 460px; }
+    .study-table th, .study-table td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; }
+    .study-table th { background: var(--alt); color: var(--indigo); font-weight: 700; white-space: nowrap; }
+    .study-table tr:nth-child(even) td { background: #fcfbf9; }
+    .hl-red { color: var(--red); font-weight: 700; }
+    .hl-indigo { color: var(--indigo); font-weight: 700; }
+    .hl-green { color: var(--green); font-weight: 700; }
+    .ex-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+    .ex-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .ex-jp { font-size: 1.03rem; font-weight: 600; color: var(--text); line-height: 1.9; }
+    .ex-cn { font-size: 0.87rem; color: var(--muted); margin-top: 2px; }
+    .ex-note { font-size: 0.84rem; color: var(--indigo); margin-top: 4px; }
+    .mini-q { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 12px 13px; margin-top: 10px; }
+    .mini-q-stem { font-weight: 700; font-size: 0.97rem; margin-bottom: 8px; line-height: 1.75; }
+    .mini-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 7px; }
+    .mini-opt { background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-align: left; min-height: 40px; }
+    .mini-opt.ok { border-color: var(--green); background: var(--green-l); color: var(--green); }
+    .mini-opt.err { border-color: var(--red); background: var(--red-l); color: var(--red); }
+    .mini-fb { margin-top: 8px; padding: 8px 10px; border-radius: 8px; font-size: 0.88rem; }
+    .mini-fb.ok { background: var(--green-l); color: #1d573d; border: 1px solid #b5dfc9; }
+    .mini-fb.err { background: var(--red-l); color: #9c2b1c; border: 1px solid #f2c0b9; }
+    .jump-btn { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 3px 9px; font-size: 0.78rem; font-weight: 700; color: var(--indigo); background: var(--indigo-l); border: 1px solid #cbd9ec; border-radius: 999px; cursor: pointer; vertical-align: middle; }
+    .jump-btn:hover { background: #dce8f6; }
+    .pdf-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .pdf-chip { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: 0.82rem; font-weight: 600; color: var(--indigo); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+    .pdf-chip:hover { border-color: var(--indigo); background: var(--indigo-l); }
+    .step-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    @media print { .home-back { display: none !important; } }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-in">
       <div>
-        <h1>12月 Qクラス 全能互动刷题系统</h1>
-        <div style="font-size:0.82rem;color:var(--muted);">20天逐日打卡 · 汉字双向闯关 · L19-22闪卡 · 40题模拟</div>
+        <div class="title-row">
+          <a class="home-back" href="../../" aria-label="返回学习大厅首页">← 返回学习大厅</a>
+          <h1>12月 Qクラス 全能互动刷题系统</h1>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">20天逐日打卡 · L17-19深度精讲 · 汉字双向闯关 · L19-22闪卡 · 40题模拟</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <span class="tag tag-green" id="progPill">打卡 0%</span>
@@ -66,15 +114,17 @@
     </div>
     <nav class="nav" id="mainNav">
       <button class="active" data-t="plan" type="button">1. 20天逐日打卡</button>
-      <button data-t="kanji" type="button">2. 汉字 L11-20 闯关</button>
-      <button data-t="vocab" type="button">3. L19-22 单词闪卡</button>
-      <button data-t="quiz" type="button">4. 40题全真模拟</button>
-      <button data-t="essay" type="button">5. 作文模板 &amp; 20金句</button>
+      <button data-t="l1719" type="button">2. L17-19 冲刺精讲</button>
+      <button data-t="kanji" type="button">3. 汉字 L11-20 闯关</button>
+      <button data-t="vocab" type="button">4. L19-22 单词闪卡</button>
+      <button data-t="quiz" type="button">5. 40题全真模拟</button>
+      <button data-t="essay" type="button">6. 作文模板 &amp; 20金句</button>
     </nav>
   </header>
 
   <main class="wrap">
     <section class="panel active" id="p-plan"></section>
+    <section class="panel" id="p-l1719"></section>
     <section class="panel" id="p-kanji"></section>
     <section class="panel" id="p-vocab"></section>
     <section class="panel" id="p-quiz"></section>
@@ -564,11 +614,583 @@ window.Q_PLAN_DATA = {
 
   </script>
   <script>
+window.L1719_GUIDE = [
+  {
+    id: "s0",
+    step: "Step 0",
+    time: "建议 20 分钟",
+    title: "动词 3 秒分类 & 五十音段位",
+    dayHint: "对应 Day 1（12/02）前 20 分钟 · 先治好“分不清几类”的病根",
+    html: `
+      <div class="card">
+        <h3 class="study-h3">为什么一刷 L17～19 题就蒙？ <span class="tag tag-red">先看这 3 句话</span></h3>
+        <div class="rule-box">
+          <strong>真相只有一个：</strong>第 17 课（ない形）、第 18 课（辞书形）、第 19 课（た形）全是<strong>“根据动词分类来变形”</strong>。<br>
+          如果你还没看懂一个动词是几类，或者不知道 <code>い段 → あ段/う段</code> 怎么变，直接刷题就等于瞎猜！<br>
+          <strong>花 20 分钟把这一页吃透，后面三课立刻畅通无阻。</strong>
+        </div>
+
+        <h4 class="study-h4">① 动词 3 秒分类法（从学校最熟悉的「ます形」出发）</h4>
+        <div class="table-scroll">
+          <table class="study-table">
+            <thead>
+              <tr><th>步骤</th><th>动词类别</th><th>一眼判断口诀</th><th>必背代表词</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第 1 步</strong></td>
+                <td><span class="hl-red">三类动词</span>（不规则）</td>
+                <td>全日语<strong>就这 2 个</strong>！先排掉它们</td>
+                <td><ruby>来<rt>き</rt></ruby>ます（来）、します / <ruby>勉強<rt>べんきょう</rt></ruby>します、<ruby>掃除<rt>そうじ</rt></ruby>します、<ruby>洗濯<rt>せんたく</rt></ruby>します</td>
+              </tr>
+              <tr>
+                <td><strong>第 2 步</strong></td>
+                <td><span class="hl-indigo">二类动词</span>（最乖巧）</td>
+                <td>看 <strong>ます 前面那个假名</strong>：<br>① 只要是 <strong>え段</strong>（え・け・せ・て・ね・へ・め・れ），<strong>100% 二类</strong>！<br>② 加上下面<strong>「8 大い段伪装者」</strong></td>
+                <td><ruby>食<rt>た</rt></ruby>べます（べ=え段）、<ruby>見<rt>み</rt></ruby>せます（せ=え段）、<ruby>教<rt>おし</rt></ruby>えます（え=え段）、<ruby>寝<rt>ね</rt></ruby>ます（ね=え段）</td>
+              </tr>
+              <tr>
+                <td><strong>第 3 步</strong></td>
+                <td><span class="hl-green">一类动词</span>（主力军）</td>
+                <td>排掉三类和二类，<strong>剩下所有 ます 前是 い段 的全是 一类</strong>！</td>
+                <td><ruby>飲<rt>の</rt></ruby>みます、<ruby>読<rt>よ</rt></ruby>みます、<ruby>使<rt>つか</rt></ruby>います、<ruby>撮<rt>と</rt></ruby>ります、<ruby>帰<rt>かえ</rt></ruby>ります、<ruby>登<rt>のぼ</rt></ruby>ります</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="study-h4">② 考场必背「8 大二类伪装者」（ます前是 い段，但其实是二类！）</h4>
+        <div class="trap-box">
+          <strong>一句话画面口诀（背 3 遍就忘不掉）：</strong><br>
+          早上<strong>起床</strong>(<ruby>起<rt>お</rt></ruby>きます) → <strong>看见</strong>(<ruby>見<rt>み</rt></ruby>ます)家里<strong>有人在</strong>(います) → <strong>借</strong>(<ruby>借<rt>か</rt></ruby>ります)辆车出门<strong>下车</strong>(<ruby>降<rt>お</rt></ruby>ります) → 回家<strong>冲澡</strong>(<ruby>浴<rt>あ</rt></ruby>びます) → <strong>穿衣</strong>(<ruby>着<rt>き</rt></ruby>ます) → 搞定<strong>能做到</strong>(できます)！
+        </div>
+        <div class="table-scroll">
+          <table class="study-table">
+            <thead>
+              <tr><th>伪装者（二类）</th><th>中文意思</th><th>直接去ます变形示范</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><ruby>起<rt>お</rt></ruby>きます</td><td>起床</td><td>ない形：<ruby>起<rt>お</rt></ruby>きない ／ 辞书形：<ruby>起<rt>お</rt></ruby>きる ／ た形：<ruby>起<rt>お</rt></ruby>きた</td></tr>
+              <tr><td><ruby>見<rt>み</rt></ruby>ます</td><td>看、看见</td><td>ない形：<ruby>見<rt>み</rt></ruby>ない ／ 辞书形：<ruby>見<rt>み</rt></ruby>る ／ た形：<ruby>見<rt>み</rt></ruby>た</td></tr>
+              <tr><td>います</td><td>在（人/动物）</td><td>ない形：いない ／ 辞书形：いる ／ た形：いた</td></tr>
+              <tr><td><ruby>借<rt>か</rt></ruby>ります</td><td>借入</td><td>ない形：<ruby>借<rt>か</rt></ruby>りない ／ 辞书形：<ruby>借<rt>か</rt></ruby>りる ／ た形：<ruby>借<rt>か</rt></ruby>りた</td></tr>
+              <tr><td><ruby>降<rt>お</rt></ruby>ります</td><td>下（车）</td><td>ない形：<ruby>降<rt>お</rt></ruby>りない ／ 辞书形：<ruby>降<rt>お</rt></ruby>りる ／ た形：<ruby>降<rt>お</rt></ruby>りた</td></tr>
+              <tr><td><ruby>浴<rt>あ</rt></ruby>びます</td><td>淋（浴）</td><td>ない形：<ruby>浴<rt>あ</rt></ruby>びない ／ 辞书形：<ruby>浴<rt>あ</rt></ruby>びる ／ た形：<ruby>浴<rt>あ</rt></ruby>びた</td></tr>
+              <tr><td><ruby>着<rt>き</rt></ruby>ます</td><td>穿（上衣）</td><td>ない形：<ruby>着<rt>き</rt></ruby>ない ／ 辞书形：<ruby>着<rt>き</rt></ruby>る ／ た形：<ruby>着<rt>き</rt></ruby>た</td></tr>
+              <tr><td>できます</td><td>会、能、完成</td><td>ない形：できない ／ 辞书形：できる ／ た形：できた</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="amber-box">
+          <strong>⚠ 反向避坑！这 4 个词长得像伪装者，但它们是正宗【一类动词】：</strong><br>
+          <ruby>帰<rt>かえ</rt></ruby>ります（回家）｜ <ruby>登<rt>のぼ</rt></ruby>ります（登山）｜ <ruby>入<rt>はい</rt></ruby>ります（进入）｜ <ruby>要<rt>い</rt></ruby>ります（需要）<br>
+          口诀：不在上面 8 个名单里的 い段，一律当正宗一类变！所以是 <span class="hl-red"><ruby>帰<rt>かえ</rt></ruby>る / <ruby>帰<rt>かえ</rt></ruby>らない / <ruby>帰<rt>かえ</rt></ruby>った</span>（绝对不是 帰りる！）。
+        </div>
+
+        <h4 class="study-h4">③ 一类动词变形神器：五十音 9 行段位速查表</h4>
+        <p style="font-size:0.9rem;color:var(--muted);margin:0 0 6px;">一类动词变 L17（ない形）往左移到 <strong>あ段</strong>；变 L18（辞书形）往右移到 <strong>う段</strong>。做题卡壳时立刻查这张表！</p>
+        <div class="table-scroll">
+          <table class="study-table">
+            <thead>
+              <tr><th>ます前假名（い段）</th><th>← L17 ない形（あ段）</th><th>→ L18 辞书形（う段）</th><th>高频例词</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>い</strong>（注意超级大坑！）</td><td><span class="hl-red">わ</span>（绝不是 あ！）</td><td><strong>う</strong></td><td><ruby>使<rt>つか</rt></ruby>います → <ruby>使<rt>つか</rt></ruby>わない / <ruby>使<rt>つか</rt></ruby>う</td></tr>
+              <tr><td><strong>き ／ ぎ</strong></td><td><strong>か ／ が</strong></td><td><strong>く ／ ぐ</strong></td><td><ruby>書<rt>か</rt></ruby>きます → <ruby>書<rt>か</rt></ruby>かない / <ruby>書<rt>か</rt></ruby>く</td></tr>
+              <tr><td><strong>し</strong></td><td><strong>さ</strong></td><td><strong>す</strong></td><td><ruby>話<rt>はな</rt></ruby>します → <ruby>話<rt>はな</rt></ruby>さない / <ruby>話<rt>はな</rt></ruby>す</td></tr>
+              <tr><td><strong>ち</strong></td><td><strong>た</strong></td><td><strong>つ</strong></td><td><ruby>待<rt>ま</rt></ruby>ちます → <ruby>待<rt>ま</rt></ruby>たない / <ruby>待<rt>ま</rt></ruby>つ</td></tr>
+              <tr><td><strong>に</strong></td><td><strong>な</strong></td><td><strong>ぬ</strong></td><td><ruby>死<rt>し</rt></ruby>にます → <ruby>死<rt>し</rt></ruby>なない / <ruby>死<rt>し</rt></ruby>ぬ</td></tr>
+              <tr><td><strong>び</strong></td><td><strong>ば</strong></td><td><strong>ぶ</strong></td><td><ruby>遊<rt>あそ</rt></ruby>びます → <ruby>遊<rt>あそ</rt></ruby>ばない / <ruby>遊<rt>あそ</rt></ruby>ぶ</td></tr>
+              <tr><td><strong>み</strong></td><td><strong>ま</strong></td><td><strong>む</strong></td><td><ruby>飲<rt>の</rt></ruby>みます → <ruby>飲<rt>の</rt></ruby>まない / <ruby>飲<rt>の</rt></ruby>む</td></tr>
+              <tr><td><strong>り</strong></td><td><strong>ら</strong></td><td><strong>る</strong></td><td><ruby>撮<rt>と</rt></ruby>ります → <ruby>撮<rt>と</rt></ruby>らない / <ruby>撮<rt>と</rt></ruby>る</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `,
+    quizTitle: "微闯关①：3 秒判动词分类（先练熟分类，再碰变形！）",
+    quizzes: [
+      { id: "m0_1", stem: "「<ruby>見<rt>み</rt></ruby>せます（给…看）」是几类动词？", opts: ["一类动词", "二类动词", "三类动词"], ans: 1, exp: "ます前面是「せ」（え段），100% 是二类动词！" },
+      { id: "m0_2", stem: "「<ruby>起<rt>お</rt></ruby>きます（起床）」是几类动词？", opts: ["一类动词", "二类动词", "三类动词"], ans: 1, exp: "虽然ます前是い段「き」，但它是 8 大二类伪装者之一！" },
+      { id: "m0_3", stem: "「<ruby>帰<rt>かえ</rt></ruby>ります（回家）」是几类动词？", opts: ["一类动词", "二类动词", "三类动词"], ans: 0, exp: "不在 8 大伪装者名单里，ます前是「り」（い段），正宗一类动词！" },
+      { id: "m0_4", stem: "「<ruby>借<rt>か</rt></ruby>ります（借入）」是几类动词？", opts: ["一类动词", "二类动词", "三类动词"], ans: 1, exp: "「借ります」在 8 大伪装者口诀里（借辆车出门），是二类动词！" },
+      { id: "m0_5", stem: "「<ruby>来<rt>き</rt></ruby>ます（来）」是几类动词？", opts: ["一类动词", "二类动词", "三类动词"], ans: 2, exp: "三类动词全日语就 2 个：「来ます」和「します」！不要和「着ます（穿，二类）」混了。" },
+      { id: "m0_6", stem: "「<ruby>掃除<rt>そうじ</rt></ruby>します（打扫）」是几类动词？", opts: ["一类动词", "二类动词", "三类动词"], ans: 2, exp: "名词 + します 全都是三类动词。" },
+      { id: "m0_7", stem: "「<ruby>登<rt>のぼ</rt></ruby>ります（登山）」是几类动词？", opts: ["一类动词", "二类动词", "三类动词"], ans: 0, exp: "ます前是「り」（い段），不在 8 大伪装者里，正宗一类动词。" },
+      { id: "m0_8", stem: "「<ruby>使<rt>つか</rt></ruby>います（使用）」是几类动词？", opts: ["一类动词", "二类动词", "三类动词"], ans: 0, exp: "ます前是「い」（い段），正宗一类动词（变ない形时注意 い→わ！）。" }
+    ]
+  },
+  {
+    id: "s1",
+    step: "Step 1",
+    time: "建议 30 分钟",
+    title: "L17 ない形 & 3 大句型",
+    dayHint: "对应 Day 1（12/02）后 30 分钟 · 攻克「请不要 / 必须 / 不必」",
+    html: `
+      <div class="card">
+        <h3 class="study-h3">第 17 课彻底讲透：<span class="hl-red">ない形</span> 变形（4 条口诀）</h3>
+        <div class="rule-box">
+          <strong>先懂人话含义：</strong>「ない形」就是动词的<strong>“普通体否定（不……）”</strong>，比如「不吃 / 不去 / 不拍」。第 17 课的 3 个大考句型全部搭在它身上！
+        </div>
+        <div class="table-scroll">
+          <table class="study-table">
+            <thead>
+              <tr><th>类别</th><th>变形口诀（背熟！）</th><th>高频示范（ます形 → ない形）</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一类（一般）</strong></td>
+                <td>去ます，い段 → <strong>あ段 ＋ ない</strong></td>
+                <td><ruby>撮<rt>と</rt></ruby>ります → <ruby>撮<rt>と</rt></ruby>ら<span class="hl-indigo">ない</span><br><ruby>飲<rt>の</rt></ruby>みます → <ruby>飲<rt>の</rt></ruby>ま<span class="hl-indigo">ない</span><br><ruby>書<rt>か</rt></ruby>きます → <ruby>書<rt>か</rt></ruby>か<span class="hl-indigo">ない</span></td>
+              </tr>
+              <tr>
+                <td><strong>一类（陷阱①）</strong></td>
+                <td>ます前是 <strong>い</strong> 时：<span class="hl-red">い → わ ＋ ない</span></td>
+                <td><ruby>使<rt>つか</rt></ruby>います → <ruby>使<rt>つか</rt></ruby><span class="hl-red">わ</span>ない<br><ruby>買<rt>か</rt></ruby>います → <ruby>買<rt>か</rt></ruby><span class="hl-red">わ</span>ない<br><ruby>吸<rt>す</rt></ruby>います → <ruby>吸<rt>す</rt></ruby><span class="hl-red">わ</span>ない</td>
+              </tr>
+              <tr>
+                <td><strong>一类（陷阱②）</strong></td>
+                <td><span class="hl-red">あります → ない</span>（整词直接变！）</td>
+                <td><ruby>時間<rt>じかん</rt></ruby>があります → <ruby>時間<rt>じかん</rt></ruby>が<span class="hl-red">ない</span>（绝不是 あらない！）</td>
+              </tr>
+              <tr>
+                <td><strong>二类（含8伪装）</strong></td>
+                <td>最简单！<strong>去ます ＋ ない</strong></td>
+                <td><ruby>見<rt>み</rt></ruby>せます → <ruby>見<rt>み</rt></ruby>せない<br><ruby>起<rt>お</rt></ruby>きます → <ruby>起<rt>お</rt></ruby>きない（伪装者！）<br><ruby>食<rt>た</rt></ruby>べます → <ruby>食<rt>た</rt></ruby>べない</td>
+              </tr>
+              <tr>
+                <td><strong>三类（2个）</strong></td>
+                <td>死背：<span class="hl-red"><ruby>来<rt>き</rt></ruby>ます → <ruby>来<rt>こ</rt></ruby>ない</span> ／ <strong>します → しない</strong></td>
+                <td><ruby>来<rt>き</rt></ruby>ます → <span class="hl-red">こない</span>（读音变 こ！）<br><ruby>心配<rt>しんぱい</rt></ruby>します → <ruby>心配<rt>しんぱい</rt></ruby>しない</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="study-h4">L17 考场 3 大核心句型（看懂括号怎么切！）</h4>
+        <div class="trap-box">
+          <strong>考场填空超重要提醒：</strong><br>
+          语校试卷经常把 <code>ないで ください</code>、<code>なければ なりません</code>、<code>なくても いいです</code> 印在括号<strong>后面</strong>！<br>
+          例如：<code>ここで 写真を（　　）ないで ください。</code><br>
+          👉 因为 <code>ない</code> 已经印在括号外了，括号里<strong>只填「ない形去掉ない」剩下的词干</strong>（比如 <code>撮ら</code>、<code>起き</code>、<code>こ</code>、<code>使わ</code>）！千万别多写一个 <code>ない</code>！
+        </div>
+
+        <div class="ok-box">
+          <strong>句型 1：<code>～ないで ください</code> ＝ 请不要……</strong>（委婉禁止，串联 L14 <code>～てください</code> 请做……）
+        </div>
+        <div class="ex-list">
+          <div class="ex-item">
+            <div class="ex-jp">ここで <ruby>写真<rt>しゃしん</rt></ruby>を <span class="hl-red"><ruby>撮<rt>と</rt></ruby>らないで</span> ください。</div>
+            <div class="ex-cn">请不要在这里拍照。（<ruby>撮<rt>と</rt></ruby>ります 一类：り→ら）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp">お<ruby>金<rt>かね</rt></ruby>を <span class="hl-red"><ruby>使<rt>つか</rt></ruby>わないで</span> ください。</div>
+            <div class="ex-cn">请不要花钱。（<ruby>使<rt>つか</rt></ruby>います 一类陷阱：い→わ）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>心配<rt>しんぱい</rt></ruby><span class="hl-red">しないで</span> ください。</div>
+            <div class="ex-cn">请不要担心。（三类：します→しない）</div>
+          </div>
+        </div>
+
+        <div class="ok-box">
+          <strong>句型 2：<code>～なければ なりません</code> ＝ 必须……</strong>（把 ない形 最后的 <code>い</code> 去掉 ＋ <code>ければなりません</code>）
+        </div>
+        <div class="ex-list">
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>薬<rt>くすり</rt></ruby>を <span class="hl-red"><ruby>飲<rt>の</rt></ruby>まなければ</span> なりません。</div>
+            <div class="ex-cn">必须吃药。（<ruby>飲<rt>の</rt></ruby>みます → <ruby>飲<rt>の</rt></ruby>まない → <ruby>飲<rt>の</rt></ruby>まなければなりません）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>今日<rt>きょう</rt></ruby> <ruby>会社<rt>かいしゃ</rt></ruby>へ <span class="hl-red"><ruby>来<rt>こ</rt></ruby>なければ</span> なりません。</div>
+            <div class="ex-cn">今天必须来公司。（<ruby>来<rt>き</rt></ruby>ます → こない → こなければなりません）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>切符<rt>きっぷ</rt></ruby>を <span class="hl-red"><ruby>見<rt>み</rt></ruby>せなければ</span> なりません。</div>
+            <div class="ex-cn">必须出示车票。（<ruby>見<rt>み</rt></ruby>せます 二类 → <ruby>見<rt>み</rt></ruby>せない → <ruby>見<rt>み</rt></ruby>せなければなりません）</div>
+          </div>
+        </div>
+
+        <div class="ok-box">
+          <strong>句型 3：<code>～なくても いいです</code> ＝ 不……也可以 / 不必……</strong>（把 ない形 最后的 <code>い</code> 去掉 ＋ <code>くてもいいです</code>）
+        </div>
+        <div class="amber-box">
+          <strong>旧知识串联（防混）：</strong><br>
+          • L15 学过 <code>～ても いいです</code> ＝ 可以做……（肯定许可）<br>
+          • L17 新学 <code>～なくても いいです</code> ＝ <strong>不做</strong>也可以（免除义务，正是 <code>～なければなりません</code> 必须做 的反义！）
+        </div>
+        <div class="ex-list">
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>明日<rt>あした</rt></ruby> <ruby>早<rt>はや</rt></ruby>く <span class="hl-red"><ruby>起<rt>お</rt></ruby>きなくても</span> いいです。</div>
+            <div class="ex-cn">明天不用早起也可以。（<ruby>起<rt>お</rt></ruby>きます 是 8 大伪装者二类 → <ruby>起<rt>お</rt></ruby>きない → <ruby>起<rt>お</rt></ruby>きなくてもいいです）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>土曜日<rt>どようび</rt></ruby>は <ruby>学校<rt>がっこう</rt></ruby>へ <span class="hl-red"><ruby>行<rt>い</rt></ruby>かなくても</span> いいです。</div>
+            <div class="ex-cn">周六不去学校也可以。（<ruby>行<rt>い</rt></ruby>きます 一类：き→か）</div>
+          </div>
+        </div>
+      </div>
+    `,
+    quizTitle: "微闯关②：L17 ない形变形与句型过渡（6 题）",
+    quizzes: [
+      { id: "m1_1", stem: "把「<ruby>買<rt>か</rt></ruby>います（买）」变成 ない形 是？", opts: ["買あない", "買わない", "買いない", "買らない"], ans: 1, exp: "一类动词ます前是「い」，必须变「わ」＋ない → 買わない！" },
+      { id: "m1_2", stem: "把「あります（有）」变成 ない形 是？", opts: ["あらない", "あわない", "ない", "いない"], ans: 2, exp: "超级特例：「あります」的ない形直接就是「ない」（没有 あらない 这个词）。" },
+      { id: "m1_3", stem: "把「<ruby>来<rt>き</rt></ruby>ます（来）」变成 ない形 是？", opts: ["きない", "こない", "くない", "かいない"], ans: 1, exp: "三类「来ます」的ない形读音变成「こない」。" },
+      { id: "m1_4", stem: "把「<ruby>起<rt>お</rt></ruby>きます（起床）」变成 ない形 是？", opts: ["起きない", "起かない", "起わない", "起らない"], ans: 0, exp: "「起きます」是 8 大二类伪装者，直接去ます＋ない → 起きない。" },
+      { id: "m1_5", stem: "ここで たばこを（　　）ないで ください。（<ruby>吸<rt>す</rt></ruby>います）", opts: ["吸わ", "吸あ", "吸い", "吸って"], ans: 0, exp: "「吸います」一类（い→わ），括号外已有「ないで」，括号里填词干「吸わ」。" },
+      { id: "m1_6", stem: "「不用脱鞋也可以」的正确日语句尾触发词是？", opts: ["～ないでください", "～なければなりません", "～なくてもいいです", "～ことができます"], ans: 2, exp: "「不…也可以 / 不必…」用「～なくてもいいです」（靴を脱がなくてもいいです）。" }
+    ]
+  },
+  {
+    id: "s2",
+    step: "Step 2",
+    time: "建议 30 分钟",
+    title: "L18 辞书形 & 3 大句型",
+    dayHint: "对应 Day 2（12/03）前 30 分钟 · 攻克「会做 / 爱好 / 在…之前」",
+    html: `
+      <div class="card">
+        <h3 class="study-h3">第 18 课彻底讲透：<span class="hl-indigo">辞书形（原形）</span> 变形</h3>
+        <div class="rule-box">
+          <strong>先懂人话含义：</strong>「辞书形」就是词典里查到的<strong>动词原形</strong>（全部以 <strong>う段假名</strong> 结尾）。所有动词的辞书形变化规则超级整齐，只有 3 条！
+        </div>
+        <div class="table-scroll">
+          <table class="study-table">
+            <thead>
+              <tr><th>类别</th><th>变形口诀</th><th>高频示范（ます形 → 辞书形）</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一类动词</strong></td>
+                <td>去ます，い段 → <strong>う段</strong></td>
+                <td><ruby>読<rt>よ</rt></ruby>みます → <ruby>読<rt>よ</rt></ruby><span class="hl-indigo">む</span> ｜ <ruby>作<rt>つく</rt></ruby>ります → <ruby>作<rt>つく</rt></ruby><span class="hl-indigo">る</span><br><ruby>書<rt>か</rt></ruby>きます → <ruby>書<rt>か</rt></ruby><span class="hl-indigo">く</span> ｜ <ruby>買<rt>か</rt></ruby>います → <ruby>買<rt>か</rt></ruby><span class="hl-indigo">う</span><br><ruby>帰<rt>かえ</rt></ruby>ります → <span class="hl-red"><ruby>帰<rt>かえ</rt></ruby>る</span>（正宗一类：り→る！）</td>
+              </tr>
+              <tr>
+                <td><strong>二类（含8伪装）</strong></td>
+                <td><strong>去ます ＋ る</strong></td>
+                <td><ruby>食<rt>た</rt></ruby>べます → <ruby>食<rt>た</rt></ruby>べ<span class="hl-indigo">る</span> ｜ <ruby>見<rt>み</rt></ruby>ます → <ruby>見<rt>み</rt></ruby><span class="hl-indigo">る</span><br><ruby>借<rt>か</rt></ruby>ります → <span class="hl-red"><ruby>借<rt>か</rt></ruby>りる</span>（伪装者：留住 り 再加 る！）</td>
+              </tr>
+              <tr>
+                <td><strong>三类（2个）</strong></td>
+                <td>死背：<span class="hl-red"><ruby>来<rt>き</rt></ruby>ます → <ruby>来<rt>く</rt></ruby>る</span> ／ <strong>します → する</strong></td>
+                <td><ruby>来<rt>き</rt></ruby>ます → <span class="hl-red">くる</span>（读音变 く！）<br><ruby>運転<rt>うんてん</rt></ruby>します → <ruby>運転<rt>うんてん</rt></ruby>する</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trap-box">
+          <strong>考场最爱考的“双胞胎对比”：</strong><br>
+          • <ruby>帰<rt>かえ</rt></ruby>ります（回家，一类）→ <span class="hl-red"><ruby>帰<rt>かえ</rt></ruby>る</span>（り直接变成る，没有 帰りる！）<br>
+          • <ruby>借<rt>か</rt></ruby>ります（借入，二类伪装者）→ <span class="hl-red"><ruby>借<rt>か</rt></ruby>りる</span>（去ます直接加る，不是 借る！）
+        </div>
+
+        <h4 class="study-h4">L18 考场 3 大核心句型</h4>
+        <div class="ok-box">
+          <strong>句型 1：<code>V辞书形 ＋ ことが できます</code> ＝ 会 / 能够……</strong><br>
+          <span style="font-size:0.88rem;">名词可以直接说 <code><ruby>日本語<rt>にほんご</rt></ruby>が できます</code>（会日语）；如果是动词，必须先用 <code>辞书形＋こと</code> 打包成名词，再接 <code>ができます</code>！</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-item">
+            <div class="ex-jp">ミラーさんは <ruby>漢字<rt>かんじ</rt></ruby>を <span class="hl-indigo"><ruby>読<rt>よ</rt></ruby>む</span> ことが できます。</div>
+            <div class="ex-cn">米勒先生会读汉字。（<ruby>読<rt>よ</rt></ruby>みます → <ruby>読<rt>よ</rt></ruby>む）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp">ここで <ruby>本<rt>ほん</rt></ruby>を <span class="hl-indigo"><ruby>借<rt>か</rt></ruby>りる</span> ことが できます。</div>
+            <div class="ex-cn">在这里可以借书。（<ruby>借<rt>か</rt></ruby>ります 二类伪装者 → <ruby>借<rt>か</rt></ruby>りる）</div>
+          </div>
+        </div>
+
+        <div class="ok-box">
+          <strong>句型 2：<code><ruby>趣味<rt>しゅみ</rt></ruby>は V辞书形 ＋ ことです</code> ＝ 爱好是……</strong><br>
+          <span style="font-size:0.88rem;">同样是因为日语里“主语是……”后面要接名词，所以把动词用 <code>辞书形＋こと</code> 变成“……这件事”。</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>私<rt>わたし</rt></ruby>の <ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>料理<rt>りょうり</rt></ruby>を <span class="hl-indigo"><ruby>作<rt>つく</rt></ruby>る</span> ことです。</div>
+            <div class="ex-cn">我的爱好是做菜。（<ruby>作<rt>つく</rt></ruby>ります → <ruby>作<rt>つく</rt></ruby>る）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>映画<rt>えいが</rt></ruby>を <span class="hl-indigo"><ruby>見<rt>み</rt></ruby>る</span> ことです。</div>
+            <div class="ex-cn">爱好是看电影。（<ruby>見<rt>み</rt></ruby>ます 二类 → <ruby>見<rt>み</rt></ruby>る）</div>
+          </div>
+        </div>
+
+        <div class="ok-box">
+          <strong>句型 3：<code>～まえに</code> ＝ 在……之前</strong>（3 种接续一次拿全！）
+        </div>
+        <div class="trap-box">
+          <strong>⚠ 考场头号铁律（必考！）：</strong><br>
+          只要看到 <code>まえに</code>，前面是动词时<strong>永远只接辞书形</strong>！就算后面主句是过去式（<code>買いました / 勉強しました</code>），前面也<strong>绝对不能用 た形</strong>！<br>
+          • 动词：<code>V辞书形 ＋ まえに</code>（<ruby>寝<rt>ね</rt></ruby>る まえに、本を読みます）<br>
+          • 名词：<code>N ＋ の ＋ まえに</code>（<ruby>食事<rt>しょくじ</rt></ruby><strong>の</strong> まえに、手を洗います）<br>
+          • 时间段：<code>期间 ＋ まえに</code>（不加の！3<ruby>年<rt>ねん</rt></ruby> まえに、日本へ来ました）
+        </div>
+        <div class="ex-list">
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>国<rt>くに</rt></ruby>へ <span class="hl-red"><ruby>帰<rt>かえ</rt></ruby>る</span> まえに、お<ruby>土産<rt>みやげ</rt></ruby>を <ruby>買<rt>か</rt></ruby>いました。</div>
+            <div class="ex-cn">回国之前，买了伴手礼。（虽然「买了」是过去式，まえに 前仍用辞书形「帰る」！）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>日本<rt>にほん</rt></ruby>へ <span class="hl-red"><ruby>来<rt>く</rt></ruby>る</span> まえに、<ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>しました。</div>
+            <div class="ex-cn">来日本之前，学了日语。（<ruby>来<rt>き</rt></ruby>ます 辞书形是「くる」！）</div>
+          </div>
+        </div>
+      </div>
+    `,
+    quizTitle: "微闯关③：L18 辞书形变形与まえに铁律（6 题）",
+    quizzes: [
+      { id: "m2_1", stem: "把「<ruby>借<rt>か</rt></ruby>ります（借入）」变成 辞书形 是？", opts: ["借る", "借りる", "借りて", "借った"], ans: 1, exp: "「借ります」是 8 大二类伪装者，去ます＋る → 借りる！" },
+      { id: "m2_2", stem: "把「<ruby>帰<rt>かえ</rt></ruby>ります（回家）」变成 辞书形 是？", opts: ["帰りる", "帰る", "帰って", "帰った"], ans: 1, exp: "「帰ります」是正宗一类动词，い段「り」变う段「る」→ 帰る！" },
+      { id: "m2_3", stem: "把「<ruby>来<rt>き</rt></ruby>ます（来）」变成 辞书形 是？", opts: ["きる", "くる", "こる", "きた"], ans: 1, exp: "三类动词「来ます」辞书形固定读作「くる」。" },
+      { id: "m2_4", stem: "<ruby>寝<rt>ね</rt></ruby>る まえに、<ruby>日記<rt>にっき</rt></ruby>を 書きました。如果把「寝る」换成「<ruby>食事<rt>しょくじ</rt></ruby>（名词）」，应该怎么接 まえに？", opts: ["食事 まえに", "食事の まえに", "食事を まえに", "食事な まえに"], ans: 1, exp: "名词接 まえに 必须加「の」→ 食事の まえに。" },
+      { id: "m2_5", stem: "「来日本之前，买过相机。」括号里该填？<ruby>日本<rt>にほん</rt></ruby>へ（　　）まえに、カメラを <ruby>買<rt>か</rt></ruby>いました。", opts: ["きた", "きて", "くる", "こない"], ans: 2, exp: "铁律！不管主句是不是过去式，まえに 前面永远只接辞书形「くる」！" },
+      { id: "m2_6", stem: "<ruby>私<rt>わたし</rt></ruby>は ピアノを（　　）ことが できます。（<ruby>弾<rt>ひ</rt></ruby>きます）", opts: ["弾き", "弾いて", "弾く", "弾いた"], ans: 2, exp: "「～ことができます」前接辞书形：弾きます（一类，き→く）→ 弾く。" }
+    ]
+  },
+  {
+    id: "s3",
+    step: "Step 3",
+    time: "建议 40 分钟",
+    title: "L19 た形 & 3 大句型",
+    dayHint: "对应 Day 2（12/03）中段 40 分钟 · 串联 L14 て形，拿满第 19 课高分",
+    html: `
+      <div class="card">
+        <h3 class="study-h3">第 19 课彻底讲透：<span class="hl-green">た形</span> ＝ L14 て形的 100% 双胞胎！</h3>
+        <div class="rule-box">
+          <strong>省掉一半记忆量！</strong><br>
+          第 19 课的 <code>た形</code>（表示动作的普通体过去式），变形规则和第 14 课的 <code>て形</code> <strong>一模一样</strong>：<br>
+          只要把 <code>て</code> 换成 <strong><code>た</code></strong>，把带两点浊音的 <code>で</code> 换成 <strong><code>だ</code></strong> 就全部搞定！
+        </div>
+
+        <h4 class="study-h4">① 一类动词 4 大音变分组 + 二三类速查（对比 L14 て形）</h4>
+        <div class="table-scroll">
+          <table class="study-table">
+            <thead>
+              <tr><th>分组口诀</th><th>L14 て形</th><th>L19 た形</th><th>必背高频例词</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① い・ち・り → 促音</strong></td>
+                <td>～って</td>
+                <td><span class="hl-green">～った</span></td>
+                <td><ruby>買<rt>か</rt></ruby>います→<ruby>買<rt>か</rt></ruby>った ｜ <ruby>待<rt>ま</rt></ruby>ちます→<ruby>待<rt>ま</rt></ruby>った ｜ <ruby>登<rt>のぼ</rt></ruby>ります→<ruby>登<rt>のぼ</rt></ruby>った ｜ <ruby>帰<rt>かえ</rt></ruby>ります→<ruby>帰<rt>かえ</rt></ruby>った</td>
+              </tr>
+              <tr>
+                <td><strong>② み・び・に → 拨音浊音</strong></td>
+                <td>～んで</td>
+                <td><span class="hl-red">～んだ</span>（浊音！）</td>
+                <td><ruby>飲<rt>の</rt></ruby>みます→<ruby>飲<rt>の</rt></ruby>んだ ｜ <ruby>読<rt>よ</rt></ruby>みます→<ruby>読<rt>よ</rt></ruby>んだ ｜ <ruby>遊<rt>あそ</rt></ruby>びます→<ruby>遊<rt>あそ</rt></ruby>んだ</td>
+              </tr>
+              <tr>
+                <td><strong>③ き→いた ／ ぎ→いだ</strong></td>
+                <td>～いて / ～いで</td>
+                <td><span class="hl-green">～いた</span> / <span class="hl-red">～いだ</span></td>
+                <td><ruby>書<rt>か</rt></ruby>きます→<ruby>書<rt>か</rt></ruby>いた ｜ <ruby>聞<rt>き</rt></ruby>きます→<ruby>聞<rt>き</rt></ruby>いた ｜ <ruby>泳<rt>およ</rt></ruby>ぎます→<ruby>泳<rt>およ</rt></ruby>いだ</td>
+              </tr>
+              <tr>
+                <td><strong>③ 特例：<ruby>行<rt>い</rt></ruby>きます</strong></td>
+                <td><ruby>行<rt>い</rt></ruby>って</td>
+                <td><span class="hl-red"><ruby>行<rt>い</rt></ruby>った</span>（不读いいた！）</td>
+                <td>唯一特例！死记：<ruby>行<rt>い</rt></ruby>きます → <ruby>行<rt>い</rt></ruby>った</td>
+              </tr>
+              <tr>
+                <td><strong>④ し → した</strong></td>
+                <td>～して</td>
+                <td><span class="hl-green">～した</span></td>
+                <td><ruby>話<rt>はな</rt></ruby>します→<ruby>話<rt>はな</rt></ruby>した ｜ <ruby>貸<rt>か</rt></ruby>します→<ruby>貸<rt>か</rt></ruby>した</td>
+              </tr>
+              <tr>
+                <td><strong>二类（含8伪装）</strong></td>
+                <td>去ます＋て</td>
+                <td><strong>去ます＋た</strong></td>
+                <td><ruby>食<rt>た</rt></ruby>べます→<ruby>食<rt>た</rt></ruby>べた ｜ <ruby>見<rt>み</rt></ruby>ます→<ruby>見<rt>み</rt></ruby>た ｜ <ruby>借<rt>か</rt></ruby>ります→<ruby>借<rt>か</rt></ruby>りた</td>
+              </tr>
+              <tr>
+                <td><strong>三类（2个）</strong></td>
+                <td><ruby>来<rt>き</rt></ruby>て ／ して</td>
+                <td><strong><ruby>来<rt>き</rt></ruby>た ／ した</strong></td>
+                <td><ruby>来<rt>き</rt></ruby>ます→きた（变回 き！） ｜ <ruby>掃除<rt>そうじ</rt></ruby>します→<ruby>掃除<rt>そうじ</rt></ruby>した</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="study-h4">② L19 考场 3 大核心句型（每一个都有必考陷阱！）</h4>
+
+        <div class="ok-box">
+          <strong>句型 1：<code>Vた形 ＋ ことが あります</code> ＝ 曾经做过……（人生经历）</strong>
+        </div>
+        <div class="trap-box">
+          <strong>⚠ 3 大必杀避坑口诀：</strong><br>
+          1. <strong>回答铁律</strong>：别人问 <code>～たことが ありますか</code>，肯定只能答 <code>はい、あります</code>，否定只能答 <span class="hl-red"><code>いいえ、ありません</code></span>（绝不能答 <code>食べませんでした</code>！）。<br>
+          2. <strong>时间禁令</strong>：句子里出现具体过去时间（如 <code><ruby>去年<rt>きょねん</rt></ruby> / <ruby>昨日<rt>きのう</rt></ruby> / <ruby>先週<rt>せんしゅう</rt></ruby></code>），<strong>禁止用</strong> <code>～たことがあります</code>，必须用普通「～ました」！<br>
+          3. <strong>高频搭配</strong>：<code><ruby>一度<rt>いちど</rt></ruby>も ～たことが ありません</code> ＝ 一次也没有……过。
+        </div>
+        <div class="ex-list">
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>私<rt>わたし</rt></ruby>は <ruby>富士山<rt>ふじさん</rt></ruby>に <span class="hl-green"><ruby>登<rt>のぼ</rt></ruby>った</span> ことが あります。</div>
+            <div class="ex-cn">我爬过富士山。（人生经历，没写具体哪一年）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>去年<rt>きょねん</rt></ruby> <ruby>家族<rt>かぞく</rt></ruby>と <ruby>北海道<rt>ほっかいどう</rt></ruby>へ <span class="hl-red"><ruby>行<rt>い</rt></ruby>きました</span>。（✕ 行ったことがあります）</div>
+            <div class="ex-cn">去年和家人去了北海道。（有「去年」，只能用 行きました！）</div>
+          </div>
+        </div>
+
+        <div class="ok-box">
+          <strong>句型 2：<code>Vた形＋り、Vた形＋り します</code> ＝ 时而……，时而……（列举代表动作）</strong>
+        </div>
+        <div class="trap-box">
+          <strong>⚠ 3 大必杀避坑口诀：</strong><br>
+          1. <strong>浊音跟着浊</strong>：た形是 <code>んだ / いだ</code> 的动词，加 り 必须是 <span class="hl-red"><code>んだり / いだり</code></span>（<ruby>読<rt>よ</rt></ruby>んだり、<ruby>飲<rt>の</rt></ruby>んだり、<ruby>泳<rt>およ</rt></ruby>いだり）！<br>
+          2. <strong>句尾必须有 します</strong>：列举完动作，最后一定要用 <code>します</code> 收尾！<br>
+          3. <strong>时态看句尾</strong>：如果是过去的事（如 <code><ruby>昨日<rt>きのう</rt></ruby> / <ruby>先週<rt>せんしゅう</rt></ruby></code>），句尾 <code>します</code> 必须变成 <span class="hl-red"><code>しました</code></span>！
+        </div>
+        <div class="ex-list">
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は <ruby>本<rt>ほん</rt></ruby>を <span class="hl-red"><ruby>読<rt>よ</rt></ruby>んだり</span>、<ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>いたり します。</div>
+            <div class="ex-cn">休息日有时看看书、有时听听音乐。（読んだ → 読んだり！）</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-jp"><ruby>昨日<rt>きのう</rt></ruby> <ruby>部屋<rt>へや</rt></ruby>を <ruby>掃除<rt>そうじ</rt></ruby>したり、<ruby>洗濯<rt>せんたく</rt></ruby>したり <span class="hl-red">しました</span>。</div>
+            <div class="ex-cn">昨天打扫了房间、洗了衣服等。（有「昨日」，句尾变 しました！）</div>
+          </div>
+        </div>
+
+        <div class="ok-box">
+          <strong>句型 3：<code>～くなります ／ ～になります</code> ＝ 变得……（状态自然变化）</strong>
+        </div>
+        <div class="table-scroll">
+          <table class="study-table">
+            <thead>
+              <tr><th>词性（串联 L1–16 形容词）</th><th>接续公式</th><th>高频示范 &amp; 考场陷阱</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>い形容词</strong></td>
+                <td>去 い ＋ <span class="hl-indigo">くなります</span></td>
+                <td><ruby>暖<rt>あたた</rt></ruby>かい → <ruby>暖<rt>あたた</rt></ruby>か<span class="hl-indigo">くなります</span><br><ruby>眠<rt>ねむ</rt></ruby>い → <ruby>眠<rt>ねむ</rt></ruby>くなります<br><strong>超级特例：いい → <span class="hl-red">よくなります</span></strong>（绝不是 いいく / よいく！）</td>
+              </tr>
+              <tr>
+                <td><strong>な形容词</strong></td>
+                <td>直接 ＋ <span class="hl-red">になります</span></td>
+                <td><ruby>上手<rt>じょうず</rt></ruby> → <ruby>上手<rt>じょうず</rt></ruby><span class="hl-red">になります</span><br><strong>3 个伪装い形的な形必背：</strong><br><span class="hl-red">きれい → きれいになります</span> ｜ <ruby>元気<rt>げんき</rt></ruby> → <ruby>元気<rt>げんき</rt></ruby>になります ｜ <ruby>有名<rt>ゆうめい</rt></ruby> → <ruby>有名<rt>ゆうめい</rt></ruby>になります</td>
+              </tr>
+              <tr>
+                <td><strong>名词</strong></td>
+                <td>直接 ＋ <span class="hl-red">になります</span></td>
+                <td><ruby>春<rt>はる</rt></ruby>になります（变成春天）｜ 20<ruby>歳<rt>さい</rt></ruby>になります（满 20 岁）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="amber-box">
+          <strong>黄金触发副词（看到立刻联想 くなります/になります）：</strong><br>
+          • <code>だんだん</code>（渐渐地）→ だんだん <ruby>暖<rt>あたた</rt></ruby>かく なりましたね。（渐渐暖和起来了呢）<br>
+          • <code>もうすぐ</code>（马上、很快）→ もうすぐ <ruby>冬休<rt>ふゆやす</rt></ruby>みに なります。（马上就要放寒假了）
+        </div>
+      </div>
+    `,
+    quizTitle: "微闯关④：L19 た形与 3 大避坑过渡（6 题）",
+    quizzes: [
+      { id: "m3_1", stem: "「<ruby>飲<rt>の</rt></ruby>みます（喝）」的 た形 是？", opts: ["飲った", "飲いた", "飲んだ", "飲した"], ans: 2, exp: "み・び・に 变 んだ！飲みます → 飲んだ。" },
+      { id: "m3_2", stem: "「<ruby>行<rt>い</rt></ruby>きます（去）」的 た形 是？", opts: ["行いた", "行った", "行んだ", "行きた"], ans: 1, exp: "唯一特例！「行きます」的て形是 行って，所以た形是 行った！" },
+      { id: "m3_3", stem: "A：すしを <ruby>食<rt>た</rt></ruby>べたことが ありますか。 B：いいえ、（　　）。", opts: ["食べませんでした", "ありません", "しません", "たべないです"], ans: 1, exp: "问「～たことがありますか」，否定回答只能用「いいえ、ありません」！" },
+      { id: "m3_4", stem: "「<ruby>読<rt>よ</rt></ruby>みます」接 たり 时，正确的写法是？", opts: ["読んたり", "読んだり", "読んでり", "読むたり"], ans: 1, exp: "た形是浊音「読んだ」，加 り 也要保持浊音「読んだり」！" },
+      { id: "m3_5", stem: "<ruby>掃除<rt>そうじ</rt></ruby>して、<ruby>部屋<rt>へや</rt></ruby>が（　　）なりました。（きれい）", opts: ["きれいく", "きれく", "きれいに", "きれいで"], ans: 2, exp: "「きれい」虽然以 い 结尾，但它是な形容词！接 なります 用「に」→ きれいになります。" },
+      { id: "m3_6", stem: "<ruby>毎日<rt>まいにち</rt></ruby> <ruby>練習<rt>れんしゅう</rt></ruby>して、<ruby>日本語<rt>にほんご</rt></ruby>が（　　）なりました。（いい）", opts: ["いいく", "よいく", "よく", "いいに"], ans: 2, exp: "「いい」变形一律用「よい」的词干，去い＋く → よくなります！" }
+    ]
+  },
+  {
+    id: "s4",
+    step: "Step 4",
+    time: "建议 30 分钟",
+    title: "五形总表 & 考前秒杀",
+    dayHint: "对应 Day 2（12/03）最后 30 分钟 & Day 3 考前 5 分钟 · 看完直接去刷 20 题！",
+    html: `
+      <div class="card">
+        <h3 class="study-h3">① 考场 3 秒秒杀触发词表（做题先看括号后面！）</h3>
+        <div class="rule-box">
+          <strong>考场做题步骤：</strong>① 先盯<strong>括号后面的词</strong>（决定用哪一形） → ② 再看<strong>原动词是几类</strong> → ③ 套口诀 3 秒出答案！
+        </div>
+        <div class="table-scroll">
+          <table class="study-table">
+            <thead>
+              <tr><th>括号后面出现这些词</th><th>立刻锁定变形</th><th>中文意思</th><th>必盯陷阱</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>～ないで ください</code><br><code>～なければ なりません</code><br><code>～なくても いいです</code></td>
+                <td><span class="hl-red">L17 ない形</span><br><small>(括号外已有ない时只填词干)</small></td>
+                <td>请不要…<br>必须…<br>不…也可以</td>
+                <td>い→わ（使わ）<br>あります→ない<br>来ます→こ<br>8大伪装者直接去ます</td>
+              </tr>
+              <tr>
+                <td><code>～ことが できます</code><br><code><ruby>趣味<rt>しゅみ</rt></ruby>は ～ことです</code><br><code>～まえに</code></td>
+                <td><span class="hl-indigo">L18 辞书形</span></td>
+                <td>会/能…<br>爱好是…<br>在…之前</td>
+                <td>まえに 永远用辞书形！<br>帰ります→帰る（一类）<br>借ります→借りる（二类）<br>来ます→くる</td>
+              </tr>
+              <tr>
+                <td><code>～ことが あります</code><br><code>～り、～り します/しました</code></td>
+                <td><span class="hl-green">L19 た形</span></td>
+                <td>曾经…过<br>时而…时而…</td>
+                <td>否定答 ありません<br>有去年/昨日禁接ことがあります<br>浊音用 だり，过去用 しました</td>
+              </tr>
+              <tr>
+                <td><code>～なります</code>（前接形容词/名词）</td>
+                <td><strong>い形去い＋く<br>な形/名词＋に</strong></td>
+                <td>变得…</td>
+                <td>いい→よくなります<br>きれい→きれいになります<br>配副词 だんだん / もうすぐ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="study-h4">② 10 大高频动词「五形全景对照表」（考前默读 2 遍）</h4>
+        <div class="table-scroll">
+          <table class="study-table">
+            <thead>
+              <tr><th>ます形（类别）</th><th>L14 て形</th><th>L17 ない形</th><th>L18 辞书形</th><th>L19 た形</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><ruby>飲<rt>の</rt></ruby>みます（1）</td><td><ruby>飲<rt>の</rt></ruby>んで</td><td><ruby>飲<rt>の</rt></ruby>まない</td><td><ruby>飲<rt>の</rt></ruby>む</td><td><ruby>飲<rt>の</rt></ruby>んだ</td></tr>
+              <tr><td><ruby>撮<rt>と</rt></ruby>ります（1）</td><td><ruby>撮<rt>と</rt></ruby>って</td><td><ruby>撮<rt>と</rt></ruby>らない</td><td><ruby>撮<rt>と</rt></ruby>る</td><td><ruby>撮<rt>と</rt></ruby>った</td></tr>
+              <tr><td><ruby>使<rt>つか</rt></ruby>います（1坑）</td><td><ruby>使<rt>つか</rt></ruby>って</td><td><span class="hl-red"><ruby>使<rt>つか</rt></ruby>わない</span></td><td><ruby>使<rt>つか</rt></ruby>う</td><td><ruby>使<rt>つか</rt></ruby>った</td></tr>
+              <tr><td><ruby>行<rt>い</rt></ruby>きます（1特）</td><td><span class="hl-red"><ruby>行<rt>い</rt></ruby>って</span></td><td><ruby>行<rt>い</rt></ruby>かない</td><td><ruby>行<rt>い</rt></ruby>く</td><td><span class="hl-red"><ruby>行<rt>い</rt></ruby>った</span></td></tr>
+              <tr><td><ruby>帰<rt>かえ</rt></ruby>ります（1坑）</td><td><ruby>帰<rt>かえ</rt></ruby>って</td><td><ruby>帰<rt>かえ</rt></ruby>らない</td><td><span class="hl-red"><ruby>帰<rt>かえ</rt></ruby>る</span></td><td><ruby>帰<rt>かえ</rt></ruby>った</td></tr>
+              <tr><td>あります（1特）</td><td>あって</td><td><span class="hl-red">ない</span></td><td>ある</td><td>あった</td></tr>
+              <tr><td><ruby>見<rt>み</rt></ruby>せます（2）</td><td><ruby>見<rt>み</rt></ruby>せて</td><td><ruby>見<rt>み</rt></ruby>せない</td><td><ruby>見<rt>み</rt></ruby>せる</td><td><ruby>見<rt>み</rt></ruby>せた</td></tr>
+              <tr><td><ruby>起<rt>お</rt></ruby>きます（2伪）</td><td><ruby>起<rt>お</rt></ruby>きて</td><td><span class="hl-indigo"><ruby>起<rt>お</rt></ruby>きない</span></td><td><ruby>起<rt>お</rt></ruby>きる</td><td><ruby>起<rt>お</rt></ruby>きた</td></tr>
+              <tr><td><ruby>借<rt>か</rt></ruby>ります（2伪）</td><td><ruby>借<rt>か</rt></ruby>りて</td><td><ruby>借<rt>か</rt></ruby>りない</td><td><span class="hl-indigo"><ruby>借<rt>か</rt></ruby>りる</span></td><td><ruby>借<rt>か</rt></ruby>りた</td></tr>
+              <tr><td><ruby>来<rt>き</rt></ruby>ます（3）</td><td><ruby>来<rt>き</rt></ruby>て</td><td><span class="hl-red">こない</span></td><td><span class="hl-red">くる</span></td><td>きた</td></tr>
+              <tr><td>します（3）</td><td>して</td><td>しない</td><td>する</td><td>した</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ok-box" style="margin-top:14px;">
+          <strong>🎯 恭喜！到这里你已经把 L17～19 的底层变形和全部考场陷阱打通了！</strong><br>
+          现在点下面按钮，直接进入「5. 40题全真模拟」刷完 L17–19 的 20 道综合题，做错的会自动进入错题本，清零就稳过 12/04 单元大考！
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-green" id="goL1719Quiz" type="button">🎯 开始刷 L17-19 全真模拟 20 题 →</button>
+            <a class="btn btn-outline" href="./01-l1-16-base-l17-19-exam.pdf" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;">📄 打开 01 号竖屏精讲 PDF</a>
+          </div>
+        </div>
+      </div>
+    `,
+    quizTitle: "",
+    quizzes: []
+  }
+];
+  </script>
+  <script>
 (function(){
   const KEY = "q_class_dec_plan_v1";
   const D = window.Q_PLAN_DATA;
-  let st = { furi: true, tab: "plan", done: {}, mastered: {}, wrong: [], kSet: "L11-15", kDir: "k2r", kStreak: 0, vCat: "all", vUnm: false, vIdx: 0, vFlip: false, qFilter: "all", qIdx: 0 };
+  const G = window.L1719_GUIDE || [];
+  let st = { furi: true, tab: "plan", gStep: 0, miniOk: {}, done: {}, mastered: {}, wrong: [], kSet: "L11-15", kDir: "k2r", kStreak: 0, vCat: "all", vUnm: false, vIdx: 0, vFlip: false, qFilter: "all", qIdx: 0 };
   try { const r = localStorage.getItem(KEY); if (r) st = { ...st, ...JSON.parse(r) }; } catch(e){}
+  if (!st.miniOk) st.miniOk = {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} updateProg(); };
 
   function updateProg(){
@@ -585,20 +1207,137 @@ window.Q_PLAN_DATA = {
     document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("active", b.dataset.t===t));
     document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="p-"+t));
     save();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function goGuide(stepIdx){
+    st.gStep = stepIdx;
+    renderL1719();
+    switchTab("l1719");
+  }
+  function goL1719Quiz(){
+    st.qFilter = "L17-19";
+    st.qIdx = 0;
+    renderQuiz();
+    switchTab("quiz");
   }
 
   function renderPlan(){
     const el = document.getElementById("p-plan");
-    el.innerHTML = '<div class="card"><h3 style="margin:0 0 8px;color:var(--indigo);">12月7场考试清单</h3>' +
+    const taskActions = {
+      "p02-3": '<button type="button" class="jump-btn" data-gstep="0">→ 进入精讲 Step 0-1</button>',
+      "p03-3": '<button type="button" class="jump-btn" data-gstep="2">→ 进入精讲 Step 2-4</button><button type="button" class="jump-btn" data-goquiz="L17-19">→ 刷 L17-19 20题</button>',
+      "p04-1": '<button type="button" class="jump-btn" data-gstep="4">→ 考前秒杀总表</button>'
+    };
+    const pdfsHtml = '<div class="card"><h3 style="margin:0 0 6px;color:var(--indigo);">📄 配套竖屏 PDF 讲义直达</h3>' +
+      '<div style="font-size:0.84rem;color:var(--muted);">点击在新标签页打开，离线/地铁随手看</div>' +
+      '<div class="pdf-bar">' +
+      '<a class="pdf-chip" href="./00-20day-plan.pdf" target="_blank" rel="noopener">00 · 20天总计划</a>' +
+      '<a class="pdf-chip" href="./01-l1-16-base-l17-19-exam.pdf" target="_blank" rel="noopener">01 · L1-16补漏 &amp; L17-19深度精讲</a>' +
+      '<a class="pdf-chip" href="./02-kanji-l11-20.pdf" target="_blank" rel="noopener">02 · 汉字 L11-20</a>' +
+      '<a class="pdf-chip" href="./03-l19-22-vocab-exam.pdf" target="_blank" rel="noopener">03 · L19-22单词与大考</a>' +
+      '<a class="pdf-chip" href="./04-essay-templates.pdf" target="_blank" rel="noopener">04 · 作文模板</a>' +
+      '</div></div>';
+
+    el.innerHTML = pdfsHtml +
+      '<div class="card"><h3 style="margin:0 0 8px;color:var(--indigo);">12月7场考试清单</h3>' +
       D.exams.map(e=>'<div style="padding:5px 0;border-top:1px dashed var(--border);"><strong>'+e.date+'</strong> · '+e.name+' <span class="tag">'+e.book+'</span></div>').join("") + '</div>' +
       D.dailyPlan.map(d=>'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>'+d.day+'</strong><span class="tag">'+d.hours+'</span></div><div style="font-size:0.85rem;color:var(--red);margin:3px 0 6px;">'+d.tag+'</div>'+
         d.blocks.map(b=>{
           const c = !!st.done[b.id];
-          return '<div class="task-row '+(c?"done":"")+'"><input type="checkbox" id="c-'+b.id+'" data-id="'+b.id+'" '+(c?"checked":"")+'><label for="c-'+b.id+'" style="cursor:pointer;flex:1;"><strong>['+b.time+']</strong> '+b.text+'</label></div>';
+          const act = taskActions[b.id] || "";
+          return '<div class="task-row '+(c?"done":"")+'"><input type="checkbox" id="c-'+b.id+'" data-id="'+b.id+'" '+(c?"checked":"")+'><div style="flex:1;"><label for="c-'+b.id+'" style="cursor:pointer;"><strong>['+b.time+']</strong> '+b.text+'</label>'+act+'</div></div>';
         }).join("") + '</div>').join("");
     el.querySelectorAll("input[type=checkbox]").forEach(chk=>{
       chk.addEventListener("change", ()=>{ st.done[chk.dataset.id]=chk.checked; save(); renderPlan(); });
     });
+    el.querySelectorAll("[data-gstep]").forEach(btn=>{
+      btn.addEventListener("click", ()=>goGuide(Number(btn.dataset.gstep)));
+    });
+    el.querySelectorAll("[data-goquiz]").forEach(btn=>{
+      btn.addEventListener("click", ()=>goL1719Quiz());
+    });
+  }
+
+  function renderL1719(){
+    const el = document.getElementById("p-l1719");
+    if (!G.length) return;
+    if (st.gStep < 0 || st.gStep >= G.length) st.gStep = 0;
+    const cur = G[st.gStep];
+    const totalMini = G.reduce((s,g)=>s+g.quizzes.length, 0);
+    const doneMini = G.reduce((s,g)=>s+g.quizzes.filter(q=>st.miniOk[q.id]).length, 0);
+
+    const stepBar = '<div class="card" style="padding:14px 16px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+      '<div><strong style="color:var(--indigo);font-size:1.02rem;">L17～19 大考冲刺精讲（150 分钟完整版）</strong><div style="font-size:0.83rem;color:var(--muted);">先吃透每一步讲解并过关「微闯关」，再去刷 20 题全真模拟，绝不跳级！</div></div>' +
+      '<span class="tag tag-green">微闯关已通过 '+doneMini+'/'+totalMini+'</span>' +
+      '</div>' +
+      '<div class="step-bar">' +
+      G.map((g, idx)=>{
+        const gTot = g.quizzes.length;
+        const gDn = g.quizzes.filter(q=>st.miniOk[q.id]).length;
+        const badge = gTot ? (gDn===gTot ? '✓ '+gDn+'/'+gTot : gDn+'/'+gTot) : '总表';
+        return '<button type="button" class="step-btn '+(idx===st.gStep?'active':'')+'" data-gs="'+idx+'">' +
+          '<div class="s-kicker"><span>'+g.step+' · '+g.time+'</span><span>'+badge+'</span></div>' +
+          '<div class="s-title">'+g.title+'</div></button>';
+      }).join("") +
+      '</div>' +
+      '<div style="font-size:0.84rem;color:var(--red);font-weight:600;">📌 '+cur.dayHint+'</div>' +
+      '</div>';
+
+    let quizHtml = "";
+    if (cur.quizzes && cur.quizzes.length) {
+      quizHtml = '<div class="card"><h3 class="study-h3">✍️ '+cur.quizTitle+'</h3>' +
+        '<div style="font-size:0.85rem;color:var(--muted);margin-bottom:6px;">点选答案立刻出解析；全部做对再进入下一阶段，稳扎稳打！</div>' +
+        cur.quizzes.map((q, qi)=>{
+          const solved = !!st.miniOk[q.id];
+          return '<div class="mini-q" data-mq="'+q.id+'">' +
+            '<div class="mini-q-stem">'+(qi+1)+'. '+q.stem+(solved?' <span class="tag tag-green" style="margin-left:6px;">已过关</span>':'')+'</div>' +
+            '<div class="mini-opts">' +
+            q.opts.map((o, oi)=>'<button type="button" class="mini-opt" data-mqid="'+q.id+'" data-oi="'+oi+'">'+String.fromCharCode(65+oi)+'. '+o+'</button>').join("") +
+            '</div><div class="mini-fb-wrap" id="mfb-'+q.id+'"></div></div>';
+        }).join("") + '</div>';
+    }
+
+    const navFooter = '<div class="card" style="padding:12px 16px;"><div class="step-footer" style="margin-top:0;padding-top:0;border-top:none;">' +
+      (st.gStep > 0 ? '<button type="button" class="btn btn-outline" id="gPrev">← 上一阶段：'+G[st.gStep-1].step+'</button>' : '<span></span>') +
+      (st.gStep < G.length - 1 ? '<button type="button" class="btn btn-primary" id="gNext">下一阶段：'+G[st.gStep+1].step+' '+G[st.gStep+1].title+' →</button>' : '<button type="button" class="btn btn-green" id="gToQuiz">🎯 前往 L17-19 模拟 20 题 →</button>') +
+      '</div></div>';
+
+    el.innerHTML = stepBar + cur.html + quizHtml + navFooter;
+
+    el.querySelectorAll("[data-gs]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{ st.gStep = Number(btn.dataset.gs); save(); renderL1719(); });
+    });
+    el.querySelectorAll(".mini-opt").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const qid = btn.dataset.mqid;
+        const oi = Number(btn.dataset.oi);
+        const q = cur.quizzes.find(x=>x.id===qid);
+        if (!q) return;
+        const ok = oi === q.ans;
+        const box = el.querySelector('.mini-q[data-mq="'+qid+'"]');
+        box.querySelectorAll(".mini-opt").forEach(x=>{
+          x.classList.remove("ok","err");
+          const xi = Number(x.dataset.oi);
+          if (xi === q.ans) x.classList.add("ok");
+          else if (xi === oi) x.classList.add("err");
+        });
+        if (ok) {
+          st.miniOk[qid] = true;
+          save();
+        }
+        const fbEl = document.getElementById("mfb-"+qid);
+        fbEl.innerHTML = '<div class="mini-fb '+(ok?'ok':'err')+'"><strong>'+(ok?'✓ 回答正确！':'✕ 差一点，正确答案是 '+String.fromCharCode(65+q.ans)+'：'+q.opts[q.ans])+'</strong><br>'+q.exp+'</div>';
+      });
+    });
+    const prevBtn = document.getElementById("gPrev");
+    if (prevBtn) prevBtn.addEventListener("click", ()=>{ st.gStep--; save(); renderL1719(); window.scrollTo({top:0,behavior:"smooth"}); });
+    const nextBtn = document.getElementById("gNext");
+    if (nextBtn) nextBtn.addEventListener("click", ()=>{ st.gStep++; save(); renderL1719(); window.scrollTo({top:0,behavior:"smooth"}); });
+    const toQuiz = document.getElementById("gToQuiz");
+    if (toQuiz) toQuiz.addEventListener("click", goL1719Quiz);
+    const goL1719QuizBtn = document.getElementById("goL1719Quiz");
+    if (goL1719QuizBtn) goL1719QuizBtn.addEventListener("click", goL1719Quiz);
   }
 
   let curK = null, kAns = false;
@@ -710,7 +1449,7 @@ window.Q_PLAN_DATA = {
 
   document.getElementById("furiBtn").addEventListener("click",()=>{ st.furi=!st.furi; applyFuri(); save(); });
   document.querySelectorAll("#mainNav button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.t)));
-  applyFuri(); updateProg(); renderPlan(); renderKanji(); renderVocab(); renderQuiz(); renderEssay(); switchTab(st.tab||"plan");
+  applyFuri(); updateProg(); renderPlan(); renderL1719(); renderKanji(); renderVocab(); renderQuiz(); renderEssay(); switchTab(st.tab||"plan");
 })();
   </script>
 </body>

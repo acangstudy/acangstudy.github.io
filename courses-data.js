@@ -65,9 +65,9 @@ window.STUDY_COURSES = [
     badge: "Q班月度总计划",
     accent: "indigo",
     title: "12 月 Q 班全能通关计划 & 互动刷题系统",
-    desc: "涵盖 20 天逐日复习进度、L1–L16 底层补漏、L17–L22 大考冲刺、汉字自测与 12/18 作文万能模板。",
+    desc: "涵盖 20 天逐日打卡、L17–L19 五阶段冲刺精讲与微闯关、L1–L16 底层补漏、汉字自测与 12/18 作文万能模板。",
     date: "2026-12-02",
-    tags: ["Qクラス", "12月大考", "汉字L11-20", "作文模板"],
+    tags: ["Qクラス", "12月大考", "L17-19精讲", "汉字L11-20", "作文模板"],
     appUrl: "./courses/q-class-dec/",
     appLabel: "打开全能刷题系统",
     pdfs: [
@@ -76,7 +76,7 @@ window.STUDY_COURSES = [
         url: "./courses/q-class-dec/00-20day-plan.pdf"
       },
       {
-        label: "01 · L1-16 底层补漏 & L17-19 大考冲刺",
+        label: "01 · L1-16 底层补漏 & L17-19 深度精讲版",
         url: "./courses/q-class-dec/01-l1-16-base-l17-19-exam.pdf"
       },
       {

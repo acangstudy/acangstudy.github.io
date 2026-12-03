@@ -50,6 +50,9 @@
     table { width:100%; border-collapse:collapse; font-size:0.9rem; }
     th,td { border:1px solid var(--border); padding:8px; text-align:left; }
     th { background:var(--alt); color:var(--indigo); }
+    .home-back { display:inline-flex; align-items:center; gap:4px; text-decoration:none; font-size:0.84rem; font-weight:700; color:var(--indigo); background:var(--indigo-l); border:1px solid #cbd9ec; border-radius:999px; padding:6px 12px; min-height:36px; white-space:nowrap; }
+    .home-back:hover { background:#dce8f6; }
+    .title-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   </style>
 </head>
 <body>
@@ -67,7 +70,10 @@
       </div>
     </div>
     <div class="topbar-in">
-      <h1>标日第14课 · 原形出发法 6步通关页</h1>
+      <div class="title-row">
+        <a class="home-back" href="../../" aria-label="返回学习大厅首页">← 返回学习大厅</a>
+        <h1>标日第14课 · 原形出发法 6步通关页</h1>
+      </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <span class="tag tag-green" id="progPill">脚印 0%</span>
         <button class="btn btn-outline" id="furiBtn" type="button">假名：开</button>

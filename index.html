@@ -623,7 +623,7 @@
                   ${c.pdfs
                     .map(
                       (p) => `
-                    <a class="pdf-link" href="${escapeHtml(p.url)}" onclick="recordStudyVisit('${escapeHtml(p.label)}', '${escapeHtml(p.url)}')">
+                    <a class="pdf-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener" onclick="recordStudyVisit('${escapeHtml(p.label)}', '${escapeHtml(p.url)}')">
                       <span>${escapeHtml(p.label)}</span>
                       <span class="pdf-arrow">阅读 ↗</span>
                     </a>`
