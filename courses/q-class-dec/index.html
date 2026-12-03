@@ -16,22 +16,26 @@
     body { margin: 0; font-family: "Hiragino Sans","PingFang SC","Noto Sans JP","Microsoft YaHei",sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     body.hide-furi rt { visibility: hidden; }
     rt { font-size: 0.62em; color: var(--muted); }
-    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .topbar-in { max-width: 980px; margin: 0 auto; padding: 12px 16px 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .topbar h1 { margin: 0; font-size: 1.12rem; color: var(--indigo); }
-    .nav { max-width: 980px; margin: 0 auto; padding: 0 16px 10px; display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .nav button { border: 1px solid var(--border); background: var(--bg); padding: 8px 13px; border-radius: 9px; font-weight: 600; cursor: pointer; white-space: nowrap; min-height: 44px; touch-action: manipulation; }
+    .page-head { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .topbar-in { max-width: 980px; margin: 0 auto; padding: 10px 14px 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .page-head h1 { margin: 0; font-size: 1.05rem; color: var(--indigo); line-height: 1.3; }
+    .sticky-bar { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .sticky-in { max-width: 980px; margin: 0 auto; padding: 6px 10px; display: flex; align-items: center; gap: 6px; }
+    .nav { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav button { border: 1px solid var(--border); background: var(--bg); padding: 6px 10px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; white-space: nowrap; min-height: 36px; touch-action: manipulation; }
     .nav button.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-    .wrap { max-width: 980px; margin: 16px auto 50px; padding: 0 16px; }
+    .wrap { max-width: 980px; margin: 12px auto 50px; padding: 0 12px; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
     .btn { border: 1px solid transparent; border-radius: 9px; padding: 8px 14px; font-weight: 600; cursor: pointer; min-height: 44px; touch-action: manipulation; }
     .btn-primary { background: var(--indigo); color: #fff; }
     .btn-outline { background: #fff; color: var(--indigo); border-color: var(--indigo); }
     .btn-outline.active { background: var(--indigo); color: #fff; }
     .btn-green { background: var(--green); color: #fff; }
     .btn-amber { background: var(--amber); color: #fff; }
+    .btn-mini { border: 1px solid var(--indigo); background: #fff; color: var(--indigo); border-radius: 8px; padding: 5px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; min-height: 36px; white-space: nowrap; flex-shrink: 0; }
     .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--indigo-l); color: var(--indigo); }
     .tag-red { background: var(--red-l); color: var(--red); }
     .tag-green { background: var(--green-l); color: var(--green); }
@@ -50,13 +54,14 @@
     .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .pill { border: 1px solid var(--border); background: var(--bg); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; min-height: 38px; }
     .pill.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-    .home-back { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: 0.84rem; font-weight: 700; color: var(--indigo); background: var(--indigo-l); border: 1px solid #cbd9ec; border-radius: 999px; padding: 6px 12px; min-height: 36px; white-space: nowrap; transition: background 0.15s; }
+    .home-back { display: inline-flex; align-items: center; gap: 3px; text-decoration: none; font-size: 0.8rem; font-weight: 700; color: var(--indigo); background: var(--indigo-l); border: 1px solid #cbd9ec; border-radius: 8px; padding: 5px 9px; min-height: 36px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s; }
     .home-back:hover { background: #dce8f6; }
-    .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .step-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .step-btn { border: 1.5px solid var(--border); background: var(--surface); border-radius: 11px; padding: 10px 11px; text-align: left; cursor: pointer; transition: all 0.15s; min-height: 58px; }
-    .step-btn .s-kicker { font-size: 0.74rem; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
-    .step-btn .s-title { font-size: 0.9rem; font-weight: 700; color: var(--indigo); margin-top: 2px; }
+    .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .step-bar { display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-bottom: 10px; padding-bottom: 2px; }
+    .step-bar::-webkit-scrollbar { display: none; }
+    .step-btn { flex: 0 0 auto; min-width: 128px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 10px; padding: 7px 10px; text-align: left; cursor: pointer; transition: all 0.15s; }
+    .step-btn .s-kicker { font-size: 0.72rem; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .step-btn .s-title { font-size: 0.84rem; font-weight: 700; color: var(--indigo); margin-top: 2px; white-space: nowrap; }
     .step-btn.active { border-color: var(--indigo); background: var(--indigo); color: #fff; }
     .step-btn.active .s-kicker { color: #d6e4f5; }
     .step-btn.active .s-title { color: #fff; }
@@ -94,33 +99,34 @@
     .pdf-chip { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: 0.82rem; font-weight: 600; color: var(--indigo); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
     .pdf-chip:hover { border-color: var(--indigo); background: var(--indigo-l); }
     .step-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
-    @media print { .home-back { display: none !important; } }
+    @media print { .home-back, .sticky-bar { display: none !important; } }
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="page-head">
     <div class="topbar-in">
-      <div>
-        <div class="title-row">
-          <a class="home-back" href="../../" aria-label="返回学习大厅首页">← 返回学习大厅</a>
-          <h1>12月 Qクラス 全能互动刷题系统</h1>
-        </div>
-        <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">20天逐日打卡 · L17-19深度精讲 · 汉字双向闯关 · L19-22闪卡 · 40题模拟</div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
+      <div class="title-row">
+        <h1>12月 Qクラス 全能互动刷题系统</h1>
         <span class="tag tag-green" id="progPill">打卡 0%</span>
-        <button class="btn btn-outline" id="furiBtn" type="button">假名：开</button>
       </div>
+      <div style="font-size:0.78rem;color:var(--muted);">20天逐日打卡 · L17-19深度精讲 · 汉字闯关 · L19-22闪卡 · 40题模拟</div>
     </div>
-    <nav class="nav" id="mainNav">
-      <button class="active" data-t="plan" type="button">1. 20天逐日打卡</button>
-      <button data-t="l1719" type="button">2. L17-19 冲刺精讲</button>
-      <button data-t="kanji" type="button">3. 汉字 L11-20 闯关</button>
-      <button data-t="vocab" type="button">4. L19-22 单词闪卡</button>
-      <button data-t="quiz" type="button">5. 40题全真模拟</button>
-      <button data-t="essay" type="button">6. 作文模板 &amp; 20金句</button>
-    </nav>
   </header>
+
+  <div class="sticky-bar">
+    <div class="sticky-in">
+      <a class="home-back" href="../../" aria-label="返回学习大厅首页">← 首页</a>
+      <nav class="nav" id="mainNav">
+        <button class="active" data-t="plan" type="button">1. 20天打卡</button>
+        <button data-t="l1719" type="button">2. L17-19精讲</button>
+        <button data-t="kanji" type="button">3. 汉字闯关</button>
+        <button data-t="vocab" type="button">4. 单词闪卡</button>
+        <button data-t="quiz" type="button">5. 40题模拟</button>
+        <button data-t="essay" type="button">6. 作文模板</button>
+      </nav>
+      <button class="btn-mini" id="furiBtn" type="button">假名：开</button>
+    </div>
+  </div>
 
   <main class="wrap">
     <section class="panel active" id="p-plan"></section>

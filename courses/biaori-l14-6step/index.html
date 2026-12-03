@@ -50,7 +50,13 @@
     table { width:100%; border-collapse:collapse; font-size:0.9rem; }
     th,td { border:1px solid var(--border); padding:8px; text-align:left; }
     th { background:var(--alt); color:var(--indigo); }
-    .home-back { display:inline-flex; align-items:center; gap:4px; text-decoration:none; font-size:0.84rem; font-weight:700; color:var(--indigo); background:var(--indigo-l); border:1px solid #cbd9ec; border-radius:999px; padding:6px 12px; min-height:36px; white-space:nowrap; }
+    .topbar { position:static !important; }
+    .sticky-bar { position:sticky; top:0; z-index:30; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--border); box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+    .sticky-in { max-width:980px; margin:0 auto; padding:6px 10px; display:flex; align-items:center; gap:6px; }
+    .sticky-in .nav { flex:1; min-width:0; padding:0; margin:0; gap:6px; scrollbar-width:none; }
+    .sticky-in .nav::-webkit-scrollbar { display:none; }
+    .sticky-in .nav button { min-height:36px; padding:6px 10px; font-size:0.84rem; }
+    .home-back { display:inline-flex; align-items:center; gap:3px; text-decoration:none; font-size:0.8rem; font-weight:700; color:var(--indigo); background:var(--indigo-l); border:1px solid #cbd9ec; border-radius:8px; padding:5px 9px; min-height:36px; white-space:nowrap; flex-shrink:0; }
     .home-back:hover { background:#dce8f6; }
     .title-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   </style>
@@ -71,7 +77,6 @@
     </div>
     <div class="topbar-in">
       <div class="title-row">
-        <a class="home-back" href="../../" aria-label="返回学习大厅首页">← 返回学习大厅</a>
         <h1>标日第14课 · 原形出发法 6步通关页</h1>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
@@ -79,15 +84,20 @@
         <button class="btn btn-outline" id="furiBtn" type="button">假名：开</button>
       </div>
     </div>
-    <nav class="nav" id="mainNav">
-      <button class="active" data-t="script" type="button">1. 3场踩脚印剧本</button>
-      <button data-t="bridge" type="button">2. 原形换算 &amp; 8叛徒</button>
-      <button data-t="classify" type="button">3. 闯关A：原形判类</button>
-      <button data-t="teform" type="button">4. 闯关B：4口袋て形</button>
-      <button data-t="vocab" type="button">5. 36词三联闪卡</button>
-      <button data-t="exam" type="button">6. 20题毕业验收</button>
-    </nav>
   </header>
+  <div class="sticky-bar">
+    <div class="sticky-in">
+      <a class="home-back" href="../../" aria-label="返回学习大厅首页">← 首页</a>
+      <nav class="nav" id="mainNav">
+        <button class="active" data-t="script" type="button">1. 3场踩脚印剧本</button>
+        <button data-t="bridge" type="button">2. 原形换算 &amp; 8叛徒</button>
+        <button data-t="classify" type="button">3. 闯关A：原形判类</button>
+        <button data-t="teform" type="button">4. 闯关B：4口袋て形</button>
+        <button data-t="vocab" type="button">5. 36词三联闪卡</button>
+        <button data-t="exam" type="button">6. 20题毕业验收</button>
+      </nav>
+    </div>
+  </div>
 
   <main class="wrap">
     <section class="panel active" id="p-script"></section>

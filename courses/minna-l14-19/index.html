@@ -866,7 +866,12 @@ html { -webkit-text-size-adjust: 100%; }
 .btn, .nav-tab, .pill, .option-btn, .twin-btn { min-height: 44px; touch-action: manipulation; }
 .nav-tabs { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .nav-tabs::-webkit-scrollbar { display: none; }
-.home-back { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: 0.84rem; font-weight: 700; color: #1e3a5f; background: #eef3f9; border: 1px solid #cbd9ec; border-radius: 999px; padding: 6px 12px; min-height: 36px; white-space: nowrap; }
+.topbar { position: static !important; box-shadow: none !important; }
+.sticky-nav-wrap { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.sticky-nav-in { max-width: 1080px; margin: 0 auto; padding: 6px 10px; display: flex; align-items: center; gap: 6px; }
+.sticky-nav-in .nav-tabs { flex: 1; min-width: 0; padding: 0 !important; margin: 0 !important; border: none !important; }
+.sticky-nav-in .nav-tab { min-height: 36px !important; padding: 6px 10px !important; font-size: 0.84rem !important; }
+.home-back { display: inline-flex; align-items: center; gap: 3px; text-decoration: none; font-size: 0.8rem; font-weight: 700; color: #1e3a5f; background: #eef3f9; border: 1px solid #cbd9ec; border-radius: 8px; padding: 5px 9px; min-height: 36px; white-space: nowrap; flex-shrink: 0; }
 .home-back:hover { background: #dce8f6; }
 
 </style>
@@ -875,7 +880,6 @@ html { -webkit-text-size-adjust: 100%; }
   <header class="topbar no-print">
     <div class="topbar-inner">
       <div class="brand">
-        <a class="home-back" href="../../" aria-label="返回学习大厅首页">← 返回学习大厅</a>
         <span class="brand-badge">L14～L19</span>
         <div>
           <h1>《大家的日语》单元考救命课</h1>
@@ -888,15 +892,20 @@ html { -webkit-text-size-adjust: 100%; }
         <button class="btn btn-ghost" id="resetProgressBtn" type="button" title="清空本地学习记录">重置记录</button>
       </div>
     </div>
-    <nav class="nav-tabs" id="mainNavTabs" aria-label="课程模块导航">
-      <button class="nav-tab active" data-tab="roadmap" type="button">1. 3天路线 &amp; 串联总图</button>
-      <button class="nav-tab" data-tab="lesson19" type="button">2. 第19课彻底讲透</button>
-      <button class="nav-tab" data-tab="verbs" type="button">3. 动词3秒分类 &amp; 四形闯关</button>
-      <button class="nav-tab" data-tab="vocab" type="button">4. 50高频急救词闪卡</button>
-      <button class="nav-tab" data-tab="quiz" type="button">5. 25题全真模拟 &amp; 错题本</button>
-      <button class="nav-tab" data-tab="cheatsheet" type="button">6. 考前5分钟速查卡</button>
-    </nav>
   </header>
+  <div class="sticky-nav-wrap no-print">
+    <div class="sticky-nav-in">
+      <a class="home-back" href="../../" aria-label="返回学习大厅首页">← 首页</a>
+      <nav class="nav-tabs" id="mainNavTabs" aria-label="课程模块导航">
+        <button class="nav-tab active" data-tab="roadmap" type="button">1. 3天路线 &amp; 串联总图</button>
+        <button class="nav-tab" data-tab="lesson19" type="button">2. 第19课彻底讲透</button>
+        <button class="nav-tab" data-tab="verbs" type="button">3. 动词3秒分类 &amp; 四形闯关</button>
+        <button class="nav-tab" data-tab="vocab" type="button">4. 50高频急救词闪卡</button>
+        <button class="nav-tab" data-tab="quiz" type="button">5. 25题全真模拟 &amp; 错题本</button>
+        <button class="nav-tab" data-tab="cheatsheet" type="button">6. 考前5分钟速查卡</button>
+      </nav>
+    </div>
+  </div>
 
   <main class="container">
     <!-- TAB 1: 3天急救路线 & 14-19课串联总图 -->
