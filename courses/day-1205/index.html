@@ -18,15 +18,15 @@ ruby rt{font-size:.66em;color:#475569;font-weight:500}
 body.hide-furi ruby rt{visibility:hidden}
 a{color:var(--primary);text-decoration:none}
 
-.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1060px;margin:0 auto;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.hero-head{background:#fff;border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1060px;margin:0 auto;padding:12px 14px 8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .brand h1{margin:0;font-size:1.05rem;letter-spacing:.2px}
 .brand .sub{font-size:.78rem;color:var(--muted)}
-.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:600;border:1px solid var(--line);background:#fff}
+.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-size:.76rem;font-weight:600;border:1px solid var(--line);background:#fff}
 .pill.ok{background:var(--ok-soft);color:var(--ok);border-color:#a7f3d0}
 .pill.blue{background:var(--primary-soft);color:var(--primary);border-color:#bfdbfe}
-.btn{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 11px;border-radius:10px;font-size:.82rem;font-weight:600;transition:.15s}
+.btn{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 10px;border-radius:10px;font-size:.8rem;font-weight:600;transition:.15s}
 .btn:hover{border-color:#94a3b8;background:#f8fafc}
 .btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
 .btn-primary:hover{background:#1d4ed8}
@@ -34,23 +34,31 @@ a{color:var(--primary);text-decoration:none}
 .btn-warn{background:var(--warn-soft);color:#92400e;border-color:#fcd34d}
 
 .timer-bar{max-width:1060px;margin:0 auto;padding:0 14px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.timer-box{display:flex;align-items:center;gap:10px;background:#0f172a;color:#fff;padding:7px 14px;border-radius:12px;width:100%;justify-content:space-between;flex-wrap:wrap}
-.timer-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.timer-digits{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:800;letter-spacing:1px;color:#38bdf8}
-.timer-label{font-size:.82rem;color:#cbd5e1}
-.timer-btns{display:flex;gap:6px;flex-wrap:wrap}
-.tbtn{cursor:pointer;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;padding:4px 9px;border-radius:8px;font-size:.76rem;font-weight:600}
+.timer-box{display:flex;align-items:center;gap:10px;background:#0f172a;color:#fff;padding:7px 12px;border-radius:12px;width:100%;justify-content:space-between;flex-wrap:wrap}
+.timer-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.timer-digits{font-variant-numeric:tabular-nums;font-size:1.15rem;font-weight:800;letter-spacing:1px;color:#38bdf8}
+.timer-label{font-size:.78rem;color:#cbd5e1}
+.timer-btns{display:flex;gap:5px;flex-wrap:wrap}
+.tbtn{cursor:pointer;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;padding:4px 8px;border-radius:8px;font-size:.74rem;font-weight:600}
 .tbtn:hover{background:rgba(255,255,255,.2)}
 .tbtn.active{background:#0284c7;border-color:#38bdf8}
 
-.tabs{max-width:1060px;margin:0 auto;padding:0 14px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tab{cursor:pointer;text-align:left;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:#fff;transition:.15s;position:relative}
+/* 极窄单行固定导航栏（约48px，不遮挡阅读） */
+.sticky-bar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.sticky-in{max-width:1060px;margin:0 auto;padding:6px 10px;display:flex;align-items:center;gap:6px}
+.home-back{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:9px;background:#f1f5f9;color:#0f172a;font-size:.8rem;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.home-back:hover{background:#e2e8f0}
+.tabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap;transition:.15s}
 .tab:hover{border-color:#94a3b8}
-.tab.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+.tab.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
 .tab.done{border-color:#6ee7b7}
-.tab .t-time{font-size:.72rem;color:var(--muted);font-weight:600}
-.tab .t-name{font-size:.86rem;font-weight:800;margin-top:2px;color:var(--ink)}
-.tab .t-stat{position:absolute;top:8px;right:9px;font-size:.85rem}
+.tab .t-stat{font-size:.78rem}
+
+.speak-btn{cursor:pointer;display:inline-flex;align-items:center;gap:3px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;vertical-align:middle;margin-left:6px;transition:.12s}
+.speak-btn:hover{background:#dbeafe}
+.speak-btn:active{transform:scale(.96)}
 
 .wrap{max-width:1060px;margin:14px auto 48px;padding:0 14px}
 .panel{display:none}
@@ -113,14 +121,13 @@ th{background:#f1f5f9;font-weight:700}
 .report-preview{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;font-size:.8rem;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:8px}
 
 @media (max-width:720px){
-  .tabs{grid-template-columns:repeat(2,1fr)}
   .grid-2,.q-opts{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
+<header class="hero-head">
   <div class="topbar-in">
     <div class="brand">
       <h1>12/05 周六图书馆 3 小时闯关包（18:00 闭馆前收工）</h1>
@@ -130,6 +137,7 @@ th{background:#f1f5f9;font-weight:700}
       <span class="pill ok" id="stageCountPill">通关 0/4 关</span>
       <span class="pill blue" id="quizScorePill">刷题 0/44（对 0）</span>
       <button class="btn" id="furiBtn" type="button">假名：开</button>
+      <button class="btn" id="rateBtn" type="button">🔊 语速：慢(0.85x)</button>
       <a class="btn" href="./handout.pdf" target="_blank">竖屏讲义 PDF</a>
     </div>
   </div>
@@ -151,29 +159,19 @@ th{background:#f1f5f9;font-weight:700}
       </div>
     </div>
   </div>
-  <nav class="tabs" id="stageTabs">
-    <button class="tab active" data-tab="s1" type="button">
-      <div class="t-time">55 分钟 · 拆成 3 台阶</div>
-      <div class="t-name">1. L14 止晕 + L15</div>
-      <span class="t-stat" id="stat-s1">○</span>
-    </button>
-    <button class="tab" data-tab="s2" type="button">
-      <div class="t-time">45 分钟 · 专灭 7 错题</div>
-      <div class="t-name">2. 助词 4 坑回炉</div>
-      <span class="t-stat" id="stat-s2">○</span>
-    </button>
-    <button class="tab" data-tab="s3" type="button">
-      <div class="t-time">30 分钟 · 专灭 4 错题</div>
-      <div class="t-name">3. 片假名 4 坑特训</div>
-      <span class="t-stat" id="stat-s3">○</span>
-    </button>
-    <button class="tab" data-tab="s4" type="button">
-      <div class="t-time">50 分钟 · 冲刺 22/22</div>
-      <div class="t-name">4. L19 单词收官</div>
-      <span class="t-stat" id="stat-s4">○</span>
-    </button>
-  </nav>
 </header>
+
+<div class="sticky-bar">
+  <div class="sticky-in">
+    <a class="home-back" href="../../" aria-label="返回学习大厅首页">← 首页</a>
+    <nav class="tabs" id="stageTabs">
+      <button class="tab active" data-tab="s1" type="button">1. L14+L15 <span class="t-stat" id="stat-s1">○</span></button>
+      <button class="tab" data-tab="s2" type="button">2. 助词4坑 <span class="t-stat" id="stat-s2">○</span></button>
+      <button class="tab" data-tab="s3" type="button">3. 片假名 <span class="t-stat" id="stat-s3">○</span></button>
+      <button class="tab" data-tab="s4" type="button">4. L19单词 <span class="t-stat" id="stat-s4">○</span></button>
+    </nav>
+  </div>
+</div>
 
 <main class="wrap">
   <!-- 第1关 -->
@@ -548,6 +546,37 @@ th{background:#f1f5f9;font-weight:700}
   }
   furiBtn.addEventListener("click", ()=>{ state.hideFuri=!state.hideFuri; saveState(); applyFuri(); });
 
+  let speechRate = 0.85;
+  const rateBtn = document.getElementById("rateBtn");
+  function updateRateBtn(){
+    rateBtn.textContent = speechRate < 0.95 ? "🔊 语速：慢(0.85x)" : "🔊 语速：正常(1.0x)";
+  }
+  rateBtn.addEventListener("click", ()=>{
+    speechRate = speechRate < 0.95 ? 1.0 : 0.85;
+    updateRateBtn();
+  });
+  updateRateBtn();
+
+  function speakJP(text){
+    if(!text || !window.speechSynthesis) return;
+    const clean = text.replace(/[（(][^）)]*[）)]/g,"").replace(/「|」|…/g,"").trim();
+    if(!clean) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "ja-JP";
+    u.rate = speechRate;
+    const voices = window.speechSynthesis.getVoices();
+    const jpVoice = voices.find(v=>v.lang && v.lang.toLowerCase().startsWith("ja"));
+    if(jpVoice) u.voice = jpVoice;
+    window.speechSynthesis.speak(u);
+  }
+  function extractJP(str){
+    const m = str.match(/「([^」]+)」/);
+    if(m && /[ぁ-んァ-ヶ]/.test(m[1])) return m[1].replace(/[（(]\s*[）)]/g,"");
+    const jpParts = str.match(/[ぁ-んァ-ヶー一-龥]+/g);
+    return jpParts ? jpParts.join(" ") : "";
+  }
+
   let tTotal = 900, tLeft = 900, tRunning = false, tHandle = null;
   const timerDisplay = document.getElementById("timerDisplay");
   const timerStageName = document.getElementById("timerStageName");
@@ -611,7 +640,13 @@ th{background:#f1f5f9;font-weight:700}
       shown++;
       const card = document.createElement("div");
       card.className = "q-card" + (answered ? (" answered " + (isRight?"correct":"wrong")) : "");
-      card.innerHTML = `<div class="q-stem">${idx+1}. ${q.stem}</div><div class="q-opts"></div><div class="q-exp">${isRight?"✅ 正确！":"❌ 错啦！"} ${q.exp}</div>`;
+      const speakTarget = answered && /[ぁ-んァ-ヶ]/.test(q.opts[q.ans])
+        ? (q.stem.includes("（　）") ? extractJP(q.stem.replace("（　）", q.opts[q.ans])) : q.opts[q.ans])
+        : extractJP(q.stem);
+      const speakBtnHtml = speakTarget ? `<button class="speak-btn" type="button" data-say="${speakTarget.replace(/"/g,'&quot;')}">🔊 朗读</button>` : "";
+      card.innerHTML = `<div class="q-stem">${idx+1}. ${q.stem}${speakBtnHtml}</div><div class="q-opts"></div><div class="q-exp">${isRight?"✅ 正确！":"❌ 错啦！"} ${q.exp}</div>`;
+      const sayBtn = card.querySelector("[data-say]");
+      if(sayBtn) sayBtn.addEventListener("click", ()=>speakJP(sayBtn.dataset.say));
       const optsBox = card.querySelector(".q-opts");
       q.opts.forEach((optText, oIdx)=>{
         const b = document.createElement("button");
@@ -683,7 +718,7 @@ th{background:#f1f5f9;font-weight:700}
         html += `<tr>
           <td><button class="star-btn" data-star="${v.id}" type="button">${starred?"★":"☆"}</button></td>
           <td>${i+1}</td>
-          <td style="font-size:1rem;font-weight:700">${v.jp}</td>
+          <td style="font-size:1rem;font-weight:700">${v.jp}<button class="speak-btn" data-say="${v.kana}" type="button">🔊</button></td>
           <td>${v.pos}</td>
           <td><b>${v.cn}</b></td>
           <td style="color:#475569">${v.tip}</td>
@@ -694,6 +729,7 @@ th{background:#f1f5f9;font-weight:700}
       box.querySelectorAll("[data-star]").forEach(b=>b.addEventListener("click", ()=>{
         const id = b.dataset.star; state.stars[id] = !state.stars[id]; saveState(); renderVocab(); updateReport();
       }));
+      box.querySelectorAll("[data-say]").forEach(b=>b.addEventListener("click", ()=>speakJP(b.dataset.say)));
     } else if(state.vMode === "flash"){
       if(state.flashIdx >= list.length) state.flashIdx = 0;
       const v = list[state.flashIdx];
@@ -710,6 +746,7 @@ th{background:#f1f5f9;font-weight:700}
             <button class="star-btn" id="flashStarBtn" type="button">${state.stars[v.id]?"★ 已标星":"☆ 标为难词"}</button>
           </div>
           <div class="flash-main">${front}</div>
+          <div style="margin:6px 0"><button class="speak-btn" id="flashSpeakBtn" type="button">🔊 朗读日语发音</button></div>
           <div class="flash-sub">${state.flashShowBack ? "" : "先在心里读出来，再点下方翻面"}</div>
           <div class="flash-back ${state.flashShowBack?"show":""}">
             <div style="font-size:1.25rem;font-weight:800;color:#059669">${backMain}</div>
@@ -721,6 +758,7 @@ th{background:#f1f5f9;font-weight:700}
             <button class="btn" id="flashNext" type="button">下一个 →</button>
           </div>
         </div>`;
+      document.getElementById("flashSpeakBtn").addEventListener("click", ()=>speakJP(v.kana));
       document.getElementById("flipDirBtn").addEventListener("click", ()=>{
         state.flashDir = state.flashDir==="jp2cn"?"cn2jp":"jp2cn"; state.flashShowBack=false; saveState(); renderVocab();
       });
@@ -743,14 +781,16 @@ th{background:#f1f5f9;font-weight:700}
         const row = document.createElement("div");
         row.className = "dict-row" + (done?" ok":"");
         row.innerHTML = `
-          <div class="dict-cn">${i+1}. ${v.cn} <span class="badge b-blue">${v.pos}</span></div>
+          <div class="dict-cn">${i+1}. ${v.cn} <span class="badge b-blue">${v.pos}</span><button class="speak-btn" data-say="${v.kana}" type="button">🔊 听音</button></div>
           <div class="dict-in">
             <input type="text" placeholder="输入假名" value="${done?v.kana:""}">
             <button class="btn" type="button">提示</button>
           </div>
           <div class="dict-hint">${done?"✅ 过关（"+v.kana+"）":""}</div>`;
         const inp = row.querySelector("input");
-        const hintBtn = row.querySelector("button");
+        const hintBtn = row.querySelector(".dict-in button");
+        const sayBtn = row.querySelector("[data-say]");
+        if(sayBtn) sayBtn.addEventListener("click", ()=>speakJP(sayBtn.dataset.say));
         const hintDiv = row.querySelector(".dict-hint");
         inp.addEventListener("input", ()=>{
           const val = inp.value.trim().replace(/\s+/g,"");
