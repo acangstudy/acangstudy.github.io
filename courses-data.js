@@ -2,10 +2,29 @@
 window.STUDY_HUB_CONFIG = {
   siteTitle: "我的随身学习空间",
   siteSubtitle: "互动刷题 · 竖屏讲义 · 随时点开即学",
-  updatedAt: "2026-12-03"
+  updatedAt: "2026-12-04"
 };
 
 window.STUDY_COURSES = [
+  {
+    id: "day-1205",
+    code: "06",
+    category: "每日3小时闯关",
+    badge: "12/05 周六专属",
+    accent: "emerald",
+    title: "12/05 周六图书馆 3 小时闯关包（L14 止晕 + 18 错题回炉）",
+    desc: "只认「ます形→て形」一条路拆成3台阶 · 昨日7道助词+4道片假名精准回炉 · L19全22词冲刺收官（已过独立盲审三复核）。",
+    date: "2026-12-04",
+    tags: ["12/05周六", "L14止晕", "18错题回炉", "L19单词收官"],
+    appUrl: "./courses/day-1205/",
+    appLabel: "进入周六 3 小时闯关",
+    pdfs: [
+      {
+        label: "12/05 手机竖屏精排讲义 PDF",
+        url: "./courses/day-1205/handout.pdf"
+      }
+    ]
+  },
   {
     id: "day-1204",
     code: "05",
