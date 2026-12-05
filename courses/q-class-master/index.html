@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12月 Q班核心通关总站 · 语法/词汇/作文/自测合一</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+  --primary:#2563eb; --primary-soft:#eff6ff; --ok:#059669; --ok-soft:#ecfdf5;
+  --warn:#d97706; --warn-soft:#fffbeb; --bad:#dc2626; --bad-soft:#fef2f2;
+  --purple:#7c3aed; --purple-soft:#f5f3ff;
+  --radius:14px; --shadow:0 6px 20px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.6}
+ruby rt{font-size:.66em;color:#475569;font-weight:500}
+body.hide-furi ruby rt{visibility:hidden}
+a{color:var(--primary);text-decoration:none}
+
+.hero-head{background:#fff;border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1020px;margin:0 auto;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.brand h1{margin:0;font-size:1.06rem;letter-spacing:.2px}
+.brand .sub{font-size:.78rem;color:var(--muted)}
+.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.btn{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 10px;border-radius:10px;font-size:.8rem;font-weight:600;transition:.15s}
+.btn:hover{border-color:#94a3b8;background:#f8fafc}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn-warn{background:var(--warn-soft);color:#92400e;border-color:#fcd34d}
+
+/* 极窄单行固定导航栏（约48px） */
+.sticky-bar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.sticky-in{max-width:1020px;margin:0 auto;padding:6px 10px;display:flex;align-items:center;gap:6px}
+.home-back{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:9px;background:#f1f5f9;color:#0f172a;font-size:.8rem;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.tabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.tab.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+
+.speak-btn{cursor:pointer;display:inline-flex;align-items:center;gap:2px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;padding:2px 7px;border-radius:999px;font-size:.74rem;font-weight:700;vertical-align:middle;margin-left:5px}
+.speak-btn:hover{background:#dbeafe}
+
+.wrap{max-width:1020px;margin:14px auto 48px;padding:0 14px}
+.panel{display:none}
+.panel.active{display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card-title{margin:0;font-size:1.05rem;font-weight:800}
+.badge{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block}
+.b-blue{background:var(--primary-soft);color:var(--primary)}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:#b45309}
+.b-purple{background:var(--purple-soft);color:var(--purple)}
+
+.callout{padding:11px 13px;border-radius:12px;border-left:4px solid var(--primary);background:var(--primary-soft);font-size:.88rem;margin:10px 0}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mini-box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafcff}
+.mini-box h4{margin:0 0 6px;font-size:.9rem;color:#1e293b}
+.mini-box p,.mini-box li{font-size:.85rem;margin:4px 0}
+.mini-box ul{margin:4px 0;padding-left:18px}
+
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:700}
+
+.flashcard{border:2px solid #cbd5e1;border-radius:16px;padding:22px 16px;text-align:center;background:#fff;cursor:pointer;margin:10px 0;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.fc-word{font-size:1.8rem;font-weight:800;margin-bottom:6px}
+.fc-back{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);width:100%;font-size:.9rem;color:var(--muted)}
+
+.q-card{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px;background:#fff}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:.82rem;color:var(--muted)}
+.q-text{font-weight:700;font-size:.95rem;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.opt{cursor:pointer;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#f8fafc;font-size:.85rem;font-weight:600}
+.opt:hover{border-color:var(--primary);background:#eff6ff}
+.opt.correct{background:var(--ok-soft);border-color:var(--ok);color:#065f46}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:#991b1b}
+.exp{margin-top:8px;padding:8px 10px;border-radius:9px;background:#f1f5f9;font-size:.83rem;display:none}
+.exp.show{display:block}
+
+@media(max-width:720px){
+  .grid-2,.opts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero-head">
+  <div class="topbar-in">
+    <div class="brand">
+      <h1>12月 Qクラス 核心通关总站（去重盲审版）</h1>
+      <div class="sub">整合原 01/02/03 精华 · 双视角不打架 · 配套手机竖屏 PDF</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="rateBtn" onclick="toggleRate()">语速：正常 1.0x</button>
+      <button class="btn" id="furiBtn" onclick="toggleFuri()">假名：显示</button>
+      <a class="btn btn-primary" href="./handout.pdf" target="_blank">📄 打开手机竖屏 PDF</a>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-bar">
+  <div class="sticky-in">
+    <a class="home-back" href="../../">← 首页</a>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="m1">1. L14 分类与て形</button>
+      <button class="tab" data-tab="m2">2. L17–19 变形与句型</button>
+      <button class="tab" data-tab="m3">3. L19–22 高频词表</button>
+      <button class="tab" data-tab="m4">4. 12/18 作文模板</button>
+      <button class="tab" data-tab="m5">5. 25题综合自测</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 模块 1 -->
+  <section class="panel active" id="m1">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">模块 1：L14 动词分类与て形（双视角彻底分清）</h2>
+        <span class="badge b-blue">根基模块</span>
+      </div>
+      <div class="callout warn">
+        <strong>为什么以前越学越晕？</strong> 因为语校《大家的日语》是从<strong>ます形</strong>往前看判类，圆圆《标日》是从<strong>辞书形（原形）</strong>往前看判类。两个视角都很准，但千万不能混在一起套口诀！下面给你分开写死。
+      </div>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>视角 A：语校主线《大家的日语》（看 ます 前一个音）</h4>
+          <ul>
+            <li><strong>Ⅲ类（死记 2 个）</strong>：<code>します</code>（以及「名词+します」）、<code>来ます（きます）</code></li>
+            <li><strong>Ⅱ类</strong>：ます前是 <strong>え段</strong>（例：<ruby>食<rt>た</rt></ruby>べます <button class="speak-btn" onclick="speakJa('たべます')">🔊</button>、<ruby>寝<rt>ね</rt></ruby>ます）<br>＋ <strong>7 个特殊 Ⅱ 类（ます前为 い 段，其中見・い・着为 1 拍词干）</strong>：<ruby>見<rt>み</rt></ruby>ます・います・<ruby>起<rt>お</rt></ruby>きます・<ruby>借<rt>か</rt></ruby>ります・<ruby>浴<rt>あ</rt></ruby>びます・<ruby>着<rt>き</rt></ruby>ます・<ruby>降<rt>お</rt></ruby>ります（下车）</li>
+            <li><strong>Ⅰ类</strong>：ます前是 <strong>い段</strong>（排除上面 7 个特例）。例：<ruby>書<rt>か</rt></ruby>きます、<ruby>飲<rt>の</rt></ruby>みます。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>视角 B：圆圆《标日》（看 辞书形/原形 尾巴）</h4>
+          <ul>
+            <li><strong>Ⅲ类（2 个）</strong>：<code>する</code>、<code><ruby>来<rt>く</rt></ruby>る</code></li>
+            <li><strong>Ⅱ类</strong>：必须同时满足「<strong>る结尾</strong> + 前面是 <strong>い段或え段</strong>」（例：食べる、見る <button class="speak-btn" onclick="speakJa('みる')">🔊</button>）</li>
+            <li><strong>Ⅰ类</strong>：不以 る 结尾（う/く/ぐ/す/つ/ぬ/ぶ/む），或者虽以 る 结尾但前面是 あ/う/お 段；另加 <strong>常见假二类特例</strong>：<ruby>帰<rt>かえ</rt></ruby>る、<ruby>切<rt>き</rt></ruby>る、<ruby>走<rt>はし</rt></ruby>る、<ruby>入<rt>はい</rt></ruby>る、<ruby>知<rt>し</rt></ruby>る、<ruby>要<rt>い</rt></ruby>る、<ruby>滑<rt>すべ</rt></ruby>る（“回家切菜跑进屋，知道需要少滑倒”）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:.95rem;margin:14px 0 6px">て形变形速查表（语校考试直接套用）</h3>
+      <table>
+        <tr><th>分类与条件（看 ます 前）</th><th>变化规律</th><th>典型例词（点 🔊 听音）</th></tr>
+        <tr><td><strong>Ⅱ类 & Ⅲ类</strong></td><td>直接去 ます ＋ <strong>て</strong></td><td><ruby>食<rt>た</rt></ruby>べます → <ruby>食<rt>た</rt></ruby>べて <button class="speak-btn" onclick="speakJa('たべて')">🔊</button> ／ します → して</td></tr>
+        <tr><td><strong>Ⅰ类：い・ち・り</strong></td><td>去 ます 连前音变 <strong>って</strong></td><td><ruby>買<rt>か</rt></ruby>います → <ruby>買<rt>か</rt></ruby>って ／ <ruby>待<rt>ま</rt></ruby>ちます → <ruby>待<rt>ま</rt></ruby>って ／ <ruby>帰<rt>かえ</rt></ruby>ります → <ruby>帰<rt>かえ</rt></ruby>って <button class="speak-btn" onclick="speakJa('かって、まって、かえって')">🔊</button></td></tr>
+        <tr><td><strong>Ⅰ类：み・び・に</strong></td><td>去 ます 连前音变 <strong>んで</strong></td><td><ruby>飲<rt>の</rt></ruby>みます → <ruby>飲<rt>の</rt></ruby>んで ／ <ruby>遊<rt>あそ</rt></ruby>びます → <ruby>遊<rt>あそ</rt></ruby>んで <button class="speak-btn" onclick="speakJa('のんで、あそんで')">🔊</button></td></tr>
+        <tr><td><strong>Ⅰ类：き / ぎ</strong></td><td>き→<strong>いて</strong> ／ ぎ→<strong>いで</strong></td><td><ruby>書<rt>か</rt></ruby>きます → <ruby>書<rt>か</rt></ruby>いて ／ <ruby>急<rt>いそ</rt></ruby>ぎます → <ruby>急<rt>いそ</rt></ruby>いで <button class="speak-btn" onclick="speakJa('かいて、いそいで')">🔊</button></td></tr>
+        <tr><td><strong>Ⅰ类：し</strong></td><td>去 ます ＋ <strong>て</strong>（即 して）</td><td><ruby>話<rt>はな</rt></ruby>します → <ruby>話<rt>はな</rt></ruby>して <button class="speak-btn" onclick="speakJa('はなして')">🔊</button></td></tr>
+        <tr><td><strong>Ⅰ类唯一特例：行きます</strong></td><td>不变成 いいて → 变成 <strong>行って</strong></td><td><ruby>行<rt>い</rt></ruby>きます → <ruby>行<rt>い</rt></ruby>って（いって） <button class="speak-btn" onclick="speakJa('いって')">🔊</button></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 模块 2 -->
+  <section class="panel" id="m2">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">模块 2：L17–19 核心活用与考场 3 秒触发词</h2>
+        <span class="badge b-ok">高频得分</span>
+      </div>
+      <table>
+        <tr><th>活用形</th><th>Ⅰ类怎么变</th><th>Ⅱ类怎么变</th><th>Ⅲ类（特例死记）</th></tr>
+        <tr>
+          <td><strong>L17 ない形</strong><br>（否定骨架）</td>
+          <td>ます前 い段 → <strong>あ段＋ない</strong><br><span style="color:#dc2626;font-weight:700">⚠️ い → わ（買わない）</span><br><span style="color:#dc2626;font-weight:700">⚠️ あります → ない</span></td>
+          <td>去 ます ＋ <strong>ない</strong><br>（食べない・見ない）</td>
+          <td>します → <strong>しない</strong><br>来ます → <strong>来ない（こない）</strong> <button class="speak-btn" onclick="speakJa('しない、こない')">🔊</button></td>
+        </tr>
+        <tr>
+          <td><strong>L18 辞书形</strong><br>（原形骨架）</td>
+          <td>ます前 い段 → <strong>う段</strong><br>（書きます → 書く）</td>
+          <td>去 ます ＋ <strong>る</strong><br>（食べます → 食べる）</td>
+          <td>します → <strong>する</strong><br>来ます → <strong>来る（くる）</strong> <button class="speak-btn" onclick="speakJa('する、くる')">🔊</button></td>
+        </tr>
+        <tr>
+          <td><strong>L19 た形</strong><br>（过去/经验）</td>
+          <td colspan="3"><strong>100% 是 て形 的双胞胎！</strong> 把 て形 末尾的 <code>て</code> 换成 <code>た</code>，<code>で</code> 换成 <code>だ</code>。<br>例：書いて → 書いた ／ 飲んで → 飲んだ ／ 行って → 行った <button class="speak-btn" onclick="speakJa('かいた、のんだ、いった')">🔊</button></td>
+        </tr>
+      </table>
+
+      <div class="callout ok">
+        <strong>考场 3 秒触发词（做填空题先看括号后面！）：</strong><br>
+        1. 看到 <code>～てください / ～てもいいです / ～てはいけません / ～ています</code> → 填 <strong>て形</strong><br>
+        2. 看到 <code>～ないでください / ～なければなりません / ～なくてもいいです</code> → 填 <strong>ない形</strong><br>
+        3. 看到 <code>～ことができます / ～まえに / 趣味は～ことです</code> → 填 <strong>辞书形</strong><br>
+        4. 看到 <code>～たことがあります / ～たり、～たりします / ～あとで</code> → 填 <strong>た形</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 3 -->
+  <section class="panel" id="m3">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">模块 3：L19–22 核心高频词汇（20 词精粹 + 闪卡）</h2>
+        <span class="badge b-purple">词表+点读</span>
+      </div>
+      <div class="flashcard" id="fcBox" onclick="flipCard()">
+        <div class="fc-word" id="fcFront">点击这里翻卡</div>
+        <div id="fcSpeakWrap"></div>
+        <div class="fc-back" id="fcBack" style="display:none"></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px">
+        <button class="btn" onclick="prevCard()">← 上一词</button>
+        <span id="fcIdx" style="font-size:.85rem;font-weight:700;align-self:center">1 / 20</span>
+        <button class="btn btn-primary" onclick="nextCard()">下一词 →</button>
+      </div>
+      <table>
+        <tr><th>词汇（点 🔊 朗读）</th><th>分类</th><th>中文意思</th><th>考场避坑提示</th></tr>
+        <tr><td><strong><ruby>登<rt>のぼ</rt></ruby>ります</strong><button class='speak-btn' onclick="speakJa('のぼります')">🔊</button></td><td><span class='badge b-blue'>Ⅰ类</span></td><td>登、爬（山）</td><td style='font-size:.82rem;color:var(--muted)'>助词用「山に登ります」（着落点 に）</td></tr>
+<tr><td><strong><ruby>泊<rt>と</rt></ruby>まります</strong><button class='speak-btn' onclick="speakJa('とまります')">🔊</button></td><td><span class='badge b-blue'>Ⅰ类</span></td><td>住（酒店/旅馆）</td><td style='font-size:.82rem;color:var(--muted)'>助词用「ホテルに泊まります」；区分「止まります」(停)</td></tr>
+<tr><td><strong><ruby>掃除<rt>そうじ</rt></ruby>します</strong><button class='speak-btn' onclick="speakJa('そうじします')">🔊</button></td><td><span class='badge b-blue'>Ⅲ类</span></td><td>打扫</td><td style='font-size:.82rem;color:var(--muted)'>～たり～たりします高频动词</td></tr>
+<tr><td><strong><ruby>洗濯<rt>せんたく</rt></ruby>します</strong><button class='speak-btn' onclick="speakJa('せんたくします')">🔊</button></td><td><span class='badge b-blue'>Ⅲ类</span></td><td>洗衣服</td><td style='font-size:.82rem;color:var(--muted)'>和掃除します常成对出现</td></tr>
+<tr><td><strong><ruby>練習<rt>れんしゅう</rt></ruby>します</strong><button class='speak-btn' onclick="speakJa('れんしゅうします')">🔊</button></td><td><span class='badge b-blue'>Ⅲ类</span></td><td>练习</td><td style='font-size:.82rem;color:var(--muted)'>「日本語を練習します」</td></tr>
+<tr><td><strong>なります</strong><button class='speak-btn' onclick="speakJa('なります')">🔊</button></td><td><span class='badge b-blue'>Ⅰ类</span></td><td>变成、成为</td><td style='font-size:.82rem;color:var(--muted)'>い形去い+く / な形+に / 名词+に + なります</td></tr>
+<tr><td><strong><ruby>眠<rt>ねむ</rt></ruby>い</strong><button class='speak-btn' onclick="speakJa('ねむい')">🔊</button></td><td><span class='badge b-blue'>い形</span></td><td>困的、想睡的</td><td style='font-size:.82rem;color:var(--muted)'>「眠くなります」(变困了)</td></tr>
+<tr><td><strong><ruby>強<rt>つよ</rt></ruby>い</strong><button class='speak-btn' onclick="speakJa('つよい')">🔊</button></td><td><span class='badge b-blue'>い形</span></td><td>强的</td><td style='font-size:.82rem;color:var(--muted)'>风大/酒烈常用「強い」</td></tr>
+<tr><td><strong><ruby>弱<rt>よわ</rt></ruby>い</strong><button class='speak-btn' onclick="speakJa('よわい')">🔊</button></td><td><span class='badge b-blue'>い形</span></td><td>弱的</td><td style='font-size:.82rem;color:var(--muted)'>酒量差「お酒に弱いです」</td></tr>
+<tr><td><strong><ruby>調子<rt>ちょうし</rt></ruby></strong><button class='speak-btn' onclick="speakJa('ちょうし')">🔊</button></td><td><span class='badge b-blue'>名词</span></td><td>状况、状态</td><td style='font-size:.82rem;color:var(--muted)'>「調子がいい / 悪い」（身体或机器状态）</td></tr>
+<tr><td><strong><ruby>一度<rt>いちど</rt></ruby></strong><button class='speak-btn' onclick="speakJa('いちど')">🔊</button></td><td><span class='badge b-blue'>副词</span></td><td>一次</td><td style='font-size:.82rem;color:var(--muted)'>常搭配「～たことがあります」</td></tr>
+<tr><td><strong><ruby>一度<rt>いちど</rt></ruby>も</strong><button class='speak-btn' onclick="speakJa('いちども')">🔊</button></td><td><span class='badge b-blue'>副词</span></td><td>一次也（没有）</td><td style='font-size:.82rem;color:var(--muted)'>后面必须接否定！「～たことがありません」</td></tr>
+<tr><td><strong>だんだん</strong><button class='speak-btn' onclick="speakJa('だんだん')">🔊</button></td><td><span class='badge b-blue'>副词</span></td><td>渐渐地</td><td style='font-size:.82rem;color:var(--muted)'>考场秒配「～くなります / ～になります」</td></tr>
+<tr><td><strong>もうすぐ</strong><button class='speak-btn' onclick="speakJa('もうすぐ')">🔊</button></td><td><span class='badge b-blue'>副词</span></td><td>马上、快要</td><td style='font-size:.82rem;color:var(--muted)'>「もうすぐ冬になります」</td></tr>
+<tr><td><strong><ruby>要<rt>い</rt></ruby>ります</strong><button class='speak-btn' onclick="speakJa('いります')">🔊</button></td><td><span class='badge b-blue'>Ⅰ类</span></td><td>需要</td><td style='font-size:.82rem;color:var(--muted)'>特例Ⅰ类！ます形い段，ない形是「要らない」；对象用「が」</td></tr>
+<tr><td><strong><ruby>調<rt>しら</rt></ruby>べます</strong><button class='speak-btn' onclick="speakJa('しらべます')">🔊</button></td><td><span class='badge b-blue'>Ⅱ类</span></td><td>调查、查资料</td><td style='font-size:.82rem;color:var(--muted)'>ます形べ是え段 → Ⅱ类；て形「調べて」</td></tr>
+<tr><td><strong><ruby>直<rt>なお</rt></ruby>します</strong><button class='speak-btn' onclick="speakJa('なおします')">🔊</button></td><td><span class='badge b-blue'>Ⅰ类</span></td><td>修理、改正</td><td style='font-size:.82rem;color:var(--muted)'>します结尾但是Ⅰ类（词干是直さ/直し）→ て形「直して」</td></tr>
+<tr><td><strong><ruby>修理<rt>しゅうり</rt></ruby>します</strong><button class='speak-btn' onclick="speakJa('しゅうりします')">🔊</button></td><td><span class='badge b-blue'>Ⅲ类</span></td><td>修理（机器等）</td><td style='font-size:.82rem;color:var(--muted)'>汉字词+します → Ⅲ类</td></tr>
+<tr><td><strong><ruby>気<rt>き</rt></ruby>をつけます</strong><button class='speak-btn' onclick="speakJa('きをつけます')">🔊</button></td><td><span class='badge b-blue'>Ⅱ类</span></td><td>注意、小心</td><td style='font-size:.82rem;color:var(--muted)'>「車に気をつけてください」</td></tr>
+<tr><td><strong><ruby>着<rt>き</rt></ruby>ます</strong><button class='speak-btn' onclick="speakJa('きます')">🔊</button></td><td><span class='badge b-blue'>Ⅱ类</span></td><td>穿（上衣/外套等）</td><td style='font-size:.82rem;color:var(--muted)'>特例Ⅱ类（1拍词干）！て形「着て」、ない形「着ない」；区分 はきます(裤/鞋)、かぶります(帽)、かけます(眼镜)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 模块 4 -->
+  <section class="panel" id="m4">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">模块 4：12/18 作文测试万能骨架与范文</h2>
+        <span class="badge b-warn">考场模板</span>
+      </div>
+      <div class="callout">
+        <strong>三段式保底拿分法（共 5～8 句，稳拿及格+高分）：</strong><br>
+        ① <strong>开头点题</strong>（时间/主题） → ② <strong>中间展开</strong>（用 <code>～たり、～たり</code> + <code>～たことがあります</code> + <code>～て、～</code> 串两件事） → ③ <strong>结尾感想</strong>（用 <code>～くなりました</code> 或 <code>また～たいです</code> 收尾）。
+      </div>
+      <div class="mini-box" style="margin-bottom:10px">
+        <h4>范文：《<ruby>私<rt>わたし</rt></ruby>の<ruby>週末<rt>しゅうまつ</rt></ruby>》（我的周末） <button class="speak-btn" onclick="speakJa('わたしのしゅうまつ。にちようびに、ともだちと こうえんへ いきました。こうえんで しゃしんを とったり、コーヒーを のんだり しました。わたしは にほんへ きてから、にほんごが すこし じょうずに なりました。とても たのしかったです。また いきたいです。')">🔊 整段朗读</button></h4>
+        <p style="font-size:.94rem;line-height:1.9">
+          <ruby>日曜日<rt>にちようび</rt></ruby>に、<ruby>友達<rt>ともだち</rt></ruby>と　<ruby>公園<rt>こうえん</rt></ruby>へ　<ruby>行<rt>い</rt></ruby>きました。<br>
+          <ruby>公園<rt>こうえん</rt></ruby>で　<ruby>写真<rt>しゃしん</rt></ruby>を　<ruby>撮<rt>と</rt></ruby>ったり、コーヒーを　<ruby>飲<rt>の</rt></ruby>んだり　しました。<br>
+          <ruby>私<rt>わたし</rt></ruby>は　<ruby>日本<rt>にほん</rt></ruby>へ　<ruby>来<rt>き</rt></ruby>てから、<ruby>日本語<rt>にほんご</rt></ruby>が　<ruby>少<rt>すこ</rt></ruby>し　<ruby>上手<rt>じょうず</rt></ruby>に　なりました。<br>
+          とても　<ruby>楽<rt>たの</rt></ruby>しかったです。また　<ruby>行<rt>い</rt></ruby>きたいです。
+        </p>
+        <p style="font-size:.82rem;color:var(--muted)">译文：周日我和朋友去了公园。在公园里拍了照片、喝了咖啡什么的。我来到日本之后，日语变得稍微好了一点。非常开心，还想再去。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 5 -->
+  <section class="panel" id="m5">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">模块 5：25 题综合闯关自测（含自动错题本）</h2>
+        <span class="badge b-ok" id="scoreBadge">得分：0 / 25</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="btn" onclick="filterQuiz('all')">全部 25 题</button>
+        <button class="btn btn-warn" onclick="filterQuiz('wrong')">只看错题本 (<span id="wrongCnt">0</span>)</button>
+        <button class="btn" onclick="resetQuiz()">重置刷题进度</button>
+      </div>
+      <div id="quizList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const VOCAB = [{"word": "登ります", "ruby": "<ruby>登<rt>のぼ</rt></ruby>ります", "kana": "のぼります", "group": "Ⅰ类", "meaning": "登、爬（山）", "tip": "助词用「山に登ります」（着落点 に）"}, {"word": "泊まります", "ruby": "<ruby>泊<rt>と</rt></ruby>まります", "kana": "とまります", "group": "Ⅰ类", "meaning": "住（酒店/旅馆）", "tip": "助词用「ホテルに泊まります」；区分「止まります」(停)"}, {"word": "掃除します", "ruby": "<ruby>掃除<rt>そうじ</rt></ruby>します", "kana": "そうじします", "group": "Ⅲ类", "meaning": "打扫", "tip": "～たり～たりします高频动词"}, {"word": "洗濯します", "ruby": "<ruby>洗濯<rt>せんたく</rt></ruby>します", "kana": "せんたくします", "group": "Ⅲ类", "meaning": "洗衣服", "tip": "和掃除します常成对出现"}, {"word": "練習します", "ruby": "<ruby>練習<rt>れんしゅう</rt></ruby>します", "kana": "れんしゅうします", "group": "Ⅲ类", "meaning": "练习", "tip": "「日本語を練習します」"}, {"word": "なります", "ruby": "なります", "kana": "なります", "group": "Ⅰ类", "meaning": "变成、成为", "tip": "い形去い+く / な形+に / 名词+に + なります"}, {"word": "眠い", "ruby": "<ruby>眠<rt>ねむ</rt></ruby>い", "kana": "ねむい", "group": "い形", "meaning": "困的、想睡的", "tip": "「眠くなります」(变困了)"}, {"word": "強い", "ruby": "<ruby>強<rt>つよ</rt></ruby>い", "kana": "つよい", "group": "い形", "meaning": "强的", "tip": "风大/酒烈常用「強い」"}, {"word": "弱い", "ruby": "<ruby>弱<rt>よわ</rt></ruby>い", "kana": "よわい", "group": "い形", "meaning": "弱的", "tip": "酒量差「お酒に弱いです」"}, {"word": "調子", "ruby": "<ruby>調子<rt>ちょうし</rt></ruby>", "kana": "ちょうし", "group": "名词", "meaning": "状况、状态", "tip": "「調子がいい / 悪い」（身体或机器状态）"}, {"word": "一度", "ruby": "<ruby>一度<rt>いちど</rt></ruby>", "kana": "いちど", "group": "副词", "meaning": "一次", "tip": "常搭配「～たことがあります」"}, {"word": "一度も", "ruby": "<ruby>一度<rt>いちど</rt></ruby>も", "kana": "いちども", "group": "副词", "meaning": "一次也（没有）", "tip": "后面必须接否定！「～たことがありません」"}, {"word": "だんだん", "ruby": "だんだん", "kana": "だんだん", "group": "副词", "meaning": "渐渐地", "tip": "考场秒配「～くなります / ～になります」"}, {"word": "もうすぐ", "ruby": "もうすぐ", "kana": "もうすぐ", "group": "副词", "meaning": "马上、快要", "tip": "「もうすぐ冬になります」"}, {"word": "要ります", "ruby": "<ruby>要<rt>い</rt></ruby>ります", "kana": "いります", "group": "Ⅰ类", "meaning": "需要", "tip": "特例Ⅰ类！ます形い段，ない形是「要らない」；对象用「が」"}, {"word": "調べます", "ruby": "<ruby>調<rt>しら</rt></ruby>べます", "kana": "しらべます", "group": "Ⅱ类", "meaning": "调查、查资料", "tip": "ます形べ是え段 → Ⅱ类；て形「調べて」"}, {"word": "直します", "ruby": "<ruby>直<rt>なお</rt></ruby>します", "kana": "なおします", "group": "Ⅰ类", "meaning": "修理、改正", "tip": "します结尾但是Ⅰ类（词干是直さ/直し）→ て形「直して」"}, {"word": "修理します", "ruby": "<ruby>修理<rt>しゅうり</rt></ruby>します", "kana": "しゅうりします", "group": "Ⅲ类", "meaning": "修理（机器等）", "tip": "汉字词+します → Ⅲ类"}, {"word": "気をつけます", "ruby": "<ruby>気<rt>き</rt></ruby>をつけます", "kana": "きをつけます", "group": "Ⅱ类", "meaning": "注意、小心", "tip": "「車に気をつけてください」"}, {"word": "着ます", "ruby": "<ruby>着<rt>き</rt></ruby>ます", "kana": "きます", "group": "Ⅱ类", "meaning": "穿（上衣/外套等）", "tip": "特例Ⅱ类（1拍词干）！て形「着て」、ない形「着ない」；区分 はきます(裤/鞋)、かぶります(帽)、かけます(眼镜)"}];
+const QUIZ = [{"id": 1, "tag": "L14 分类", "q_html": "按语校《大家的日语》ます形判类法，下面哪个动词属于<strong>Ⅱ类动词（特例）</strong>？", "q_plain": "按语校《大家的日语》ます形判类法，下面哪个动词属于Ⅱ类动词（特例）？", "tts": "かきます、みます、のみます、いきます", "opts": ["書きます（かきます）", "見ます（みます）", "飲みます（のみます）", "行きます（いきます）"], "ans": 1, "exp": "「見ます」ます前只有1个音拍「み」，属于《大家的日语》Ⅱ类特例动词（て形是「見て」）；其余三个ます前分别为き・み(多拍)・き，均为Ⅰ类。"}, {"id": 2, "tag": "L14 て形", "q_html": "「<ruby>行<rt>い</rt></ruby>きます（去）」的 <strong>て形</strong> 是哪一个？", "q_plain": "「行きます（去）」的 て形 是哪一个？", "tts": "いきます", "opts": ["行って（いって）", "行いて（いいて）", "行んで（いんで）", "行して（いして）"], "ans": 0, "exp": "「行きます」是Ⅰ类动词中唯一的て形音变特例！不变成「いいて」，必须变成「行って（いって）」。"}, {"id": 3, "tag": "L14 て形", "q_html": "「<ruby>急<rt>いそ</rt></ruby>ぎます（着急）」的 <strong>て形</strong> 是哪一个？", "q_plain": "「急ぎます（着急）」的 て形 是哪一个？", "tts": "いそぎます", "opts": ["急ぎて（いそぎて）", "急って（いそって）", "急いで（いそいで）", "急んで（いそんで）"], "ans": 2, "exp": "Ⅰ类动词ます前是「ぎ」（带浊点）时，变成「いで」→「急いで」。记住：き→いて、ぎ→いで。"}, {"id": 4, "tag": "L14 标日对照", "q_html": "按圆圆《标日》的“原形出发法”，「<ruby>帰<rt>かえ</rt></ruby>る（回去）」虽然以「る」结尾且前接「え」段，但它实际是哪一类？", "q_plain": "按圆圆《标日》的“原形出发法”，「帰る（回去）」虽然以「る」结尾且前接「え」段，但它实际是哪一类？", "tts": "かえる", "opts": ["Ⅱ类动词", "Ⅲ类动词", "不规则动词", "Ⅰ类动词（特例）"], "ans": 3, "exp": "「帰る」是著名的Ⅰ类“假二类”特例！所以它的ます形是「帰ります」、て形是「帰って」、ない形是「帰らない」。"}, {"id": 5, "tag": "L14 て形", "q_html": "「<ruby>遊<rt>あそ</rt></ruby>びます（玩）」的 <strong>て形</strong> 是哪一个？", "q_plain": "「遊びます（玩）」的 て形 是哪一个？", "tts": "あそびます", "opts": ["遊んで（あそんで）", "遊って（あそって）", "遊いて（あそいて）", "遊びて（あそびて）"], "ans": 0, "exp": "Ⅰ类动词ます前是「み・び・に」时，统一变成「んで」→「遊んで」。"}, {"id": 6, "tag": "L14 句型", "q_html": "ちょっと　<ruby>待<rt>ま</rt></ruby>って　（　　）。（请稍等一下。）", "q_plain": "ちょっと 待って （　　）。（请稍等一下。）", "tts": "ちょっと まって ください。", "opts": ["います", "ください", "みます", "あります"], "ans": 1, "exp": "「动词て形 + ください」表示礼貌地请求对方做某事，意为“请……”。"}, {"id": 7, "tag": "L14 句型", "q_html": "<ruby>今<rt>いま</rt></ruby>　<ruby>雨<rt>あめ</rt></ruby>が　（　　）います。（现在正在下雨。）", "q_plain": "今 雨が （　　）います。（现在正在下雨。）", "tts": "いま あめが ふっています。", "opts": ["降って", "降りて", "降んで", "降いて"], "ans": 0, "exp": "「降ります（下雪/下雨）」ます前是「り」（い・ち・り），所以て形变成「降って」；「～ています」表示动作正在进行。"}, {"id": 8, "tag": "L17 ない形", "q_html": "「<ruby>買<rt>か</rt></ruby>います（买）」的 <strong>ない形</strong> 是哪一个？", "q_plain": "「買います（买）」的 ない形 是哪一个？", "tts": "かいます", "opts": ["買あない", "買わない", "買いない", "買らない"], "ans": 1, "exp": "考场第一大坑！Ⅰ类动词ます前是「い」时，不是变成「あ」，必须变成「わ」→「買わない（かわない）」。"}, {"id": 9, "tag": "L17 ない形", "q_html": "「あります（有）」的 <strong>ない形（简体否定）</strong> 是哪一个？", "q_plain": "「あります（有）」的 ない形（简体否定） 是哪一个？", "tts": "あります", "opts": ["あらない", "ありない", "ない", "いない"], "ans": 2, "exp": "「あります」没有「あらない」的说法，它的否定直接就是「ない」！记住这一个特殊词。"}, {"id": 10, "tag": "L17 句型", "q_html": "ここに　<ruby>車<rt>くるま</rt></ruby>を　<ruby>止<rt>と</rt></ruby>めないで　（　　）。（请不要在这里停车。）", "q_plain": "ここに 車を 止めないで （　　）。（请不要在这里停车。）", "tts": "ここに くるまを とめないで ください。", "opts": ["います", "なります", "あります", "ください"], "ans": 3, "exp": "「动词ない形 + でください」表示“请不要做某事”。"}, {"id": 11, "tag": "L17 句型", "q_html": "<ruby>明日<rt>あした</rt></ruby>は　<ruby>試験<rt>しけん</rt></ruby>ですから、<ruby>早<rt>はや</rt></ruby>く　<ruby>寝<rt>ね</rt></ruby>なければ　（　　）。（明天考试，必须早点睡。）", "q_plain": "明日は 試験ですから、早く 寝なければ （　　）。（明天考试，必须早点睡。）", "tts": "あしたは しけんですから、はやく ねなければ なりません。", "opts": ["なりません", "ありません", "いいです", "ください"], "ans": 0, "exp": "「～なければなりません」固定搭配，表示“必须……”。（「あります」的否定是「ない」，不能接在「～なければ」后面）。"}, {"id": 12, "tag": "L17 句型", "q_html": "<ruby>日曜日<rt>にちようび</rt></ruby>ですから、<ruby>学校<rt>がっこう</rt></ruby>へ　<ruby>行<rt>い</rt></ruby>かなくても　（　　）。（因为是周日，不去学校也可以。）", "q_plain": "日曜日ですから、学校へ 行かなくても （　　）。（因为是周日，不去学校也可以。）", "tts": "にちようびですから、がっこうへ いかなくても いいです。", "opts": ["なりません", "いいです", "だめです", "ありません"], "ans": 1, "exp": "「～なくてもいいです」表示“不做……也可以 / 不必……”。"}, {"id": 13, "tag": "L18 辞书形", "q_html": "<ruby>私<rt>わたし</rt></ruby>は　<ruby>漢字<rt>かんじ</rt></ruby>を　（　　）ことが　できます。（我会写汉字。）", "q_plain": "私は 漢字を （　　）ことが できます。（我会写汉字。）", "tts": "わたしは かんじを かくことが できます。", "opts": ["書いて", "書かない", "書く", "書いた"], "ans": 2, "exp": "看到后面是「ことができます」（能够……），前面必须填「动词辞书形（原形）」→「書く」。"}, {"id": 14, "tag": "L18 句型", "q_html": "<ruby>寝<rt>ね</rt></ruby>る　（　　）、<ruby>歯<rt>は</rt></ruby>を　<ruby>磨<rt>みが</rt></ruby>きます。（睡觉前刷牙。）", "q_plain": "寝る （　　）、歯を 磨きます。（睡觉前刷牙。）", "tts": "ねる まえに、はを みがきます。", "opts": ["あとで", "ながら", "とき", "まえに"], "ans": 3, "exp": "「动词辞书形 + まえに」表示“在……之前”（先刷牙后睡觉）。注意「あとで」前面必须接「た形」。"}, {"id": 15, "tag": "L19 た形", "q_html": "「<ruby>読<rt>よ</rt></ruby>みます（读）」的 <strong>た形</strong> 是哪一个？", "q_plain": "「読みます（读）」的 た形 是哪一个？", "tts": "よみます", "opts": ["読んだ（よんだ）", "読った（よった）", "読いた（よいた）", "読た（よた）"], "ans": 0, "exp": "た形是て形的100%双胞胎！把て形「読んで」的「で」换成「だ」→「読んだ」。"}, {"id": 16, "tag": "L19 经验", "q_html": "「<ruby>日本<rt>にほん</rt></ruby>へ　（　　）ことが　あります。」（我去过日本。）", "q_plain": "「日本へ （　　）ことが あります。」（我去过日本。）", "tts": "にほんへ いったことが あります。", "opts": ["行く", "行った", "行って", "行かない"], "ans": 1, "exp": "「～たことがあります」表示过去的经历（曾经……过），前面必须接「た形」→「行った」。千万别和 L18「ことができます（接辞书形）」混了！"}, {"id": 17, "tag": "L19 副词", "q_html": "<ruby>富士山<rt>ふじさん</rt></ruby>に　<ruby>一度<rt>いちど</rt></ruby>も　<ruby>登<rt>のぼ</rt></ruby>ったことが　（　　）。（一次也没爬过富士山。）", "q_plain": "富士山に 一度も 登ったことが （　　）。（一次也没爬过富士山。）", "tts": "ふじさんに いちども のぼったことが ありません。", "opts": ["あります", "ありました", "ありません", "います"], "ans": 2, "exp": "「一度も（一次也……）」是考场否定触发词！后面必须用否定「ありません」。"}, {"id": 18, "tag": "L19 列举", "q_html": "<ruby>日曜日<rt>にちようび</rt></ruby>は　<ruby>掃除<rt>そうじ</rt></ruby>したり、<ruby>洗濯<rt>せんたく</rt></ruby>（　　）します。（周日打扫卫生、洗洗衣服什么的。）", "q_plain": "日曜日は 掃除したり、洗濯（　　）します。（周日打扫卫生、洗洗衣服什么的。）", "tts": "にちようびは そうじしたり、せんたくしたり します。", "opts": ["して", "する", "した", "したり"], "ans": 3, "exp": "「～たり、～たり します」必须成对出现，两个动作都要变成「た形 + り」→「洗濯したり」。"}, {"id": 19, "tag": "L19 变化", "q_html": "だんだん　<ruby>寒<rt>さむ</rt></ruby>（　　）なりました。（天气渐渐变冷了。）", "q_plain": "だんだん 寒（　　）なりました。（天气渐渐变冷了。）", "tts": "だんだん さむく なりました。", "opts": ["く", "に", "い", "な"], "ans": 0, "exp": "「寒い」是い形容词，接「なります」时要把词尾「い」改成「く」→「寒くなります」。"}, {"id": 20, "tag": "L19 变化", "q_html": "<ruby>部屋<rt>へや</rt></ruby>が　きれいに　（　　）。（房间变干净了。）", "q_plain": "部屋が きれいに （　　）。（房间变干净了。）", "tts": "へやが きれいに なりました。", "opts": ["しました", "なりました", "あります", "います"], "ans": 1, "exp": "主语是「部屋が（房间）」，表示自然状态变化“变干净了”，用「～になります（なりました）」。"}, {"id": 21, "tag": "L19 助词", "q_html": "<ruby>京都<rt>きょうと</rt></ruby>の　ホテル（　　）<ruby>泊<rt>と</rt></ruby>まります。（住在京都的酒店。）", "q_plain": "京都の ホテル（　　）泊まります。（住在京都的酒店。）", "tts": "きょうとの ホテルに とまります。", "opts": ["を", "で", "に", "へ"], "ans": 2, "exp": "「泊まります（住店）」的地点助词固定用「に」（表示着落点），不用「で」。"}, {"id": 22, "tag": "L20 词汇", "q_html": "ビザが　<ruby>要<rt>い</rt></ruby>りませんか。——いいえ、（　　）。（需要签证吗？——不，不需要。）", "q_plain": "ビザが 要りませんか。——いいえ、（　　）。（需要签证吗？——不，不需要。）", "tts": "ビザが いりませんか。いいえ、いりません。", "opts": ["要ります", "要りません", "要りないです", "要らない"], "ans": 1, "exp": "「要ります（需要）」的礼貌体否定是「要りません」（简体否定才是「要らない」）。"}, {"id": 23, "tag": "L21 词汇", "q_html": "<ruby>車<rt>くるま</rt></ruby>に　（　　）ください。（请小心车辆。）", "q_plain": "車に （　　）ください。（请小心车辆。）", "tts": "くるまに きをつけて ください。", "opts": ["気をつけて", "気をつけって", "気をついて", "気をつけんで"], "ans": 0, "exp": "「気をつけます」ます前是「け」（え段），属于Ⅱ类动词，直接去掉ます加て →「気をつけて」。"}, {"id": 24, "tag": "L22 词汇", "q_html": "<ruby>冬<rt>ふゆ</rt></ruby>ですから、コートを　（　　）います。（因为是冬天，正穿着大衣。）", "q_plain": "冬ですから、コートを （　　）います。（因为是冬天，正穿着大衣。）", "tts": "ふゆですから、コートを きて います。", "opts": ["はいて", "かぶって", "かけて", "着て"], "ans": 3, "exp": "穿大衣/上衣用「着ます（きます）」（Ⅱ类特例，て形「着て」）。「はいて」用于裤子/鞋，「かぶって」用于帽子，「かけて」用于眼镜。"}, {"id": 25, "tag": "L19 变化", "q_html": "もうすぐ　<ruby>春<rt>はる</rt></ruby>（　　）なります。（马上就要变成春天了。）", "q_plain": "もうすぐ 春（　　）なります。（马上就要变成春天了。）", "tts": "もうすぐ はるに なります。", "opts": ["く", "が", "に", "を"], "ans": 2, "exp": "「春（はる）」是名词，接「なります」时用助词「に」→「春になります」。"}];
+let ttsRate = 1.0;
+let fcIndex = 0;
+let fcFlipped = false;
+let quizFilter = 'all';
+const STORE_KEY = 'q_class_master_v1';
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"answers":{},"wrongs":[]}');
+
+function saveState(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+function speakJa(text){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.rate = ttsRate;
+  window.speechSynthesis.speak(u);
+}
+
+function toggleRate(){
+  ttsRate = ttsRate === 1.0 ? 0.75 : 1.0;
+  document.getElementById('rateBtn').textContent = ttsRate === 1.0 ? '语速：正常 1.0x' : '语速：慢速 0.75x';
+}
+
+function toggleFuri(){
+  const hide = document.body.classList.toggle('hide-furi');
+  document.getElementById('furiBtn').textContent = hide ? '假名：隐藏' : '假名：显示';
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if(!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.tab).classList.add('active');
+});
+
+function renderCard(){
+  const v = VOCAB[fcIndex];
+  document.getElementById('fcFront').innerHTML = v.ruby;
+  document.getElementById('fcSpeakWrap').innerHTML = `<button class="speak-btn" onclick="event.stopPropagation();speakJa('${v.kana}')">🔊 朗读</button>`;
+  const back = document.getElementById('fcBack');
+  back.innerHTML = `<strong>${v.group}</strong> · ${v.meaning}<br><span style="font-size:.82rem">${v.tip}</span>`;
+  back.style.display = fcFlipped ? 'block' : 'none';
+  document.getElementById('fcIdx').textContent = `${fcIndex+1} / ${VOCAB.length}`;
+}
+function flipCard(){ fcFlipped = !fcFlipped; renderCard(); }
+function prevCard(){ fcIndex = (fcIndex - 1 + VOCAB.length) % VOCAB.length; fcFlipped = false; renderCard(); }
+function nextCard(){ fcIndex = (fcIndex + 1) % VOCAB.length; fcFlipped = false; renderCard(); }
+
+function renderQuiz(){
+  const list = document.getElementById('quizList');
+  const items = quizFilter === 'wrong' ? QUIZ.filter(q => state.wrongs.includes(q.id)) : QUIZ;
+  if(items.length === 0){
+    list.innerHTML = '<div class="callout ok">当前筛选下没有题目（错题本已清空！）。</div>';
+  } else {
+    list.innerHTML = items.map(q => {
+      const chosen = state.answers[q.id];
+      const answered = chosen !== undefined;
+      return `
+      <div class="q-card">
+        <div class="q-head">
+          <span><strong>第 ${q.id} 题</strong> · <span class="badge b-blue">${q.tag}</span></span>
+          <button class="speak-btn" onclick="speakJa('${q.tts}')">🔊 听题</button>
+        </div>
+        <div class="q-text">${q.q_html}</div>
+        <div class="opts">
+          ${q.opts.map((o, idx) => {
+            let cls = 'opt';
+            if(answered){
+              if(idx === q.ans) cls += ' correct';
+              else if(idx === chosen) cls += ' wrong';
+            }
+            return `<button class="${cls}" onclick="pickOpt(${q.id}, ${idx})">${String.fromCharCode(65+idx)}. ${o}</button>`;
+          }).join('')}
+        </div>
+        <div class="exp ${answered ? 'show' : ''}"><strong>解析：</strong>${q.exp}</div>
+      </div>`;
+    }).join('');
+  }
+  let okCnt = 0;
+  QUIZ.forEach(q => { if(state.answers[q.id] === q.ans) okCnt++; });
+  document.getElementById('scoreBadge').textContent = `得分：${okCnt} / ${QUIZ.length}`;
+  document.getElementById('wrongCnt').textContent = state.wrongs.length;
+}
+
+function pickOpt(qid, idx){
+  const q = QUIZ.find(x => x.id === qid);
+  state.answers[qid] = idx;
+  if(idx !== q.ans){
+    if(!state.wrongs.includes(qid)) state.wrongs.push(qid);
+  } else {
+    state.wrongs = state.wrongs.filter(x => x !== qid);
+  }
+  saveState();
+  renderQuiz();
+}
+
+function filterQuiz(mode){ quizFilter = mode; renderQuiz(); }
+function resetQuiz(){ state = {answers:{}, wrongs:[]}; saveState(); renderQuiz(); }
+
+renderCard();
+renderQuiz();
+</script>
+</body>
+</html>
