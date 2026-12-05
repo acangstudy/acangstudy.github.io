@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>12/06 周日图书馆 3 小时闯关包</title>
+<style>
+:root{
+  --bg:#f5f7fb;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+  --accent:#2563eb;--accent-soft:#eff6ff;--accent-border:#bfdbfe;
+  --ok:#059669;--ok-soft:#ecfdf5;--warn:#d97706;--warn-soft:#fffbeb;
+  --bad:#dc2626;--bad-soft:#fef2f2;--purple:#7c3aed;--purple-soft:#f5f3ff;
+  --radius:14px;--shadow:0 4px 16px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+ruby rt{font-size:.66em;color:#475569;font-weight:500}
+body.hide-furi ruby rt{display:none}
+a{text-decoration:none}
+
+.sticky-bar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.sticky-in{max-width:1020px;margin:0 auto;padding:6px 10px;display:flex;align-items:center;gap:6px}
+.home-back{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:9px;background:#f1f5f9;color:#0f172a;font-size:.8rem;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.home-back:hover{background:#e2e8f0}
+.tabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab.done-tab:not(.active){border-color:#a7f3d0;background:var(--ok-soft);color:#065f46}
+
+.wrap{max-width:1020px;margin:14px auto 48px;padding:0 14px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 4px;font-size:1.18rem;font-weight:800}
+.hero-sub{font-size:.83rem;opacity:.92;margin-bottom:10px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.26)}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 11px;border-radius:9px;font-size:.8rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn:hover{background:#f8fafc;border-color:#cbd5e1}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#1d4ed8}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn-ok:hover{background:#047857}
+.btn-warn{background:var(--warn-soft);border-color:#fde68a;color:#92400e}
+.btn-tts{border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--accent);padding:3px 8px;border-radius:7px;font-size:.76rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+.btn-tts:hover{background:#dbeafe}
+
+.timer-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0f172a;color:#fff;padding:8px 12px;border-radius:12px;font-size:.82rem;margin-bottom:14px}
+.timer-clock{font-variant-numeric:tabular-nums;font-size:1.08rem;font-weight:800;color:#38bdf8;min-width:60px}
+.timer-label{color:#cbd5e1;font-size:.78rem}
+.timer-btns{display:flex;flex-wrap:wrap;gap:5px;margin-left:auto}
+.tbtn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;padding:4px 9px;border-radius:7px;font-size:.75rem;font-weight:600;cursor:pointer}
+.tbtn.active{background:#0284c7;border-color:#38bdf8}
+
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.card-title{margin:0;font-size:1.04rem;font-weight:800}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.73rem;font-weight:700}
+.b-blue{background:var(--accent-soft);color:var(--accent)}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-purple{background:var(--purple-soft);color:var(--purple)}
+
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.88rem}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini-box{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fafcff}
+.mini-box h4{margin:0 0 6px;font-size:.88rem;font-weight:800}
+.mini-box p,.mini-box li{margin:4px 0;font-size:.83rem;color:#334155}
+.mini-box ul{margin:4px 0;padding-left:18px}
+
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:700;color:#334155}
+
+.checklist{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.chk-item{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:.87rem}
+.chk-item input{margin-top:4px;transform:scale(1.15);accent-color:var(--ok)}
+.chk-item.checked{background:var(--ok-soft);border-color:#a7f3d0;color:#065f46}
+
+.quiz-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}
+.q-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.q-card.is-right{border-color:#a7f3d0;background:#f7fef9}
+.q-card.is-wrong{border-color:#fecaca;background:#fff8f8}
+.q-stem{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-weight:700;font-size:.93rem;margin-bottom:8px}
+.q-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.q-opt{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:8px 10px;text-align:left;font-size:.85rem;cursor:pointer;font-family:inherit}
+.q-opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.q-opt.selected-ok{background:var(--ok-soft);border-color:var(--ok);color:#065f46;font-weight:700}
+.q-opt.selected-bad{background:var(--bad-soft);border-color:var(--bad);color:#991b1b;font-weight:700}
+.q-exp{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f1f5f9;font-size:.82rem;color:#334155;display:none}
+.q-exp.show{display:block}
+
+.mode-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.star-btn{border:none;background:transparent;font-size:1.05rem;cursor:pointer;padding:2px 5px}
+.flash-box{border:2px solid var(--accent-border);border-radius:14px;padding:20px 16px;text-align:center;background:#fafcff;margin:10px 0}
+.flash-jp{font-size:1.65rem;font-weight:800;margin:8px 0}
+.flash-cn{font-size:1.12rem;font-weight:700;color:var(--accent);margin:8px 0}
+.flash-tip{font-size:.84rem;color:var(--muted);margin-top:6px}
+.dict-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;background:#fff}
+.dict-row input{padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem;width:185px}
+.dict-row.ok-row{background:var(--ok-soft);border-color:#a7f3d0}
+.dict-row.bad-row{background:var(--bad-soft);border-color:#fecaca}
+
+textarea.notes{width:100%;min-height:84px;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.86rem;resize:vertical}
+pre.report-preview{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;font-size:.8rem;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+
+@media (max-width:720px){
+  .grid-2,.q-opts{grid-template-columns:1fr}
+  .timer-btns{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav class="sticky-bar" aria-label="关卡切换">
+  <div class="sticky-in">
+    <a class="home-back" href="../../">← 首页</a>
+    <div class="tabs" id="stageTabs">
+      <button class="tab active" data-tab="s1" type="button">1. 错题急救(30m) <span id="mark-s1">○</span></button>
+      <button class="tab" data-tab="s2" type="button">2. L20普通形(60m) <span id="mark-s2">○</span></button>
+      <button class="tab" data-tab="s3" type="button">3. L19单词22词(45m) <span id="mark-s3">○</span></button>
+      <button class="tab" data-tab="s4" type="button">4. L20单词21词(45m) <span id="mark-s4">○</span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>12/06 周日图书馆 3 小时闯关包</h1>
+    <div class="hero-sub">《大家的日语》体系对齐 · 昨日 9 错题清零 + L20 普通形四态 + 12/09 单词考 L19/L20 全 43 词</div>
+    <div class="hero-actions">
+      <span class="pill" id="stagePill">通关 0/4 关</span>
+      <span class="pill" id="quizPill">刷题 0/30</span>
+      <button class="btn" id="furiBtn" type="button">假名：开</button>
+      <button class="btn" id="rateBtn" type="button">🔊 语速：1.0x</button>
+      <a class="btn" href="./handout.pdf" target="_blank" rel="noopener">竖屏讲义 PDF</a>
+    </div>
+  </section>
+
+  <div class="timer-box">
+    <span>⏱ 倒计时</span>
+    <span class="timer-clock" id="timerDisplay">30:00</span>
+    <span class="timer-label" id="timerStageName">第 1 关 · 错题急救 (30m)</span>
+    <div class="timer-btns">
+      <button class="tbtn" data-mins="30" data-label="第 1 关 · 错题急救 (30m)" type="button">30m</button>
+      <button class="tbtn" data-mins="50" data-label="视频陪学 (50m)" type="button">50m</button>
+      <button class="tbtn" data-mins="60" data-label="第 2 关 · L20普通形 (60m)" type="button">60m</button>
+      <button class="tbtn" data-mins="45" data-label="第 3/4 关 · 单词冲刺 (45m)" type="button">45m</button>
+      <button class="tbtn active" id="timerToggle" type="button">开始</button>
+      <button class="tbtn" id="timerReset" type="button">重置</button>
+    </div>
+  </div>
+
+  <!-- 第1关 -->
+  <section class="panel active" id="panel-s1">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">第 1 关（30m）：昨日 9 道错题回炉止晕</h2>
+        <span class="badge b-warn">先清零旧坑</span>
+      </div>
+      <div class="callout ok">
+        <b>今日止晕铁律：</b>今天只按《大家的日语》<b>ます形视角</b>判动词，不再混用原形口诀，先用 10 分钟看懂昨天错在哪里，再刷完下方 12 道回炉题。
+      </div>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>① L15 て形三大句型（昨天连错 4 题）</h4>
+          <ul>
+            <li><b>正在做 / 持续：</b>Vて形 + <b>います</b>
+              <button class="btn-tts" data-say="妹は今テレビを見ています。" type="button">🔊</button><br>
+              <ruby>妹<rt>いもうと</rt></ruby>は<ruby>今<rt>いま</rt></ruby>テレビを<b><ruby>見<rt>み</rt></ruby>ています</b>。（特例：<ruby>知<rt>し</rt></ruby>っています 的否定永远是 <b><ruby>知<rt>し</rt></ruby>りません</b>！）
+            </li>
+            <li><b>允许（可以…吗）：</b>Vて形 + <b>もいいですか</b>
+              <button class="btn-tts" data-say="ここに座ってもいいですか。" type="button">🔊</button><br>
+              ここに<b><ruby>座<rt>すわ</rt></ruby>ってもいいですか</b>。（附着点用 <b>に</b>）
+            </li>
+            <li><b>禁止（不可以）：</b>Vて形 + <b>はいけません</b>
+              <button class="btn-tts" data-say="美術館で写真を撮ってはいけません。" type="button">🔊</button><br>
+              <ruby>美術館<rt>びじゅつかん</rt></ruby>で<ruby>写真<rt>しゃしん</rt></ruby>を<b><ruby>撮<rt>と</rt></ruby>ってはいけません</b>。
+            </li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>② 连续 2 天重犯老坑 + 2 个基础死角</h4>
+          <ul>
+            <li><b>能力/理解对象用 が：</b><ruby>私<rt>わたし</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby><b>が</b><ruby>少<rt>すこ</rt></ruby>しわかります。
+              <button class="btn-tts" data-say="私は日本語が少しわかります。" type="button">🔊</button>
+            </li>
+            <li><b>移动到达点用 に：</b><ruby>日本<rt>にほん</rt></ruby><b>に</b><ruby>来<rt>き</rt></ruby>てから、3か月になります。
+              <button class="btn-tts" data-say="日本に来てから、3か月になります。" type="button">🔊</button>
+            </li>
+            <li><b>长音生死线：</b><b>ビール</b>（啤酒，有长音 ー）vs <b>ビル</b>（大楼）。</li>
+            <li><b>全日语仅 2 个 3 类动词：</b><b><ruby>来<rt>き</rt></ruby>ます</b>（来）与 <b>～します</b>（做）。</li>
+            <li><b>片假名笔顺：</b><b>ソ</b>（so）从上往下撇 vs <b>ン</b>（n）从下往上提。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quiz-toolbar">
+        <b>第 1 关验收：12 道错题回炉与变式巩固（点击 🔊 可听例句）</b>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="btnFilter-s1" type="button">只刷错题</button>
+          <button class="btn" id="btnReset-s1" type="button">重置本题组</button>
+        </div>
+      </div>
+      <div id="quiz-s1"></div>
+      <div style="text-align:right;margin-top:10px">
+        <button class="btn btn-ok" data-done-btn="s1" type="button">标记第 1 关已通关 → 下一关</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第2关 -->
+  <section class="panel" id="panel-s2">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">第 2 关（60m）：《大家的日语》博主视频 + L20 普通形四态</h2>
+        <span class="badge b-purple">紧接语校新课</span>
+      </div>
+      <div class="callout">
+        <b>本关节奏：</b>先花 35–45 分钟用电脑看收藏的<b>《大家的日语》博主视频</b>（重点听 L15 复盘 + L20 普通形），再对照下表直接做完 18 道实战题！
+      </div>
+      <div class="checklist" id="chk-s2"></div>
+
+      <div class="mini-box" style="margin-top:10px">
+        <h4>① L20 普通形四态完整转换总表（语校 L20 核心）</h4>
+        <table>
+          <thead><tr><th>词类</th><th>现在肯定</th><th>现在否定</th><th>过去肯定</th><th>过去否定</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>动词</b><br><span style="font-size:.75rem;color:var(--muted)">辞书/ない/た</span></td>
+              <td><ruby>書<rt>か</rt></ruby>く / <ruby>食<rt>た</rt></ruby>べる<br><ruby>来<rt>く</rt></ruby>る / する
+                <button class="btn-tts" data-say="書く、食べる、来る、する" type="button">🔊</button>
+              </td>
+              <td><ruby>書<rt>か</rt></ruby>かない / <ruby>食<rt>た</rt></ruby>べない<br><ruby>来<rt>こ</rt></ruby>ない / しない
+                <button class="btn-tts" data-say="書かない、食べない、来ない、しない" type="button">🔊</button>
+              </td>
+              <td><ruby>書<rt>か</rt></ruby>いた / <ruby>食<rt>た</rt></ruby>べた<br><ruby>来<rt>き</rt></ruby>た / した
+                <button class="btn-tts" data-say="書いた、食べた、来た、した" type="button">🔊</button>
+              </td>
+              <td><ruby>書<rt>か</rt></ruby>かなかった / <ruby>食<rt>た</rt></ruby>べなかった<br><ruby>来<rt>こ</rt></ruby>なかった / しなかった
+                <button class="btn-tts" data-say="書かなかった、食べなかった、来なかった、しなかった" type="button">🔊</button>
+              </td>
+            </tr>
+            <tr>
+              <td><b>特例：あります</b></td>
+              <td>ある</td>
+              <td><b>ない</b>（不是 <s>あらない</s>）</td>
+              <td>あった</td>
+              <td><b>なかった</b></td>
+            </tr>
+            <tr>
+              <td><b>い形容词</b><br><span style="font-size:.75rem;color:var(--muted)">直接去です</span></td>
+              <td><ruby>暑<rt>あつ</rt></ruby>い<br>（特例：いい）</td>
+              <td><ruby>暑<rt>あつ</rt></ruby>くない<br>（<b>よくない</b>）</td>
+              <td><ruby>暑<rt>あつ</rt></ruby>かった<br>（<b>よかった</b>）</td>
+              <td><ruby>暑<rt>あつ</rt></ruby>くなかった<br>（<b>よくなかった</b>）</td>
+            </tr>
+            <tr>
+              <td><b>な形容词・名词</b><br><span style="font-size:.75rem;color:var(--muted)">两者完全一致</span></td>
+              <td><ruby>暇<rt>ひま</rt></ruby><b>だ</b> / <ruby>雨<rt>あめ</rt></ruby><b>だ</b>
+                <button class="btn-tts" data-say="暇だ、雨だ" type="button">🔊</button>
+              </td>
+              <td><ruby>暇<rt>ひま</rt></ruby><b>じゃない</b><br><ruby>雨<rt>あめ</rt></ruby><b>じゃない</b></td>
+              <td><ruby>暇<rt>ひま</rt></ruby><b>だった</b><br><ruby>雨<rt>あめ</rt></ruby><b>だった</b></td>
+              <td><ruby>暇<rt>ひま</rt></ruby><b>じゃなかった</b><br><ruby>雨<rt>あめ</rt></ruby><b>じゃなかった</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mini-box" style="margin-top:10px">
+        <h4>② L20 普通体会话 4 大考场雷区</h4>
+        <ul>
+          <li><b>雷区 1（疑问句去 か）：</b>名词/な形容词疑问句要把 <b>だ 去掉</b>直接升调！例：<ruby>明日<rt>あした</rt></ruby>、<ruby>暇<rt>ひま</rt></ruby>？ / <ruby>今<rt>いま</rt></ruby>、<ruby>雨<rt>あめ</rt></ruby>？ <button class="btn-tts" data-say="明日、暇？" type="button">🔊</button></li>
+          <li><b>雷区 2（口语应答）：</b>はい → <b>うん</b>（嗯），いいえ → <b>ううん</b>（不是，注意两个 う）。</li>
+          <li><b>雷区 3（省略 い）：</b>口语中「～ています」常省掉 い，如「テレビを<ruby>見<rt>み</rt></ruby>てる」。 <button class="btn-tts" data-say="テレビを見てる。" type="button">🔊</button></li>
+          <li><b>雷区 4（接续词）：</b>敬体的「～が（但是）」在口语常说成「<b>～けど</b>」。</li>
+        </ul>
+      </div>
+
+      <div class="quiz-toolbar">
+        <b>第 2 关验收：18 道 L20 普通形与会话实战题</b>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="btnFilter-s2" type="button">只刷错题</button>
+          <button class="btn" id="btnReset-s2" type="button">重置本题组</button>
+        </div>
+      </div>
+      <div id="quiz-s2"></div>
+      <div style="text-align:right;margin-top:10px">
+        <button class="btn btn-ok" data-done-btn="s2" type="button">标记第 2 关已通关 → 下一关</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第3关 -->
+  <section class="panel" id="panel-s3">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">第 3 关（45m）：12/09 单词考冲刺① · L19 全部 22 词</h2>
+        <span class="badge b-ok" id="l19Badge">默写过关 0/22</span>
+      </div>
+      <div class="callout warn">
+        <b>昨天第 4 关 0/22 没背，今天优先补齐！</b> 用 Chrome 打开本页，点 🔊 跟读高清语音 → 刷双面闪卡 → 看中文写假名默写冲过 <b>15/22</b> 以上。
+      </div>
+      <div class="mode-tabs" id="l19Modes">
+        <button class="btn btn-primary" data-vmode="l19:list" type="button">① 全览点读表</button>
+        <button class="btn" data-vmode="l19:flash" type="button">② 双面闪卡</button>
+        <button class="btn" data-vmode="l19:dict" type="button">③ 看中文默写</button>
+        <button class="btn btn-warn" id="l19OnlyStarBtn" type="button">只看标星难词 (0)</button>
+      </div>
+      <div id="l19Container"></div>
+      <div style="text-align:right;margin-top:12px">
+        <button class="btn btn-ok" data-done-btn="s3" type="button">标记第 3 关已通关 → 下一关</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第4关 -->
+  <section class="panel" id="panel-s4">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">第 4 关（45m）：12/09 单词考冲刺② · L20 全部 21 词</h2>
+        <span class="badge b-ok" id="l20Badge">默写过关 0/21</span>
+      </div>
+      <div class="callout">
+        <b>12/09 单词考的另一半：</b>重点盯住 <b><ruby>要<rt>い</rt></ruby>ります</b>（1类动词）、<b><ruby>調<rt>しら</rt></ruby>べます</b>（2类动词）、<b><ruby>修理<rt>しゅうり</rt></ruby>します</b>、<b><ruby>言葉<rt>ことば</rt></ruby></b> 以及普通体代词 <b><ruby>僕<rt>ぼく</rt></ruby> / <ruby>君<rt>きみ</rt></ruby> / こっち系列</b>。
+      </div>
+      <div class="mode-tabs" id="l20Modes">
+        <button class="btn btn-primary" data-vmode="l20:list" type="button">① 全览点读表</button>
+        <button class="btn" data-vmode="l20:flash" type="button">② 双面闪卡</button>
+        <button class="btn" data-vmode="l20:dict" type="button">③ 看中文默写</button>
+        <button class="btn btn-warn" id="l20OnlyStarBtn" type="button">只看标星难词 (0)</button>
+      </div>
+      <div id="l20Container"></div>
+      <div style="text-align:right;margin-top:12px">
+        <button class="btn btn-ok" data-done-btn="s4" type="button">标记第 4 关已通关 · 完成周日 3 小时！</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🏁 30 秒收工打卡 · 复制发给 Antigravity 安排周一清单</h2>
+        <button class="btn btn-primary" id="copyReportBtn" type="button">复制今日进度汇报</button>
+      </div>
+      <div class="mini-box" style="margin-bottom:8px">
+        <h4>📝 今日视频课进度 &amp; 心得（可选填，自动带入汇报）</h4>
+        <textarea class="notes" id="studyNotes" placeholder="例如：看了《大家的日语》博主 L15 和 L20 各 1 集，语音清晰多了，L20 普通形名词加だ还是有点晕…"></textarea>
+      </div>
+      <pre class="report-preview" id="reportPreview"></pre>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const STORAGE_KEY = "day1206_state_v1";
+
+  const S1_QUIZ = [
+    { id:"q1_1", say:"来ます", stem:"从ます形看，「来ます（きます）」是几类动词？", opts:["1类动词","2类动词","3类动词","不能确定"], ans:2, exp:"全日语只有 2 个 3 类动词：来ます（きます）和 ～します。" },
+    { id:"q1_2", say:"美術館で写真を撮ってはいけません。", stem:"「美术馆里不能拍照。」正确的日文是？", opts:["美術館で写真を撮ってはいけません。","美術館で写真をとらなくてもいいです。","美術館に写真を撮っていません。","美術館で写真を撮ってはいいです。"], ans:0, exp:"禁止“不能/不可以…”用「Vて形 + はいけません」，动作场所在美术馆用 で。" },
+    { id:"q1_3", say:"図書館で電話をかけてはいけません。", stem:"「图书馆里不可以打电话。」正确表达是？", opts:["図書館で電話をかけてもいいです。","図書館で電話をかけてはいけません。","図書館に電話をかけています。","図書館で電話をかけません。"], ans:1, exp:"禁止用「Vて形 + はいけません」；在图书馆做某事用助词 で。" },
+    { id:"q1_4", say:"妹は今テレビを見ています。", stem:"「妹妹现在正在看电视。」正确表达是？", opts:["妹は今テレビを見ます。","妹は今テレビを見ました。","妹は今テレビを見てもいいです。","妹は今テレビを見ています。"], ans:3, exp:"「見ます（2类）」变 見て，接 います 表示“正在看”。" },
+    { id:"q1_5", say:"ここに座ってもいいですか。", stem:"「请问这里可以坐吗？」最自然的是？", opts:["ここに座ってはいけませんか。","ここで座ってもいいですか。","ここに座ってもいいですか。","ここを座ってもいいですか。"], ans:2, exp:"落座附着点用 に，询问允许“可以…吗”用「Vて形 + もいいですか」。" },
+    { id:"q1_6", say:"私は日本語が少しわかります。", stem:"「私は日本語（　）少しわかります。」", opts:["が","を","に","で"], ans:0, exp:"能力、理解、好恶（わかります・できます・好きです）的对象永远用 が。" },
+    { id:"q1_7", say:"日本に来てから、3か月になります。", stem:"「日本（　）来てから、3か月になります。」", opts:["で","を","が","に"], ans:3, exp:"「来ます」的移动到达点用 に（日本に来ます）。" },
+    { id:"q1_8", say:"ビール", stem:"「啤酒（biiru）」正确的片假名拼写是？", opts:["ビル","ビール","ピール","ビーノ"], ans:1, exp:"ビル是大楼，ビール（带长音ー）才是啤酒！" },
+    { id:"q1_9", say:"ソース", stem:"「ソース（酱汁）」开头的「ソ」怎么认？", opts:["一点一提，从下往上提","两点竖排向上提","一点一撇，从上往下撇","两点横排向下撇"], ans:2, exp:"「ソ(so)」是一点一撇、从上往下撇；「ン(n)」才是从下往上提。" },
+    { id:"q1_10", say:"このパソコンを使ってもいいですか。", stem:"「我可以用这台电脑吗？」正确的句子是？", opts:["このパソコンを使ってもいいですか。","このパソコンを使ってはいけませんか。","このパソコンを使っていますか。","このパソコンに使いましょうか。"], ans:0, exp:"询问允许“可以…吗”用「Vて形 + もいいですか」，使います→使って。" },
+    { id:"q1_11", say:"私は英語ができます。", stem:"「我会英语。」助词应填：「私は英語（　）できます。」", opts:["を","に","で","が"], ans:3, exp:"与「わかります」同理，「できます（会/能）」的对象也用 が。" },
+    { id:"q1_12", say:"いいえ、知りません。", stem:"「你知道佐藤先生的电话吗？— 不，不知道。」", opts:["いいえ、知っていません。","いいえ、知りません。","いいえ、知ってはいけません。","いいえ、知らなくてもいいです。"], ans:1, exp:"「知っています」的否定永远是「知りません」，绝不说知っていません。" }
+  ];
+
+  const S2_QUIZ = [
+    { id:"q2_1", say:"書く", stem:"「書きます」的普通形（现在肯定 / 辞书形）是？", opts:["書いて","書かない","書く","書いた"], ans:2, exp:"动词普通形的现在肯定就是辞书形：書きます → 書く。" },
+    { id:"q2_2", say:"行かない", stem:"「行きません」的普通形（现在否定）是？", opts:["行かない","行かなかった","行かません","行くない"], ans:0, exp:"动词普通形现在否定就是 ない形：行きません → 行かない。" },
+    { id:"q2_3", say:"食べた", stem:"「食べました」的普通形（过去肯定）是？", opts:["食べる","食べて","食べなかった","食べた"], ans:3, exp:"动词普通形过去肯定就是 た形：食べました → 食べた。" },
+    { id:"q2_4", say:"見なかった", stem:"「見ませんでした」的普通形（过去否定）是？", opts:["見ない","見なかった","見ませんでした","見た"], ans:1, exp:"ない形「見ない」去 い 加 かった → 見なかった。" },
+    { id:"q2_5", say:"来ない", stem:"「来ません（きません）」的普通形（现在否定）是？", opts:["きない","くない","こない","きた"], ans:2, exp:"3类动词「来ます」的ない形是 こない（来ない）。" },
+    { id:"q2_6", say:"ない", stem:"「ありません」的普通形是？（高频特例）", opts:["あらない","ありない","なかった","ない"], ans:3, exp:"「あります」的普通形否定不加あらない，直接变 ない！" },
+    { id:"q2_7", say:"暑かった", stem:"「暑かったです」的普通形是？", opts:["暑かった","暑くない","暑い","暑くなかった"], ans:0, exp:"い形容词变普通形直接去掉 です → 暑かった。" },
+    { id:"q2_8", say:"よくない", stem:"「いいです」的普通形（现在否定）是？", opts:["いくない","よくない","よかった","よくなかった"], ans:1, exp:"「いい」变否定/过去全用 よい 变形：よくない / よかった / よくなかった。" },
+    { id:"q2_9", say:"暇だ", stem:"「暇です」的普通形（现在肯定）是？", opts:["暇","暇じゃない","暇だった","暇だ"], ans:3, exp:"な形容词与名词现在肯定陈述句在普通体要加 だ → 暇だ。" },
+    { id:"q2_10", say:"雨だった", stem:"「昨日は雨でした」的普通形是？", opts:["昨日は雨だった","昨日は雨だ","昨日は雨じゃない","昨日は雨じゃなかった"], ans:0, exp:"名词・な形容词的「でした」变普通形是 だった。" },
+    { id:"q2_11", say:"静かじゃない", stem:"「ここは静かではありません」的普通形是？", opts:["ここは静かだ","ここは静かだった","ここは静かじゃない","ここは静かじゃなかった"], ans:2, exp:"「ではありません」的普通形口语形式是 じゃない。" },
+    { id:"q2_12", say:"元気じゃなかった", stem:"「昨日は元気ではありませんでした」的普通形是？", opts:["昨日は元気じゃない","昨日は元気じゃなかった","昨日は元気だった","昨日は元気だ"], ans:1, exp:"过去否定「ではありませんでした」→ じゃなかった。" },
+    { id:"q2_13", say:"明日、暇？", stem:"普通体朋友对话：「明天有空吗？」最自然的是？", opts:["明日、暇だ？","明日、暇か？","明日、暇ですか？","明日、暇？"], ans:3, exp:"普通体疑问句去掉 か 读升调，且名词/な形容词疑问句要把 だ 也去掉！" },
+    { id:"q2_14", say:"ううん、行かない。", stem:"朋友问「明日、行く？」回答「不，不去」用普通体是？", opts:["はい、行かない。","うん、行かない。","ううん、行かない。","いいえ、行く。"], ans:2, exp:"普通体里「いいえ」变成「ううん」（两个う），「はい」变成「うん」。" },
+    { id:"q2_15", say:"今、本を読んでる。", stem:"口语普通体里「今、本を読んでいます。」常缩略说成？", opts:["今、本を読んでる。","今、本を読んだ。","今、本を読む。","今、本を読んでいるか。"], ans:0, exp:"口语中「～ています」经常省略「い」，变成「～てる」→ 読んでる。" },
+    { id:"q2_16", say:"高いけど、おいしいです。", stem:"普通体接续词里，「～が（但是）」常说成？", opts:["～から","～けど","～ので","～て"], ans:1, exp:"「～けど」是「～が（但是）」的口语常用说法。" },
+    { id:"q2_17", say:"来週、東京へ行く？", stem:"「下周要去东京吗？」普通体朋友间问法是？", opts:["来週、東京へ行くか？","来週、東京へ行くだ？","来週、東京へ行った？","来週、東京へ行く？"], ans:3, exp:"动词普通体疑问句直接用「辞书形 + 升调？」即可。" },
+    { id:"q2_18", say:"しなかった", stem:"「昨日、勉強しませんでした」的普通形是？", opts:["昨日、勉強しない","昨日、勉強しなかった","昨日、勉強した","昨日、勉強する"], ans:1, exp:"「します」的过去否定：しませんでした → しなかった。" }
+  ];
+
+  const L19_VOCAB = [
+    { id:"v19_01", jp:"<ruby>登<rt>のぼ</rt></ruby>ります", kana:"のぼります", pos:"1类动", cn:"登、爬（山）", tip:"山に登ります / 登ったことがあります" },
+    { id:"v19_02", jp:"<ruby>泊<rt>と</rt></ruby>まります", kana:"とまります", pos:"1类动", cn:"住（酒店/朋友家）", tip:"ホテルに泊まります（助词に）" },
+    { id:"v19_03", jp:"<ruby>掃除<rt>そうじ</rt></ruby>します", kana:"そうじします", pos:"3类动", cn:"打扫", tip:"部屋を掃除したりします" },
+    { id:"v19_04", jp:"<ruby>洗濯<rt>せんたく</rt></ruby>します", kana:"せんたくします", pos:"3类动", cn:"洗衣服", tip:"掃除したり、洗濯したりします" },
+    { id:"v19_05", jp:"<ruby>練習<rt>れんしゅう</rt></ruby>します", kana:"れんしゅうします", pos:"3类动", cn:"练习", tip:"毎日日本語を練習します" },
+    { id:"v19_06", jp:"なります", kana:"なります", pos:"1类动", cn:"变成、成为", tip:"い形→く / な形・名词→に" },
+    { id:"v19_07", jp:"<ruby>眠<rt>ねむ</rt></ruby>い", kana:"ねむい", pos:"い形", cn:"困、想睡", tip:"眠くなります（变困）" },
+    { id:"v19_08", jp:"<ruby>強<rt>つよ</rt></ruby>い", kana:"つよい", pos:"い形", cn:"强、烈", tip:"風が強くなりました" },
+    { id:"v19_09", jp:"<ruby>弱<rt>よわ</rt></ruby>い", kana:"よわい", pos:"い形", cn:"弱", tip:"体が弱い" },
+    { id:"v19_10", jp:"<ruby>調子<rt>ちょうし</rt></ruby>", kana:"ちょうし", pos:"名词", cn:"状态、情况", tip:"調子がいい / 調子が悪い" },
+    { id:"v19_11", jp:"<ruby>調子<rt>ちょうし</rt></ruby>が いい", kana:"ちょうしがいい", pos:"词组", cn:"状态好、运转正常", tip:"电脑/身体都可用" },
+    { id:"v19_12", jp:"<ruby>無理<rt>むり</rt></ruby>を します", kana:"むりをします", pos:"词组", cn:"勉强", tip:"無理をしないでください" },
+    { id:"v19_13", jp:"ゴルフ", kana:"ゴルフ", pos:"名词", cn:"高尔夫球", tip:"ゴルフをしたことがあります" },
+    { id:"v19_14", jp:"<ruby>相撲<rt>すもう</rt></ruby>", kana:"すもう", pos:"名词", cn:"相扑", tip:"注意「もう」长音；相撲を見ます" },
+    { id:"v19_15", jp:"お<ruby>茶<rt>ちゃ</rt></ruby>", kana:"おちゃ", pos:"名词", cn:"茶道；茶", tip:"お茶を習います" },
+    { id:"v19_16", jp:"<ruby>日<rt>ひ</rt></ruby>", kana:"ひ", pos:"名词", cn:"日子、天", tip:"休みの日" },
+    { id:"v19_17", jp:"<ruby>一度<rt>いちど</rt></ruby>", kana:"いちど", pos:"副词", cn:"一次", tip:"一度も～ません（一次也没…）" },
+    { id:"v19_18", jp:"<ruby>一度<rt>いちど</rt></ruby>も", kana:"いちども", pos:"副词", cn:"一次也（不）", tip:"必须接否定形式！" },
+    { id:"v19_19", jp:"だんだん", kana:"だんだん", pos:"副词", cn:"渐渐地", tip:"常接 ～くなります / ～になります" },
+    { id:"v19_20", jp:"もうすぐ", kana:"もうすぐ", pos:"副词", cn:"马上、很快", tip:"もうすぐ春になります" },
+    { id:"v19_21", jp:"おかげさまで", kana:"おかげさまで", pos:"寒暄", cn:"托您的福", tip:"回答别人关心时用" },
+    { id:"v19_22", jp:"<ruby>乾杯<rt>かんぱい</rt></ruby>", kana:"かんぱい", pos:"寒暄", cn:"干杯", tip:"注意拨音「ん」与半浊音「ぱ」" }
+  ];
+
+  const L20_VOCAB = [
+    { id:"v20_01", jp:"<ruby>要<rt>い</rt></ruby>ります", kana:"いります", pos:"1类动", cn:"需要", tip:"1类动词（要って/要らない），前面助词用「が」" },
+    { id:"v20_02", jp:"<ruby>調<rt>しら</rt></ruby>べます", kana:"しらべます", pos:"2类动", cn:"调查、查资料", tip:"え段二类：調べて / 調べない" },
+    { id:"v20_03", jp:"<ruby>修理<rt>しゅうり</rt></ruby>します", kana:"しゅうりします", pos:"3类动", cn:"修理", tip:"自転車を修理します" },
+    { id:"v20_04", jp:"<ruby>僕<rt>ぼく</rt></ruby>", kana:"ぼく", pos:"代词", cn:"我（男性普通体）", tip:"对应敬体的 わたし" },
+    { id:"v20_05", jp:"<ruby>君<rt>きみ</rt></ruby>", kana:"きみ", pos:"代词", cn:"你（普通体）", tip:"对平辈或晚辈用" },
+    { id:"v20_06", jp:"～くん", kana:"くん", pos:"后缀", cn:"……君（称呼）", tip:"接在男性或晚辈名字后" },
+    { id:"v20_07", jp:"うん", kana:"うん", pos:"叹词", cn:"嗯（普通体 是）", tip:"对应敬体的 はい" },
+    { id:"v20_08", jp:"ううん", kana:"ううん", pos:"叹词", cn:"不（普通体 不是）", tip:"对应敬体的 いいえ（两个う）" },
+    { id:"v20_09", jp:"<ruby>言葉<rt>ことば</rt></ruby>", kana:"ことば", pos:"名词", cn:"词、语言", tip:"L19.20 ことば 单词考常见标题词" },
+    { id:"v20_10", jp:"<ruby>着物<rt>きもの</rt></ruby>", kana:"きもの", pos:"名词", cn:"和服", tip:"着ます＋物" },
+    { id:"v20_11", jp:"ビザ", kana:"ビザ", pos:"名词", cn:"签证", tip:"ビザが要ります" },
+    { id:"v20_12", jp:"<ruby>初<rt>はじ</rt></ruby>め", kana:"はじめ", pos:"名词", cn:"开始、起初", tip:"初めに（首先）" },
+    { id:"v20_13", jp:"<ruby>終<rt>お</rt></ruby>わり", kana:"おわり", pos:"名词", cn:"结束", tip:"动词是 終わります" },
+    { id:"v20_14", jp:"こっち", kana:"こっち", pos:"代词", cn:"这边（口语）", tip:"对应敬体 こちら" },
+    { id:"v20_15", jp:"そっち", kana:"そっち", pos:"代词", cn:"那边（口语）", tip:"对应敬体 そちら" },
+    { id:"v20_16", jp:"あっち", kana:"あっち", pos:"代词", cn:"那一边（口语）", tip:"对应敬体 あちら" },
+    { id:"v20_17", jp:"どっち", kana:"どっち", pos:"代词", cn:"哪边（口语）", tip:"对应敬体 どちら" },
+    { id:"v20_18", jp:"みんなで", kana:"みんなで", pos:"副词", cn:"大家一起", tip:"みんな＋で（全体一起）" },
+    { id:"v20_19", jp:"～けど", kana:"けど", pos:"接续", cn:"……但是（口语）", tip:"对应敬体 ～が" },
+    { id:"v20_20", jp:"よかったら", kana:"よかったら", pos:"词组", cn:"如果可以的话", tip:"邀请别人时常用" },
+    { id:"v20_21", jp:"いろいろ", kana:"いろいろ", pos:"な形/副", cn:"各种各样的", tip:"いろいろな人" }
+  ];
+
+  const S2_CHECKS = [
+    { id:"c2_1", text:"打开收藏的《大家的日语》博主视频，专注听懂 L15（ています/てもいい/てはいけません）" },
+    { id:"c2_2", text:"继续看博主视频中的 L20 普通形讲解，对照下方「四态转换总表」" },
+    { id:"c2_3", text:"记住 3 个高频例外：あります→ない、いい→よくない/よかった、な形/名词疑问去 だ" },
+    { id:"c2_4", text:"做完下方 18 道 L20 普通形实战题，有错题再点「只刷错题」清零" }
+  ];
+
+  function defaultState(){
+    return {
+      tab: "s1",
+      hideFuri: false,
+      ttsRate: 1.0,
+      doneStages: { s1:false, s2:false, s3:false, s4:false },
+      checks: {},
+      answers: {},
+      filters: { s1:false, s2:false },
+      studyNotes: "",
+      vModes: { l19:"list", l20:"list" },
+      onlyStar: { l19:false, l20:false },
+      stars: {},
+      dictDone: {},
+      flashIdx: { l19:0, l20:0 },
+      flashShowBack: { l19:false, l20:false },
+      flashDir: { l19:"jp2cn", l20:"jp2cn" }
+    };
+  }
+  let state;
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    state = raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+  }catch(e){ state = defaultState(); }
+  function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+
+  // 高清日语语音选优（屏蔽 Eddy/Flo/Grandma 等机械音）
+  function pickBestJaVoice(){
+    if(!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const ja = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+    if(!ja.length) return null;
+    const bad = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+    const clean = ja.filter(v => !bad.test(v.name || ""));
+    const pool = clean.length ? clean : ja;
+    const rules = [
+      /google\s*日本語/i,
+      /microsoft.*(nanami|keita)|natural/i,
+      /siri/i,
+      /enhanced|premium|拡張|高品質/i,
+      /kyoko/i,
+      /otoya|hattori|o-ren/i
+    ];
+    for(const r of rules){
+      const hit = pool.find(v => r.test(v.name || ""));
+      if(hit) return hit;
+    }
+    return pool[0];
+  }
+  if("speechSynthesis" in window && "onvoiceschanged" in window.speechSynthesis){
+    window.speechSynthesis.onvoiceschanged = () => { pickBestJaVoice(); };
+  }
+  function speakJa(text){
+    if(!text || !("speechSynthesis" in window)) return;
+    const clean = text.replace(/<[^>]+>/g,"").replace(/～/g,"").trim();
+    if(!clean) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "ja-JP";
+    u.rate = state.ttsRate || 1.0;
+    const v = pickBestJaVoice();
+    if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-say]");
+    if(btn) speakJa(btn.dataset.say);
+  });
+
+  // 假名 & 语速开关
+  const furiBtn = document.getElementById("furiBtn");
+  const rateBtn = document.getElementById("rateBtn");
+  function applyControls(){
+    document.body.classList.toggle("hide-furi", !!state.hideFuri);
+    furiBtn.textContent = state.hideFuri ? "假名：关" : "假名：开";
+    rateBtn.textContent = (state.ttsRate || 1.0) < 0.95 ? "🔊 语速：0.8x" : "🔊 语速：1.0x";
+  }
+  furiBtn.addEventListener("click", ()=>{ state.hideFuri = !state.hideFuri; applyControls(); saveState(); });
+  rateBtn.addEventListener("click", ()=>{ state.ttsRate = (state.ttsRate || 1.0) < 0.95 ? 1.0 : 0.8; applyControls(); saveState(); });
+  applyControls();
+
+  // Tabs
+  function switchTab(t){
+    state.tab = t; saveState();
+    document.querySelectorAll(".tab").forEach(el=>el.classList.toggle("active", el.dataset.tab===t));
+    document.querySelectorAll(".panel").forEach(el=>el.classList.toggle("active", el.id==="panel-"+t));
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  document.getElementById("stageTabs").addEventListener("click", e=>{
+    const b = e.target.closest(".tab");
+    if(b) switchTab(b.dataset.tab);
+  });
+  switchTab(state.tab || "s1");
+
+  // 倒计时器
+  let timerSec = 30*60, timerRunning = false, timerId = null;
+  const timerDisplay = document.getElementById("timerDisplay");
+  const timerStageName = document.getElementById("timerStageName");
+  const timerToggle = document.getElementById("timerToggle");
+  function fmt(sec){ return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+  function setTimer(mins, label){
+    if(timerId){ clearInterval(timerId); timerId=null; }
+    timerRunning = false; timerSec = mins*60;
+    timerDisplay.textContent = fmt(timerSec);
+    if(label) timerStageName.textContent = label;
+    timerToggle.textContent = "开始";
+  }
+  timerToggle.addEventListener("click", ()=>{
+    if(timerRunning){ clearInterval(timerId); timerId=null; timerRunning=false; timerToggle.textContent="继续"; return; }
+    timerRunning = true; timerToggle.textContent = "暂停";
+    timerId = setInterval(()=>{
+      if(timerSec <= 0){ clearInterval(timerId); timerId=null; timerRunning=false; timerToggle.textContent="完成"; alert("本段倒计时结束！起身喝水或进入下一关。"); return; }
+      timerSec--; timerDisplay.textContent = fmt(timerSec);
+    }, 1000);
+  });
+  document.querySelectorAll(".tbtn[data-mins]").forEach(b=>b.addEventListener("click", ()=>setTimer(Number(b.dataset.mins), b.dataset.label)));
+  document.getElementById("timerReset").addEventListener("click", ()=>setTimer(30, "已重置 30:00"));
+
+  // Checklists
+  const chkBox = document.getElementById("chk-s2");
+  S2_CHECKS.forEach(it=>{
+    const checked = !!state.checks[it.id];
+    const lbl = document.createElement("label");
+    lbl.className = "chk-item" + (checked ? " checked" : "");
+    lbl.innerHTML = `<input type="checkbox" ${checked?"checked":""}><span>${it.text}</span>`;
+    lbl.querySelector("input").addEventListener("change", e=>{
+      state.checks[it.id] = e.target.checked;
+      lbl.classList.toggle("checked", e.target.checked);
+      saveState();
+    });
+    chkBox.appendChild(lbl);
+  });
+
+  // 笔记
+  const studyNotes = document.getElementById("studyNotes");
+  studyNotes.value = state.studyNotes || "";
+  studyNotes.addEventListener("input", ()=>{ state.studyNotes = studyNotes.value; saveState(); updateSummary(); });
+
+  // Quizzes
+  const ALL_QUIZZES = [...S1_QUIZ, ...S2_QUIZ];
+  function renderQuiz(containerId, list, key){
+    const box = document.getElementById(containerId);
+    const onlyWrong = !!state.filters[key];
+    const items = onlyWrong ? list.filter(q=>state.answers[q.id]!==undefined && state.answers[q.id]!==q.ans) : list;
+    if(!items.length){ box.innerHTML = `<div class="callout ok">当前没有错题！</div>`; return; }
+    box.innerHTML = "";
+    items.forEach((q, idx)=>{
+      const chosen = state.answers[q.id];
+      const answered = chosen !== undefined;
+      const right = answered && chosen === q.ans;
+      const card = document.createElement("div");
+      card.className = "q-card" + (answered ? (right ? " is-right" : " is-wrong") : "");
+      card.innerHTML = `
+        <div class="q-stem"><span>${idx+1}. ${q.stem}</span><button class="btn-tts" type="button" data-say="${q.say}">🔊</button></div>
+        <div class="q-opts"></div>
+        <div class="q-exp ${answered?"show":""}"><b>解析：</b>${q.exp}</div>
+      `;
+      const opts = card.querySelector(".q-opts");
+      q.opts.forEach((op, oi)=>{
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "q-opt";
+        if(answered){
+          if(oi===q.ans) b.classList.add("selected-ok");
+          else if(oi===chosen) b.classList.add("selected-bad");
+        }
+        b.textContent = String.fromCharCode(65+oi)+". "+op;
+        b.addEventListener("click", ()=>{
+          state.answers[q.id] = oi; saveState();
+          renderQuiz(containerId, list, key); updateSummary();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(card);
+    });
+  }
+  function bindQuiz(fId, rId, cId, list, key){
+    const fb = document.getElementById(fId);
+    fb.addEventListener("click", ()=>{
+      state.filters[key] = !state.filters[key];
+      fb.classList.toggle("btn-warn", state.filters[key]);
+      fb.textContent = state.filters[key] ? "显示全部题目" : "只刷错题";
+      saveState(); renderQuiz(cId, list, key);
+    });
+    document.getElementById(rId).addEventListener("click", ()=>{
+      list.forEach(q=>delete state.answers[q.id]);
+      state.filters[key] = false; fb.classList.remove("btn-warn"); fb.textContent = "只刷错题";
+      saveState(); renderQuiz(cId, list, key); updateSummary();
+    });
+  }
+  renderQuiz("quiz-s1", S1_QUIZ, "s1");
+  renderQuiz("quiz-s2", S2_QUIZ, "s2");
+  bindQuiz("btnFilter-s1","btnReset-s1","quiz-s1",S1_QUIZ,"s1");
+  bindQuiz("btnFilter-s2","btnReset-s2","quiz-s2",S2_QUIZ,"s2");
+
+  // 关卡完成
+  const NEXT_MAP = { s1:"s2", s2:"s3", s3:"s4", s4:"s4" };
+  document.querySelectorAll("[data-done-btn]").forEach(b=>{
+    const st = b.dataset.doneBtn;
+    b.addEventListener("click", ()=>{
+      state.doneStages[st] = true; saveState(); updateSummary();
+      if(NEXT_MAP[st] !== st) switchTab(NEXT_MAP[st]);
+    });
+  });
+
+  // 通用单词三轮引擎（L19 / L20）
+  function renderVocabSection(groupKey, list, containerId, modeNavId, starBtnId, badgeId){
+    const onlyStar = !!state.onlyStar[groupKey];
+    const filtered = onlyStar ? list.filter(v=>state.stars[v.id]) : list;
+    const starCount = list.filter(v=>state.stars[v.id]).length;
+    const starBtn = document.getElementById(starBtnId);
+    starBtn.textContent = `只看标星难词 (${starCount})`;
+    starBtn.classList.toggle("btn-primary", onlyStar);
+
+    const mode = state.vModes[groupKey] || "list";
+    document.querySelectorAll(`#${modeNavId} [data-vmode]`).forEach(b=>{
+      b.classList.toggle("btn-primary", b.dataset.vmode === `${groupKey}:${mode}`);
+    });
+
+    const doneCount = list.filter(v=>state.dictDone[v.id]).length;
+    document.getElementById(badgeId).textContent = `默写过关 ${doneCount}/${list.length}`;
+
+    const box = document.getElementById(containerId);
+    if(!filtered.length){
+      box.innerHTML = `<div class="callout warn">还没有标星难词。切回「① 全览点读表」给不熟的词点 ★ 即可！</div>`;
+      return;
+    }
+
+    if(mode === "list"){
+      const tbl = document.createElement("table");
+      tbl.innerHTML = `<thead><tr><th>★</th><th>朗读</th><th>日文（含假名）</th><th>词性</th><th>中文</th><th>考场提示</th></tr></thead><tbody></tbody>`;
+      const tb = tbl.querySelector("tbody");
+      filtered.forEach(v=>{
+        const tr = document.createElement("tr");
+        const st = !!state.stars[v.id];
+        tr.innerHTML = `
+          <td><button class="star-btn" type="button">${st?"★":"☆"}</button></td>
+          <td><button class="btn-tts" type="button" data-say="${v.kana}">🔊</button></td>
+          <td><b>${v.jp}</b></td>
+          <td>${v.pos}</td>
+          <td>${v.cn}</td>
+          <td>${v.tip}</td>
+        `;
+        tr.querySelector(".star-btn").addEventListener("click", ()=>{
+          state.stars[v.id] = !state.stars[v.id]; saveState();
+          renderVocabSection(groupKey, list, containerId, modeNavId, starBtnId, badgeId);
+          updateSummary();
+        });
+        tb.appendChild(tr);
+      });
+      box.innerHTML = ""; box.appendChild(tbl); return;
+    }
+
+    if(mode === "flash"){
+      const idx = (state.flashIdx[groupKey] || 0) % filtered.length;
+      const v = filtered[idx];
+      const st = !!state.stars[v.id];
+      const isJp2Cn = state.flashDir[groupKey] !== "cn2jp";
+      const front = isJp2Cn ? v.jp : v.cn;
+      const back = isJp2Cn ? `${v.cn}（${v.pos}）` : `${v.jp}（${v.kana}）`;
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span style="font-size:.82rem;color:var(--muted)">第 ${idx+1} / ${filtered.length} 张</span>
+          <button class="btn" id="${groupKey}-flip" type="button">${isJp2Cn?"方向：日 → 中":"方向：中 → 日"}</button>
+        </div>
+        <div class="flash-box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <button class="btn-tts" type="button" data-say="${v.kana}">🔊 听发音</button>
+            <button class="star-btn" id="${groupKey}-fstar" type="button">${st?"★ 已标星":"☆ 标星难词"}</button>
+          </div>
+          <div class="flash-jp">${front}</div>
+          ${state.flashShowBack[groupKey] ? `<div class="flash-cn">${back}</div><div class="flash-tip">${v.tip}</div>` : `<div class="flash-tip">点击「看答案」自测</div>`}
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px">
+            <button class="btn btn-primary" id="${groupKey}-ftog" type="button">${state.flashShowBack[groupKey]?"隐藏答案":"看答案"}</button>
+            <button class="btn btn-ok" id="${groupKey}-fknow" type="button">已记住 → 下一张</button>
+            <button class="btn btn-warn" id="${groupKey}-fhard" type="button">还没熟（标星）→ 下一张</button>
+          </div>
+        </div>
+      `;
+      box.querySelector(`#${groupKey}-flip`).addEventListener("click", ()=>{ state.flashDir[groupKey]=isJp2Cn?"cn2jp":"jp2cn"; state.flashShowBack[groupKey]=false; saveState(); renderVocabSection(groupKey,list,containerId,modeNavId,starBtnId,badgeId); });
+      box.querySelector(`#${groupKey}-fstar`).addEventListener("click", ()=>{ state.stars[v.id]=!state.stars[v.id]; saveState(); renderVocabSection(groupKey,list,containerId,modeNavId,starBtnId,badgeId); updateSummary(); });
+      box.querySelector(`#${groupKey}-ftog`).addEventListener("click", ()=>{ state.flashShowBack[groupKey]=!state.flashShowBack[groupKey]; saveState(); renderVocabSection(groupKey,list,containerId,modeNavId,starBtnId,badgeId); });
+      box.querySelector(`#${groupKey}-fknow`).addEventListener("click", ()=>{ state.flashIdx[groupKey]=(idx+1)%filtered.length; state.flashShowBack[groupKey]=false; saveState(); renderVocabSection(groupKey,list,containerId,modeNavId,starBtnId,badgeId); });
+      box.querySelector(`#${groupKey}-fhard`).addEventListener("click", ()=>{ state.stars[v.id]=true; state.flashIdx[groupKey]=(idx+1)%filtered.length; state.flashShowBack[groupKey]=false; saveState(); renderVocabSection(groupKey,list,containerId,modeNavId,starBtnId,badgeId); updateSummary(); });
+      return;
+    }
+
+    box.innerHTML = `<div style="font-size:.82rem;color:var(--muted);margin-bottom:8px">输入假名（不用输 ～ 和空格），按回车或点核对：</div>`;
+    filtered.forEach((v, i)=>{
+      const done = !!state.dictDone[v.id];
+      const row = document.createElement("div");
+      row.className = "dict-row" + (done ? " ok-row" : "");
+      row.innerHTML = `
+        <div><b>${i+1}. ${v.cn}</b> <span style="font-size:.76rem;color:var(--muted)">(${v.pos})</span> <button class="btn-tts" type="button" data-say="${v.kana}">🔊</button></div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input type="text" placeholder="输入假名" value="${done?v.kana:""}">
+          <button class="btn" type="button">核对</button>
+          <span class="dict-ans" style="font-size:.8rem;color:var(--muted)">${done?"✓ "+v.kana:""}</span>
+        </div>
+      `;
+      const inp = row.querySelector("input");
+      const ansSpan = row.querySelector(".dict-ans");
+      const check = ()=>{
+        const val = inp.value.replace(/[\s～~]/g,"").trim();
+        if(val === v.kana){
+          state.dictDone[v.id] = true;
+          row.classList.remove("bad-row"); row.classList.add("ok-row");
+          ansSpan.textContent = "✓ "+v.kana;
+          saveState(); updateSummary();
+          document.getElementById(badgeId).textContent = `默写过关 ${list.filter(x=>state.dictDone[x.id]).length}/${list.length}`;
+        } else {
+          row.classList.add("bad-row");
+          ansSpan.textContent = "参考："+v.kana;
+        }
+      };
+      row.querySelector("button.btn").addEventListener("click", check);
+      inp.addEventListener("keydown", e=>{ if(e.key==="Enter") check(); });
+      box.appendChild(row);
+    });
+  }
+
+  document.addEventListener("click", e=>{
+    const mb = e.target.closest("[data-vmode]");
+    if(!mb) return;
+    const [g, m] = mb.dataset.vmode.split(":");
+    state.vModes[g] = m; saveState();
+    if(g==="l19") renderVocabSection("l19", L19_VOCAB, "l19Container", "l19Modes", "l19OnlyStarBtn", "l19Badge");
+    else renderVocabSection("l20", L20_VOCAB, "l20Container", "l20Modes", "l20OnlyStarBtn", "l20Badge");
+  });
+  document.getElementById("l19OnlyStarBtn").addEventListener("click", ()=>{
+    state.onlyStar.l19 = !state.onlyStar.l19; state.flashIdx.l19 = 0; saveState();
+    renderVocabSection("l19", L19_VOCAB, "l19Container", "l19Modes", "l19OnlyStarBtn", "l19Badge");
+  });
+  document.getElementById("l20OnlyStarBtn").addEventListener("click", ()=>{
+    state.onlyStar.l20 = !state.onlyStar.l20; state.flashIdx.l20 = 0; saveState();
+    renderVocabSection("l20", L20_VOCAB, "l20Container", "l20Modes", "l20OnlyStarBtn", "l20Badge");
+  });
+  renderVocabSection("l19", L19_VOCAB, "l19Container", "l19Modes", "l19OnlyStarBtn", "l19Badge");
+  renderVocabSection("l20", L20_VOCAB, "l20Container", "l20Modes", "l20OnlyStarBtn", "l20Badge");
+
+  // Summary & Report
+  function updateSummary(){
+    const doneCount = Object.values(state.doneStages).filter(Boolean).length;
+    document.getElementById("stagePill").textContent = `通关 ${doneCount}/4 关`;
+    ["s1","s2","s3","s4"].forEach(s=>{
+      const ok = !!state.doneStages[s];
+      document.getElementById("mark-"+s).textContent = ok ? "✓" : "○";
+      document.querySelector(`.tab[data-tab="${s}"]`).classList.toggle("done-tab", ok);
+    });
+    const answered = ALL_QUIZZES.filter(q=>state.answers[q.id]!==undefined);
+    const correct = answered.filter(q=>state.answers[q.id]===q.ans);
+    document.getElementById("quizPill").textContent = `刷题 ${answered.length}/30（对 ${correct.length}）`;
+
+    const wrongIds = answered.filter(q=>state.answers[q.id]!==q.ans).map(q=>q.id);
+    const l19Dict = L19_VOCAB.filter(v=>state.dictDone[v.id]).length;
+    const l20Dict = L20_VOCAB.filter(v=>state.dictDone[v.id]).length;
+    const l19Stars = L19_VOCAB.filter(v=>state.stars[v.id]).map(v=>v.kana);
+    const l20Stars = L20_VOCAB.filter(v=>state.stars[v.id]).map(v=>v.kana);
+
+    const report = [
+      `【12/06 周日图书馆 3 小时进度汇报】`,
+      `• 已通关关卡：${doneCount}/4（第1关:${state.doneStages.s1?"✓":"未"} | 第2关:${state.doneStages.s2?"✓":"未"} | 第3关:${state.doneStages.s3?"✓":"未"} | 第4关:${state.doneStages.s4?"✓":"未"}）`,
+      `• 30道刷题：已做 ${answered.length}/30，做对 ${correct.length} 题` + (wrongIds.length ? `（错题ID：${wrongIds.join(", ")}）` : ""),
+      `• L19单词（22词）：默写过关 ${l19Dict}/22` + (l19Stars.length ? `；标星难词：${l19Stars.join("、")}` : "；无标星"),
+      `• L20单词（21词）：默写过关 ${l20Dict}/21` + (l20Stars.length ? `；标星难词：${l20Stars.join("、")}` : "；无标星"),
+      `• 视频课进度与心得：${(state.studyNotes||"无").trim()}`,
+      `请根据以上进度回写记忆库，并帮我安排明天（12/07 周一）的日语学习任务！`
+    ].join("\n");
+    document.getElementById("reportPreview").textContent = report;
+  }
+  updateSummary();
+
+  document.getElementById("copyReportBtn").addEventListener("click", async ()=>{
+    const txt = document.getElementById("reportPreview").textContent;
+    try{
+      await navigator.clipboard.writeText(txt);
+      const b = document.getElementById("copyReportBtn");
+      b.textContent = "✓ 已复制！直接发给 AI 即可";
+      setTimeout(()=>{ b.textContent = "复制今日进度汇报"; }, 2200);
+    }catch(e){ alert("请手动全选下方黑框文字复制。"); }
+  });
+})();
+</script>
+</body>
+</html>

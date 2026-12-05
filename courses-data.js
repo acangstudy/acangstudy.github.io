@@ -2,10 +2,29 @@
 window.STUDY_HUB_CONFIG = {
   siteTitle: "我的随身学习空间",
   siteSubtitle: "互动刷题 · 竖屏讲义 · 随时点开即学",
-  updatedAt: "2026-12-05"
+  updatedAt: "2026-12-06"
 };
 
 window.STUDY_COURSES = [
+  {
+    id: "day-1206",
+    code: "06",
+    category: "每日3小时闯关",
+    badge: "12/06 周日专属 · 已盲审",
+    accent: "indigo",
+    title: "12/06 周日图书馆 3 小时闯关包",
+    desc: "昨日9错题回炉止晕(12题) + 《大家的日语》L20普通形四态(18题) + 12/09单词考L19(22词)与L20(21词)全43词三轮通关。",
+    date: "2026-12-06",
+    tags: ["12/06周日", "9错题回炉", "L20普通形", "L19+L20全43词"],
+    appUrl: "./courses/day-1206/",
+    appLabel: "进入周日 3 小时闯关",
+    pdfs: [
+      {
+        label: "12/06 手机竖屏精排讲义 PDF",
+        url: "./courses/day-1206/handout.pdf"
+      }
+    ]
+  },
   {
     id: "q-class-master",
     code: "01",
