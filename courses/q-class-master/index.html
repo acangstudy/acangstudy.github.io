@@ -293,12 +293,40 @@ let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"answers":{},"wrongs
 
 function saveState(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 
+function pickBestJaVoice(){
+  if(!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  const ja = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+  if(!ja.length) return null;
+  const bad = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+  const clean = ja.filter(v => !bad.test(v.name || ''));
+  const pool = clean.length ? clean : ja;
+  const rules = [
+    /google\s*日本語/i,
+    /microsoft.*(nanami|keita)|natural/i,
+    /siri/i,
+    /enhanced|premium|拡張|高品質/i,
+    /kyoko/i,
+    /otoya|hattori|o-ren/i
+  ];
+  for(const r of rules){
+    const hit = pool.find(v => r.test(v.name || ''));
+    if(hit) return hit;
+  }
+  return pool[0];
+}
+if('speechSynthesis' in window && 'onvoiceschanged' in window.speechSynthesis){
+  window.speechSynthesis.onvoiceschanged = () => { pickBestJaVoice(); };
+}
+
 function speakJa(text){
   if(!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'ja-JP';
   u.rate = ttsRate;
+  const jpVoice = pickBestJaVoice();
+  if(jpVoice) u.voice = jpVoice;
   window.speechSynthesis.speak(u);
 }
 
