@@ -2,10 +2,29 @@
 window.STUDY_HUB_CONFIG = {
   siteTitle: "我的随身学习空间",
   siteSubtitle: "互动刷题 · 竖屏讲义 · 随时点开即学",
-  updatedAt: "2026-12-07"
+  updatedAt: "2026-12-09"
 };
 
 window.STUDY_COURSES = [
+  {
+    id: "day-1209",
+    code: "07",
+    category: "每日滚动日期页",
+    badge: "12/09 考单词+L21",
+    accent: "emerald",
+    title: "12/09 滚动日期页 · 考前救命词 + 形容词四态捡回 + て形用途 + L21入门",
+    desc: "上午考 L19.20 单词 15 分钟听读救命；下午 4 关按 45%结转+40%新进度+15%错题组装：形容词/名词四态捡回(12题) + て形6大用途地图(6题) + L21 普通形＋と思います(8题) + 高频错题回炉(8题)（独立盲审通过）。",
+    date: "2026-12-09",
+    tags: ["考前救命词", "形容词四态", "て形用途地图", "L21と思います", "34道验收题"],
+    appUrl: "./courses/day-1209/",
+    appLabel: "进入 12/09 滚动日期页",
+    pdfs: [
+      {
+        label: "12/09 形容词四态+て形+L21 · 手机竖屏讲义 PDF",
+        url: "./courses/day-1209/handout.pdf"
+      }
+    ]
+  },
   {
     id: "day-1206",
     code: "06",
