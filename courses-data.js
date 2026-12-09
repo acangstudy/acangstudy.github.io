@@ -2,10 +2,29 @@
 window.STUDY_HUB_CONFIG = {
   siteTitle: "我的随身学习空间",
   siteSubtitle: "互动刷题 · 竖屏讲义 · 随时点开即学",
-  updatedAt: "2026-12-09"
+  updatedAt: "2026-12-10"
 };
 
 window.STUDY_COURSES = [
+  {
+    id: "day-1210",
+    code: "08",
+    category: "每日滚动日期页",
+    badge: "12/10 图书馆自习",
+    accent: "indigo",
+    title: "12/10 图书馆自习课 · 白板 13 句型普通形深度通关 + L21 联动",
+    desc: "上午不去学校、直奔图书馆自习：用「四口袋剪尾巴法」打通语校 L13–L19 白板全部 13 条句型普通形(16题) + な形/名词四态补洞(8题) + 接进 L21 と思います(8题) + 记忆库高频错题回炉(8题)（独立盲审通过）。",
+    date: "2026-12-10",
+    tags: ["白板13句型普通形", "四口袋剪尾巴", "な形名词补洞", "L21と思います", "40道验收题"],
+    appUrl: "./courses/day-1210/",
+    appLabel: "进入 12/10 图书馆自习课",
+    pdfs: [
+      {
+        label: "12/10 白板13句型普通形+L21 · 手机竖屏讲义 PDF",
+        url: "./courses/day-1210/handout.pdf"
+      }
+    ]
+  },
   {
     id: "day-1209",
     code: "07",
