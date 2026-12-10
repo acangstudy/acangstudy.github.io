@@ -2,10 +2,24 @@
 window.STUDY_HUB_CONFIG = {
   siteTitle: "我的随身学习空间",
   siteSubtitle: "互动刷题 · 竖屏讲义 · 随时点开即学",
-  updatedAt: "2026-12-10"
+  updatedAt: "2026-12-11"
 };
 
 window.STUDY_COURSES = [
+  {
+    id: "day-1211",
+    code: "10",
+    category: "每日滚动日期页",
+    badge: "12/11 周五轻量通关",
+    accent: "emerald",
+    title: "12/11 周五轻量推进课 · L16 收官 ＋ L17 ない形 ＋ 6 题清坑",
+    desc: "周五止焦虑保底线：保底只做 L16 收官(2–5关) ＋ 第3关 6 道清坑题（约 45m）就算大获全胜；精力够再冲 L17 ない形，L18–L20 顺延周末消化（独立盲审通过）。",
+    date: "2026-12-11",
+    tags: ["L16收官", "L17ない形", "昨日错题清坑", "18道验收题", "周五保底"],
+    appUrl: "./courses/day-1211/",
+    appLabel: "进入 12/11 轻量推进课",
+    pdfs: [{ label: "12/11 周五轻量推进讲义（18题+答案）PDF", url: "./courses/day-1211/handout.pdf" }]
+  },
   {
     id: "minna-l14",
     code: "L14",

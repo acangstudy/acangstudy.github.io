@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12/11 周五轻量推进课 · L16 收官 ＋ L17 ない形 ＋ 6 题精准清坑</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;
+  --accent:#2563eb;--accent-soft:#eff6ff;--accent-border:#bfdbfe;
+  --ok:#059669;--ok-soft:#ecfdf5;--warn:#d97706;--warn-soft:#fffbeb;
+  --bad:#dc2626;--bad-soft:#fef2f2;--purple:#7c3aed;--purple-soft:#f5f3ff;
+  --radius:14px;--shadow:0 4px 18px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC",sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+ruby rt{font-size:.66em;color:#475569;font-weight:600}
+body.hide-furi ruby rt{visibility:hidden}
+a{text-decoration:none;color:inherit}
+
+/* 唯一允许的极窄单行 sticky-bar（约48px） */
+.sticky-bar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.sticky-in{max-width:1040px;margin:0 auto;padding:6px 10px;display:flex;align-items:center;gap:6px}
+.home-back{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:9px;background:#f1f5f9;color:#0f172a;font-size:.8rem;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.home-back:hover{background:#e2e8f0}
+.tabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab.done-tab:not(.active){border-color:#a7f3d0;background:var(--ok-soft);color:#065f46}
+
+.wrap{max-width:1040px;margin:14px auto 54px;padding:0 14px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:var(--radius);padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 5px;font-size:1.18rem;font-weight:800}
+.hero-sub{font-size:.84rem;opacity:.94;margin-bottom:12px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28)}
+
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 11px;border-radius:9px;font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn:hover{background:#f8fafc;border-color:#cbd5e1}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#1d4ed8}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn-ok:hover{background:#047857}
+.btn-warn{background:var(--warn-soft);border-color:#fde68a;color:#92400e}
+.btn-tts{border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.btn-tts:hover{background:#dbeafe}
+
+.timer-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0f172a;color:#fff;padding:9px 13px;border-radius:12px;font-size:.82rem;margin-bottom:14px}
+.timer-clock{font-variant-numeric:tabular-nums;font-size:1.1rem;font-weight:800;color:#38bdf8;min-width:60px}
+.timer-label{color:#cbd5e1;font-size:.78rem}
+.timer-btns{display:flex;flex-wrap:wrap;gap:5px;margin-left:auto}
+.tbtn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;padding:4px 9px;border-radius:7px;font-size:.75rem;font-weight:600;cursor:pointer}
+.tbtn.active{background:#0284c7;border-color:#38bdf8}
+
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.card-title{margin:0;font-size:1.05rem;font-weight:800}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.73rem;font-weight:700}
+.b-blue{background:var(--accent-soft);color:var(--accent)}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:#b45309}
+.b-purple{background:var(--purple-soft);color:var(--purple)}
+
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:11px 13px;border-radius:0 11px 11px 0;margin:10px 0;font-size:.88rem}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.mini-box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafcff}
+.mini-box h4{margin:0 0 6px;font-size:.9rem;font-weight:800;color:#1e293b}
+.mini-box p,.mini-box li{margin:5px 0;font-size:.85rem;color:#334155}
+.mini-box ul,.mini-box ol{margin:5px 0;padding-left:19px}
+
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:700;color:#1e293b}
+
+.elev-wrap{border:2px solid var(--accent-border);background:#f8fbff;border-radius:14px;padding:13px;margin:12px 0}
+.verb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.vchip{cursor:pointer;border:1px solid #cbd5e1;background:#fff;padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:700;transition:.15s}
+.vchip:hover{border-color:var(--accent);background:var(--accent-soft)}
+.vchip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.elev-table-wrap{overflow-x:auto}
+.elev-table{width:100%;min-width:540px;border-collapse:collapse;text-align:center;font-size:.82rem;background:#fff}
+.elev-table th,.elev-table td{border:1px solid #cbd5e1;padding:5px 4px;text-align:center}
+.elev-table tr.floor-ref td{background:#f8fafc;color:#64748b;font-size:.78rem}
+.elev-table tr.floor-1 td.hl{background:#fef2f2;color:#b91c1c;font-weight:900;box-shadow:inset 0 0 0 2px #ef4444}
+.elev-table tr.floor-1 td.hl-skip{background:#fff7ed;color:#9a3412;font-weight:800;box-shadow:inset 0 0 0 2px #f97316}
+.elev-table tr.floor-2 td.hl{background:#eff6ff;color:#1d4ed8;font-weight:900;box-shadow:inset 0 0 0 2px #2563eb}
+.elev-table tr.floor-3 td.hl{background:#ecfdf5;color:#047857;font-weight:900;box-shadow:inset 0 0 0 2px #059669}
+.elev-table th.hl-col{background:#1e3a8a;color:#fff}
+.elev-stage{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.four-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.f-cell{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;background:#fafcff}
+.f-cell .f-tag{font-size:.72rem;color:var(--muted);font-weight:700;display:block}
+.f-cell .f-word{font-size:1.05rem;font-weight:800;margin:4px 0;display:block}
+
+.quiz-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 10px;padding-top:6px;border-top:1px dashed var(--line)}
+.q-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.q-card.is-right{border-color:#a7f3d0;background:#f7fef9}
+.q-card.is-wrong{border-color:#fecaca;background:#fff8f8}
+.q-stem{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-weight:700;font-size:.93rem;margin-bottom:8px}
+.q-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.q-opt{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:8px 10px;text-align:left;font-size:.86rem;cursor:pointer;font-family:inherit;font-weight:600;line-height:1.65}
+.q-opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.q-opt.selected-ok{background:var(--ok-soft);border-color:var(--ok);color:#065f46;font-weight:800}
+.q-opt.selected-bad{background:var(--bad-soft);border-color:var(--bad);color:#991b1b;font-weight:800}
+.q-exp{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f1f5f9;font-size:.83rem;color:#1e293b;display:none}
+.q-exp.show{display:block}
+
+.mode-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.star-btn{border:none;background:transparent;font-size:1.08rem;cursor:pointer;padding:2px 5px}
+.flash-box{border:2px solid var(--accent-border);border-radius:14px;padding:20px 16px;text-align:center;background:#fafcff;margin:10px 0}
+.flash-jp{font-size:1.7rem;font-weight:800;margin:8px 0}
+.flash-cn{font-size:1.12rem;font-weight:700;color:var(--accent);margin:8px 0}
+.flash-tip{font-size:.84rem;color:var(--muted);margin-top:6px}
+.dict-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;background:#fff}
+.dict-row input{padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem;width:185px}
+.dict-row.ok-row{background:var(--ok-soft);border-color:#a7f3d0}
+.dict-row.bad-row{background:var(--bad-soft);border-color:#fecaca}
+
+textarea.notes{width:100%;min-height:84px;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.86rem;resize:vertical}
+pre.report-preview{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;font-size:.8rem;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+
+@media (max-width:760px){
+  .grid-2,.grid-4,.q-opts,.four-grid{grid-template-columns:1fr}
+  .timer-btns{margin-left:0;width:100%}
+}
+
+@page{size:112mm 198mm;margin:5mm}
+@media print{
+  .sticky-bar,.timer-box,.hero-actions,.quiz-toolbar,.mode-tabs,[data-done-btn],#copyReportBtn,.btn-tts,textarea,.report-preview,.star-btn{display:none!important}
+  .panel{display:block!important;page-break-before:always}
+  .panel:first-of-type{page-break-before:auto}
+  body{background:#fff;font-size:10.5px}
+  .wrap{margin:0;padding:0}
+  .card,.hero{box-shadow:none;break-inside:auto}
+  .grid-2,.grid-4,.q-opts{grid-template-columns:1fr!important}
+  .q-exp{display:block!important}
+  .q-card{break-inside:avoid}
+  table{font-size:9.5px}
+}
+
+.print-only-ans{display:none}
+@media print{.report-card{display:none!important}.print-only-ans{display:block!important;page-break-before:always}}
+</style>
+</head>
+<body>
+
+<nav class="sticky-bar" aria-label="关卡导航">
+  <div class="sticky-in">
+    <a class="home-back" href="../../">← 首页</a>
+    <div class="tabs" id="stageTabs">
+      <button class="tab active" data-tab="s1" type="button">1. L16收官 <span id="mark-s1">○</span></button>
+      <button class="tab" data-tab="s2" type="button">2. L17ない形 <span id="mark-s2">○</span></button>
+      <button class="tab" data-tab="s3" type="button">3. 6题清坑&amp;打卡 <span id="mark-s3">○</span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>12/11（周五）轻量推进课 · L16 收官 ＋ L17 ない形 ＋ 6 题清坑</h1>
+    <div class="hero-sub"><b>周五止焦虑保底线：</b>昨天 L14 对 10/12、L15 直接 12/12 满分，底子已经稳了一大截！今天绝对不堆雪球——<b>保底只做「第 1 关 L16 收官 ＋ 第 3 关 6 道清坑题（共约 45 分钟）」就算今天大获全胜</b>；精力够再冲第 2 关 L17（+50 分钟）；L18–L20 顺延周末慢慢消化。</div>
+    <div class="hero-actions">
+      <span class="pill" id="stagePill">通关 0/3 关</span>
+      <span class="pill" id="quizPill">刷题 0/18</span>
+      <button class="btn" id="furiBtn" type="button">假名：开</button>
+      <button class="btn" id="rateBtn" type="button">🔊 语速：1.0x</button>
+      <a class="btn" href="./handout.pdf" target="_blank" rel="noopener">📄 手机竖屏讲义 PDF</a>
+    </div>
+  </section>
+
+  <div class="timer-box">
+    <span>⏱ 专注计时</span>
+    <span class="timer-clock" id="timerDisplay">40:00</span>
+    <span class="timer-label" id="timerStageName">第 1 关 · L16 て形当胶水收官 (40m)</span>
+    <div class="timer-btns">
+      <button class="tbtn" data-mins="15" data-label="第 3 关 · 6 题精准清坑 (15m)" type="button">15m</button>
+      <button class="tbtn" data-mins="40" data-label="第 1 关 · L16 收官 (40m)" type="button">40m</button>
+      <button class="tbtn" data-mins="50" data-label="第 2 关 · L17 ない形 (50m)" type="button">50m</button>
+      <button class="tbtn active" id="timerToggle" type="button">开始</button>
+      <button class="tbtn" id="timerReset" type="button">重置</button>
+    </div>
+  </div>
+
+  <!-- ================= 第 1 关 ================= -->
+  <section class="panel active" id="panel-s1">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">第 1 关（保底必做 · 40m）：L16 て形当胶水收官</h2>
+        <span class="badge b-blue">昨日结转 50%</span>
+      </div>
+      <div class="callout ok">
+        <b>直达衔接：</b>你昨天已经看完 L16 第 1 关！今天点进 <a href="../minna-l16/" style="color:#1d4ed8;font-weight:700">👉 L16 独立精讲页（2. 语法精讲 → 5. 12题验收）</a> 刷完剩下 4 关，再回来做下面 <b>6 道新题</b> 封口即可。
+      </div>
+
+      <div class="mini-box" style="margin-bottom:12px">
+        <h4>🧩 L16 胶水速览表（只记住这 4 行就够了）</h4>
+        <table>
+          <thead><tr><th>词性</th><th>胶水变化</th><th>铁律 / 特例</th><th>例句</th></tr></thead>
+          <tbody>
+            <tr><td><b>动词</b></td><td><b>Vて形</b> / <b>Vてから</b></td><td>前面全用 て，只让最后动词决定时态</td><td><ruby>宿題<rt>しゅくだい</rt></ruby>をしてから、<ruby>寝<rt>ね</rt></ruby>ます <button class="btn-tts" type="button" data-say="しゅくだいをしてから、ねます">🔊</button></td></tr>
+            <tr><td><b>い形容词</b></td><td>去 い ＋ <b>くて</b></td><td>🔥 <b>いい → よくて</b>（绝非 <s>いくて</s>）</td><td>サービスがよくて、<ruby>安<rt>やす</rt></ruby>いです <button class="btn-tts" type="button" data-say="サービスがよくて、やすいです">🔊</button></td></tr>
+            <tr><td><b>な形 / 名词</b></td><td>直接 ＋ <b>で</b></td><td>🔥 <b>きれい → きれいで</b>（非 <s>きれくて</s>）</td><td>この<ruby>公園<rt>こうえん</rt></ruby>はきれいで、<ruby>広<rt>ひろ</rt></ruby>いです <button class="btn-tts" type="button" data-say="このこうえんはきれいで、ひろいです">🔊</button></td></tr>
+            <tr><td><b>上下车</b></td><td><ruby>乗<rt>の</rt></ruby>ります(<b>に</b>) / <ruby>降<rt>お</rt></ruby>ります(<b>を</b>)</td><td>下车地点用 <b>で</b>；离开车辆用 <b>を</b></td><td>バスに<ruby>乗<rt>の</rt></ruby>って、<ruby>駅<rt>えき</rt></ruby>で<ruby>降<rt>お</rt></ruby>ります <button class="btn-tts" type="button" data-say="バスにのって、えきでおります">🔊</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quiz-toolbar">
+        <b>第 1 关验收：L16 新题 6 题（与 L16 精讲不重题）</b>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="btnFilter-q1" type="button">只刷错题</button>
+          <button class="btn" id="btnReset-q1" type="button">重置</button>
+        </div>
+      </div>
+      <div id="quiz-q1"></div>
+      <div style="text-align:right;margin-top:10px">
+        <button class="btn btn-ok" data-done-btn="s1" type="button">L16 收官稳了 → 进入第 2 关</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 第 2 关 ================= -->
+  <section class="panel" id="panel-s2">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">第 2 关（进阶冲刺 · 50m）：L17 ない形与义务入门</h2>
+        <span class="badge b-purple">今日新进度 35%</span>
+      </div>
+      <div class="callout">
+        <b>直达入口：</b>先打开 <a href="../minna-l17/" style="color:#1d4ed8;font-weight:700">👉 L17 ない形独立精讲页（5大模块 + 16词闪卡）</a> 看一遍，或者先看下方 2 张速记卡直接做这 6 题。如果今天累了，这关可以放心留到周六！
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px">
+        <div class="mini-box">
+          <h4>🔑 1. ます形 3 秒变 ない形（3 个特例）</h4>
+          <ul>
+            <li><b>Ⅰ类</b>：い段 → あ段 ＋ <b>ない</b>（<ruby>書<rt>か</rt></ruby>きます→<ruby>書<rt>か</rt></ruby>かない）</li>
+            <li>🔥 <b>「い」变「わ」</b>：<ruby>吸<rt>す</rt></ruby>います→<ruby>吸<rt>す</rt></ruby><b>わ</b>ない（绝不变 あ）</li>
+            <li>🔥 <b>あります → ない</b> ／ <b><ruby>要<rt>い</rt></ruby>ります → <ruby>要<rt>い</rt></ruby>らない</b></li>
+            <li><b>Ⅱ类</b>：去 ます ＋ <b>ない</b>（<ruby>食<rt>た</rt></ruby>べます→<ruby>食<rt>た</rt></ruby>べない）</li>
+            <li><b>Ⅲ类</b>：します→<b>しない</b> ／ <ruby>来<rt>き</rt></ruby>ます→<b><ruby>来<rt>こ</rt></ruby>ない</b></li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>🧱 2. L17 四大必背句型</h4>
+          <ul>
+            <li><b>Vない形＋でください</b>：请不要…（中间是 <b>で</b>） <button class="btn-tts" type="button" data-say="かかないでください">🔊</button></li>
+            <li><b>Vない形(去い)＋ければなりません</b>：必须…（普通形改 <b>ならない</b>） <button class="btn-tts" type="button" data-say="のまなければなりません">🔊</button></li>
+            <li><b>Vない形(去い)＋くてもいいです</b>：不必…（区别于禁止） <button class="btn-tts" type="button" data-say="はたらかなくてもいいです">🔊</button></li>
+            <li><b>まで vs までに</b>：一直持续用 <b>まで</b>；截止期限用 <b>までに</b> <button class="btn-tts" type="button" data-say="きんようびまでにださなければなりません">🔊</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quiz-toolbar">
+        <b>第 2 关验收：L17 ない形与义务（6 题）</b>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="btnFilter-q2" type="button">只刷错题</button>
+          <button class="btn" id="btnReset-q2" type="button">重置</button>
+        </div>
+      </div>
+      <div id="quiz-q2"></div>
+      <div style="text-align:right;margin-top:10px">
+        <button class="btn btn-ok" data-done-btn="s2" type="button">L17 拿下了 → 进入第 3 关清坑</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 第 3 关 ================= -->
+  <section class="panel" id="panel-s3">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">第 3 关（保底必做 · 15m）：昨日 2 错 ＋ 记忆库 Top 4 清坑</h2>
+        <span class="badge b-ok">到期错题 15%</span>
+      </div>
+      <div class="callout ok">
+        <b>先花 2 分钟顺一遍这 6 句口诀<span class="btn-tts" style="border:none;background:none;padding:0">（点 🔊 听纯假名标准读音）</span>：</b><br>
+        1. 自然现象用 <b>が</b>：<ruby>今<rt>いま</rt></ruby>、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っています <button class="btn-tts" type="button" data-say="いま、ゆきがふっています">🔊</button><br>
+        2. <b>～ています</b> 改普通形：只改句尾 います→<b>いる</b>（<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいる） <button class="btn-tts" type="button" data-say="ほんをよんでいる">🔊</button><br>
+        3. <b><ruby>要<rt>い</rt></ruby>る（需要）</b>是Ⅰ类假二类：否定是 <b><ruby>要<rt>い</rt></ruby>らない</b>（存在いる→いない） <button class="btn-tts" type="button" data-say="ふくろはいらない">🔊</button><br>
+        4. <b>な形/名词</b>四态：だ ／ じゃない ／ だった ／ <b>じゃなかった</b> <button class="btn-tts" type="button" data-say="ひまじゃなかった">🔊</button><br>
+        5. <b>い形容词</b>四态：去 です 绝不加 だ（<ruby>寒<rt>さむ</rt></ruby>くありませんでした → <b><ruby>寒<rt>さむ</rt></ruby>くなかった</b>） <button class="btn-tts" type="button" data-say="さむくなかった">🔊</button><br>
+        6. <b><ruby>来<rt>く</rt></ruby>る</b>三变脸：原形 <b>くる</b> ／ ます・て・た <b>き</b> ／ ない形 <b>こない</b> <button class="btn-tts" type="button" data-say="くる、きます、こない">🔊</button>
+      </div>
+
+      <div class="quiz-toolbar">
+        <b>第 3 关验收：6 道精准清坑题</b>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="btnFilter-q3" type="button">只刷错题</button>
+          <button class="btn" id="btnReset-q3" type="button">重置</button>
+        </div>
+      </div>
+      <div id="quiz-q3"></div>
+      <div style="text-align:right;margin-top:10px">
+        <button class="btn btn-ok" data-done-btn="s3" type="button">标记今日全部通关！🎉</button>
+      </div>
+    </div>
+
+    <div class="card report-card">
+      <div class="card-head">
+        <h2 class="card-title">🏁 30 秒收工打卡 · 一键复制发给 Antigravity</h2>
+        <button class="btn btn-primary" id="copyReportBtn" type="button">📋 一键复制今日进度汇报</button>
+      </div>
+      <div class="mini-box" style="margin-bottom:8px">
+        <h4>📝 今日体感 / 卡壳记录（可选填，自动带入汇报）</h4>
+        <textarea class="notes" id="studyNotes" placeholder="例如：今天把 L16 收官和 6 道清坑题搞定了！L17 看了前两关，明天继续冲…"></textarea>
+      </div>
+      <pre class="report-preview" id="reportPreview"></pre>
+    </div>
+  </section>
+
+  <section class='card print-only-ans'><h2 class='card-title' style='margin-bottom:8px'>📌 参考答案与解析（18 题全集）</h2><div class='mini-box' style='margin-bottom:8px'><h4>第 1 关（L16 收官）</h4><ol style='margin:4px 0 0 18px;padding:0'><li><b>正解 B</b>：<ruby>浴<rt>あ</rt></ruby>びます 是 8 个特殊Ⅱ类之一，直接去 ます 加 て → <ruby>浴<rt>あ</rt></ruby>びて；连续动作前面全用 て形，只让最后动词用 ます。</li><li><b>正解 D</b>：“做完 A 之后再做 B”固定用「Vて形＋から」；「るから／たから」表示原因“因为”。</li><li><b>正解 A</b>：「いい」只要变形就换回真名「よい」，去 い 加 くて → よくて（绝不是 いくて）。</li><li><b>正解 A</b>：「きれい」是伪装成 い 结尾的 な形容词，连接时直接加 で → きれいで。</li><li><b>正解 B</b>：上车「バスに<ruby>乗<rt>の</rt></ruby>ります」用 に（り组→<ruby>乗<rt>の</rt></ruby>って）；下车动作发生的地点「<ruby>駅<rt>えき</rt></ruby>で<ruby>降<rt>お</rt></ruby>ります」用 で（如果是“从巴士下来”才用 バスを<ruby>降<rt>お</rt></ruby>ります）。</li><li><b>正解 D</b>：动作串联句前面「<ruby>会<rt>あ</rt></ruby>って」保持不变，只把最后一个动词「<ruby>飲<rt>の</rt></ruby>みました」改成过去普通形「<ruby>飲<rt>の</rt></ruby>んだ」。</li></ol></div><div class='mini-box' style='margin-bottom:8px'><h4>第 2 关（L17 ない形）</h4><ol style='margin:4px 0 0 18px;padding:0'><li><b>正解 C</b>：Ⅰ类动词 ます 前是「い」时，变 ない形 必须变成「わ」＋ない → <ruby>吸<rt>す</rt></ruby>わない（绝不变 あ）。</li><li><b>正解 C</b>：<ruby>書<rt>か</rt></ruby>きます（き→か）→ <ruby>書<rt>か</rt></ruby>かない ＋ でください；中间是 で 不是 て。</li><li><b>正解 D</b>：<ruby>飲<rt>の</rt></ruby>みます（み→ま）→ <ruby>飲<rt>の</rt></ruby>まない → 去 い 加 ければなりません。</li><li><b>正解 B</b>：“不必做”用「Vない形(去い)＋くてもいいです」→ <ruby>働<rt>はたら</rt></ruby>かなくてもいいです；「てはいけません」是“禁止”。</li><li><b>正解 B</b>：动作的截止期限（在几点/星期几之前完成）固定用「までに」；一直持续到几点才用「まで」。</li><li><b>正解 A</b>：句尾「なります」是Ⅰ类动词，り 下到 ら ＋ない → ならない（绝不是 なりない）。</li></ol></div><div class='mini-box' style='margin-bottom:8px'><h4>第 3 关（6 题清坑）</h4><ol style='margin:4px 0 0 18px;padding:0'><li><b>正解 C</b>：下雪/下雨等自然现象主语固定用「が」；<ruby>降<rt>ふ</rt></ruby>ります（り组）→ <ruby>降<rt>ふ</rt></ruby>って＋います。</li><li><b>正解 C</b>：只把句尾「います（Ⅱ类）」还原成「いる」→ <ruby>読<rt>よ</rt></ruby>んでいる（严禁加 だ）。</li><li><b>正解 D</b>：「<ruby>要<rt>い</rt></ruby>ります（需要）」是 Ⅰ类假二类（り→ら），否定是「<ruby>要<rt>い</rt></ruby>らない」，区别于存在的「いる→いない」。</li><li><b>正解 C</b>：<ruby>暇<rt>ひま</rt></ruby>（な形容词）过去否定「～じゃありませんでした」直接变「<ruby>暇<rt>ひま</rt></ruby>じゃなかった」。</li><li><b>正解 A</b>：～くありませんでした ＝ ～くなかったです，い形容词去 です 直接变「<ruby>寒<rt>さむ</rt></ruby>くなかった」（绝不加 だ）。</li><li><b>正解 A</b>：Ⅲ类「<ruby>来<rt>く</rt></ruby>る」三变脸：原形 くる ／ ます・て・た形 き（きます・きて・きた）／ ない形 こ（こない）。</li></ol></div></section>
+</main>
+
+<script>
+(function(){
+  const STORAGE_KEY = "day1211_v1";
+  const QUIZZES = {"q1": [{"id": "d11_1", "stem_say": "", "ans_say": "シャワーをあびて、ばんごはんをたべて、ねます。", "stem": "“晚上淋浴、吃晚饭、然后睡觉。”正确的串联是？", "opts": ["シャワーを<ruby>浴<rt>あ</rt></ruby>びって、<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べて、<ruby>寝<rt>ね</rt></ruby>ます。", "シャワーを<ruby>浴<rt>あ</rt></ruby>びて、<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べて、<ruby>寝<rt>ね</rt></ruby>ます。", "シャワーを<ruby>浴<rt>あ</rt></ruby>びます、<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べて、<ruby>寝<rt>ね</rt></ruby>ます。", "シャワーを<ruby>浴<rt>あ</rt></ruby>びて、<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べと、<ruby>寝<rt>ね</rt></ruby>ます。"], "ans": 1, "exp": "正解 B。<ruby>浴<rt>あ</rt></ruby>びます 是 8 个特殊Ⅱ类之一，直接去 ます 加 て → <ruby>浴<rt>あ</rt></ruby>びて；连续动作前面全用 て形，只让最后动词用 ます。"}, {"id": "d11_2", "stem_say": "", "ans_say": "しゅくだいをしてから、テレビをみます。", "stem": "“写完作业之后再看电视。”正确的日文是？", "opts": ["<ruby>宿題<rt>しゅくだい</rt></ruby>をするから、テレビを<ruby>見<rt>み</rt></ruby>ます。", "<ruby>宿題<rt>しゅくだい</rt></ruby>をしたから、テレビを<ruby>見<rt>み</rt></ruby>ます。", "<ruby>宿題<rt>しゅくだい</rt></ruby>をして、からテレビを<ruby>見<rt>み</rt></ruby>ます。", "<ruby>宿題<rt>しゅくだい</rt></ruby>をしてから、テレビを<ruby>見<rt>み</rt></ruby>ます。"], "ans": 3, "exp": "正解 D。“做完 A 之后再做 B”固定用「Vて形＋から」；「るから／たから」表示原因“因为”。"}, {"id": "d11_3", "stem_say": "", "ans_say": "このみせはサービスがよくて、やすいです。", "stem": "【特例】“这家店服务又好又便宜。”正确的是？", "opts": ["この<ruby>店<rt>みせ</rt></ruby>はサービスがよくて、<ruby>安<rt>やす</rt></ruby>いです。", "この<ruby>店<rt>みせ</rt></ruby>はサービスがよくで、<ruby>安<rt>やす</rt></ruby>いです。", "この<ruby>店<rt>みせ</rt></ruby>はサービスがいくて、<ruby>安<rt>やす</rt></ruby>いです。", "この<ruby>店<rt>みせ</rt></ruby>はサービスがいいで、<ruby>安<rt>やす</rt></ruby>いです。"], "ans": 0, "exp": "正解 A。「いい」只要变形就换回真名「よい」，去 い 加 くて → よくて（绝不是 いくて）。"}, {"id": "d11_4", "stem_say": "", "ans_say": "このこうえんはきれいで、ひろいです。", "stem": "“这个公园又漂亮又宽敞。”正确的是？", "opts": ["この<ruby>公園<rt>こうえん</rt></ruby>はきれいで、<ruby>広<rt>ひろ</rt></ruby>いです。", "この<ruby>公園<rt>こうえん</rt></ruby>はきれいと、<ruby>広<rt>ひろ</rt></ruby>いです。", "この<ruby>公園<rt>こうえん</rt></ruby>はきれくて、<ruby>広<rt>ひろ</rt></ruby>いです。", "この<ruby>公園<rt>こうえん</rt></ruby>はきれいなで、<ruby>広<rt>ひろ</rt></ruby>いです。"], "ans": 0, "exp": "正解 A。「きれい」是伪装成 い 结尾的 な形容词，连接时直接加 で → きれいで。"}, {"id": "d11_5", "stem_say": "", "ans_say": "バスにのって、えきでおります。", "stem": "【必考助词】“坐上巴士，在车站下车。”助词与变形全对的是？", "opts": ["バスに<ruby>乗<rt>の</rt></ruby>て、<ruby>駅<rt>えき</rt></ruby>で<ruby>降<rt>お</rt></ruby>ります。", "バスに<ruby>乗<rt>の</rt></ruby>って、<ruby>駅<rt>えき</rt></ruby>で<ruby>降<rt>お</rt></ruby>ります。", "バスに<ruby>乗<rt>の</rt></ruby>って、<ruby>駅<rt>えき</rt></ruby>を<ruby>降<rt>お</rt></ruby>ります。", "バスを<ruby>乗<rt>の</rt></ruby>って、<ruby>駅<rt>えき</rt></ruby>で<ruby>降<rt>お</rt></ruby>ります。"], "ans": 1, "exp": "正解 B。上车「バスに<ruby>乗<rt>の</rt></ruby>ります」用 に（り组→<ruby>乗<rt>の</rt></ruby>って）；下车动作发生的地点「<ruby>駅<rt>えき</rt></ruby>で<ruby>降<rt>お</rt></ruby>ります」用 で（如果是“从巴士下来”才用 バスを<ruby>降<rt>お</rt></ruby>ります）。"}, {"id": "d11_6", "stem_say": "ともだちにあって、コーヒーをのみました。", "ans_say": "ともだちにあって、コーヒーをのんだ。", "stem": "【直通 L20】把「<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>って、コーヒーを<ruby>飲<rt>の</rt></ruby>みました。」改成普通形是？", "opts": ["<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>って、コーヒーを<ruby>飲<rt>の</rt></ruby>みます", "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>って、コーヒーを<ruby>飲<rt>の</rt></ruby>む", "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>った、コーヒーを<ruby>飲<rt>の</rt></ruby>んだ", "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>って、コーヒーを<ruby>飲<rt>の</rt></ruby>んだ"], "ans": 3, "exp": "正解 D。动作串联句前面「<ruby>会<rt>あ</rt></ruby>って」保持不变，只把最后一个动词「<ruby>飲<rt>の</rt></ruby>みました」改成过去普通形「<ruby>飲<rt>の</rt></ruby>んだ」。"}], "q2": [{"id": "d11_7", "stem_say": "すいます", "ans_say": "すわない", "stem": "【い→わ铁律】「<ruby>吸<rt>す</rt></ruby>います」的 ない形 是？", "opts": ["<ruby>吸<rt>す</rt></ruby>あない", "<ruby>吸<rt>す</rt></ruby>いない", "<ruby>吸<rt>す</rt></ruby>わない", "<ruby>吸<rt>す</rt></ruby>らない"], "ans": 2, "exp": "正解 C。Ⅰ类动词 ます 前是「い」时，变 ない形 必须变成「わ」＋ない → <ruby>吸<rt>す</rt></ruby>わない（绝不变 あ）。"}, {"id": "d11_8", "stem_say": "", "ans_say": "ここになまえをかかないでください。", "stem": "“请不要在这里写名字。”正确的日文是？", "opts": ["ここに<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>かなくてもいいです。", "ここに<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>きないでください。", "ここに<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>かないでください。", "ここに<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>かないてください。"], "ans": 2, "exp": "正解 C。<ruby>書<rt>か</rt></ruby>きます（き→か）→ <ruby>書<rt>か</rt></ruby>かない ＋ でください；中间是 で 不是 て。"}, {"id": "d11_9", "stem_say": "", "ans_say": "まいにちくすりをのまなければなりません。", "stem": "“每天必须吃药。”正确的日文是？", "opts": ["<ruby>毎日<rt>まいにち</rt></ruby><ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>まないければなりません。", "<ruby>毎日<rt>まいにち</rt></ruby><ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みなければなりません。", "<ruby>毎日<rt>まいにち</rt></ruby><ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>まなくてもいいです。", "<ruby>毎日<rt>まいにち</rt></ruby><ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>まなければなりません。"], "ans": 3, "exp": "正解 D。<ruby>飲<rt>の</rt></ruby>みます（み→ま）→ <ruby>飲<rt>の</rt></ruby>まない → 去 い 加 ければなりません。"}, {"id": "d11_10", "stem_say": "", "ans_say": "どようびははたらかなくてもいいです。", "stem": "“周六不必工作。”最准确的是？", "opts": ["<ruby>土曜日<rt>どようび</rt></ruby>は<ruby>働<rt>はたら</rt></ruby>きなくてもいいです。", "<ruby>土曜日<rt>どようび</rt></ruby>は<ruby>働<rt>はたら</rt></ruby>かなくてもいいです。", "<ruby>土曜日<rt>どようび</rt></ruby>は<ruby>働<rt>はたら</rt></ruby>いてはいけません。", "<ruby>土曜日<rt>どようび</rt></ruby>は<ruby>働<rt>はたら</rt></ruby>かなければなりません。"], "ans": 1, "exp": "正解 B。“不必做”用「Vない形(去い)＋くてもいいです」→ <ruby>働<rt>はたら</rt></ruby>かなくてもいいです；「てはいけません」是“禁止”。"}, {"id": "d11_11", "stem_say": "", "ans_say": "きんようびまでにしゅくだいをださなければなりません。", "stem": "“必须在星期五之前交作业。”「<ruby>金曜日<rt>きんようび</rt></ruby>（　）<ruby>宿題<rt>しゅくだい</rt></ruby>を<ruby>出<rt>だ</rt></ruby>さなければなりません。」括号填？", "opts": ["から", "までに", "で", "まで"], "ans": 1, "exp": "正解 B。动作的截止期限（在几点/星期几之前完成）固定用「までに」；一直持续到几点才用「まで」。"}, {"id": "d11_12", "stem_say": "えきへいかなければなりません。", "ans_say": "えきへいかなければならない。", "stem": "【直通 L20】把「<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>かなければなりません。」改成普通形是？", "opts": ["<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>かなければならない", "<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>かなければならなかった", "<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>かなければなる", "<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>かなければなりない"], "ans": 0, "exp": "正解 A。句尾「なります」是Ⅰ类动词，り 下到 ら ＋ない → ならない（绝不是 なりない）。"}], "q3": [{"id": "d11_13", "stem_say": "", "ans_say": "いま、ゆきがふっています。", "stem": "【昨日 L14 错题变式】“现在正在下雪。”助词与变形全对的是？", "opts": ["<ruby>今<rt>いま</rt></ruby>、<ruby>雪<rt>ゆき</rt></ruby>を<ruby>降<rt>ふ</rt></ruby>っています。", "<ruby>今<rt>いま</rt></ruby>、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りています。", "<ruby>今<rt>いま</rt></ruby>、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っています。", "<ruby>今<rt>いま</rt></ruby>、<ruby>雪<rt>ゆき</rt></ruby>は<ruby>降<rt>ふ</rt></ruby>っています。"], "ans": 2, "exp": "正解 C。下雪/下雨等自然现象主语固定用「が」；<ruby>降<rt>ふ</rt></ruby>ります（り组）→ <ruby>降<rt>ふ</rt></ruby>って＋います。"}, {"id": "d11_14", "stem_say": "としょかんでほんをよんでいます。", "ans_say": "としょかんでほんをよんでいる。", "stem": "【昨日 L14 错题变式】把「<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいます。」改成标准普通形是？", "opts": ["<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでるだ", "<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>む", "<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいる", "<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでだ"], "ans": 2, "exp": "正解 C。只把句尾「います（Ⅱ类）」还原成「いる」→ <ruby>読<rt>よ</rt></ruby>んでいる（严禁加 だ）。"}, {"id": "d11_15", "stem_say": "ふくろはいりますか。", "ans_say": "ううん、いらない。", "stem": "【记忆库高频】朋友问「<ruby>袋<rt>ふくろ</rt></ruby>は<ruby>要<rt>い</rt></ruby>りますか。」（要袋子吗？）普通体回答“不用，不需要”是？", "opts": ["ううん、<ruby>要<rt>い</rt></ruby>いない", "ううん、いない", "ううん、<ruby>要<rt>い</rt></ruby>らないだ", "ううん、<ruby>要<rt>い</rt></ruby>らない"], "ans": 3, "exp": "正解 D。「<ruby>要<rt>い</rt></ruby>ります（需要）」是 Ⅰ类假二类（り→ら），否定是「<ruby>要<rt>い</rt></ruby>らない」，区别于存在的「いる→いない」。"}, {"id": "d11_16", "stem_say": "きのうはひまじゃありませんでした。", "ans_say": "きのうはひまじゃなかった。", "stem": "【记忆库高频】把「<ruby>昨日<rt>きのう</rt></ruby>は<ruby>暇<rt>ひま</rt></ruby>じゃありませんでした。」改成普通形是？", "opts": ["<ruby>昨日<rt>きのう</rt></ruby>は<ruby>暇<rt>ひま</rt></ruby>じゃないだった", "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>暇<rt>ひま</rt></ruby>じゃなかっただ", "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>暇<rt>ひま</rt></ruby>じゃなかった", "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>暇<rt>ひま</rt></ruby>くなかった"], "ans": 2, "exp": "正解 C。<ruby>暇<rt>ひま</rt></ruby>（な形容词）过去否定「～じゃありませんでした」直接变「<ruby>暇<rt>ひま</rt></ruby>じゃなかった」。"}, {"id": "d11_17", "stem_say": "きのうはさむくありませんでした。", "ans_say": "きのうはさむくなかった。", "stem": "【记忆库高频】把「<ruby>昨日<rt>きのう</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>くありませんでした。」改成普通形是？", "opts": ["<ruby>昨日<rt>きのう</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>くなかった", "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>くないだった", "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>じゃなかった", "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>くなかっただ"], "ans": 0, "exp": "正解 A。～くありませんでした ＝ ～くなかったです，い形容词去 です 直接变「<ruby>寒<rt>さむ</rt></ruby>くなかった」（绝不加 だ）。"}, {"id": "d11_18", "stem_say": "きます", "ans_say": "くる、こない", "stem": "【记忆库高频】「<ruby>来<rt>き</rt></ruby>ます（きます）」的「原形 ／ ない形」正确假名组合是？", "opts": ["くる ／ こない", "くる ／ きない", "きる ／ きない", "こる ／ こない"], "ans": 0, "exp": "正解 A。Ⅲ类「<ruby>来<rt>く</rt></ruby>る」三变脸：原形 くる ／ ます・て・た形 き（きます・きて・きた）／ ない形 こ（こない）。"}]};
+
+  function defaultState(){
+    return {
+      tab: "s1",
+      hideFuri: false,
+      ttsRate: 1.0,
+      doneStages: { s1:false, s2:false, s3:false },
+      answers: {},
+      filters: {},
+      studyNotes: ""
+    };
+  }
+
+  let state;
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    state = raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+  }catch(e){ state = defaultState(); }
+  function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+
+  function pickBestJaVoice(){
+    if(!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const ja = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+    if(!ja.length) return null;
+    const bad = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+    const clean = ja.filter(v => !bad.test(v.name || ""));
+    const pool = clean.length ? clean : ja;
+    const rules = [/google\s*日本語/i, /microsoft.*(nanami|keita)|natural/i, /siri/i, /enhanced|premium|拡張|高品質/i, /kyoko/i, /otoya|hattori|o-ren/i];
+    for(const r of rules){ const hit = pool.find(v => r.test(v.name || "")); if(hit) return hit; }
+    return pool[0];
+  }
+  if("speechSynthesis" in window && "onvoiceschanged" in window.speechSynthesis){
+    window.speechSynthesis.onvoiceschanged = () => { pickBestJaVoice(); };
+  }
+  function speakJa(text){
+    if(!text || !("speechSynthesis" in window)) return;
+    const clean = text.replace(/<[^>]+>/g,"").replace(/～/g,"").trim();
+    if(!clean) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "ja-JP";
+    u.rate = state.ttsRate || 1.0;
+    const v = pickBestJaVoice();
+    if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-say]");
+    if(btn) speakJa(btn.dataset.say);
+  });
+
+  const furiBtn = document.getElementById("furiBtn");
+  const rateBtn = document.getElementById("rateBtn");
+  function applyControls(){
+    document.body.classList.toggle("hide-furi", !!state.hideFuri);
+    furiBtn.textContent = state.hideFuri ? "假名：关" : "假名：开";
+    rateBtn.textContent = (state.ttsRate || 1.0) < 0.95 ? "🔊 语速：0.8x" : "🔊 语速：1.0x";
+  }
+  furiBtn.addEventListener("click", ()=>{ state.hideFuri = !state.hideFuri; applyControls(); saveState(); });
+  rateBtn.addEventListener("click", ()=>{ state.ttsRate = (state.ttsRate || 1.0) < 0.95 ? 1.0 : 0.8; applyControls(); saveState(); });
+  applyControls();
+
+  function switchTab(t){
+    state.tab = t; saveState();
+    document.querySelectorAll(".tab").forEach(el=>el.classList.toggle("active", el.dataset.tab===t));
+    document.querySelectorAll(".panel").forEach(el=>el.classList.toggle("active", el.id==="panel-"+t));
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  document.getElementById("stageTabs").addEventListener("click", e=>{
+    const b = e.target.closest(".tab");
+    if(b) switchTab(b.dataset.tab);
+  });
+  switchTab(state.tab || "s1");
+
+  let timerSec = 40*60, timerRunning = false, timerId = null;
+  const timerDisplay = document.getElementById("timerDisplay");
+  const timerStageName = document.getElementById("timerStageName");
+  const timerToggle = document.getElementById("timerToggle");
+  function fmt(sec){ return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+  function setTimer(mins, label){
+    if(timerId){ clearInterval(timerId); timerId=null; }
+    timerRunning = false; timerSec = mins*60;
+    timerDisplay.textContent = fmt(timerSec);
+    if(label) timerStageName.textContent = label;
+    timerToggle.textContent = "开始";
+  }
+  timerToggle.addEventListener("click", ()=>{
+    if(timerRunning){ clearInterval(timerId); timerId=null; timerRunning=false; timerToggle.textContent="继续"; return; }
+    timerRunning = true; timerToggle.textContent = "暂停";
+    timerId = setInterval(()=>{
+      if(timerSec <= 0){ clearInterval(timerId); timerId=null; timerRunning=false; timerToggle.textContent="完成"; alert("本关专注时间到！休息一下或推进下一关。"); return; }
+      timerSec--; timerDisplay.textContent = fmt(timerSec);
+    }, 1000);
+  });
+  document.querySelectorAll(".tbtn[data-mins]").forEach(b=>b.addEventListener("click", ()=>setTimer(Number(b.dataset.mins), b.dataset.label)));
+  document.getElementById("timerReset").addEventListener("click", ()=>setTimer(40, "已重置 40:00"));
+
+  const ALL_QUIZZES = Object.values(QUIZZES).flat();
+  function renderQuiz(key){
+    const list = QUIZZES[key];
+    const box = document.getElementById("quiz-"+key);
+    const onlyWrong = !!state.filters[key];
+    const items = onlyWrong ? list.filter(q=>state.answers[q.id]!==undefined && state.answers[q.id]!==q.ans) : list;
+    if(!items.length){ box.innerHTML = `<div class="callout ok">🎉 本关没有错题！继续保持！</div>`; return; }
+    box.innerHTML = "";
+    items.forEach((q, idx)=>{
+      const chosen = state.answers[q.id];
+      const answered = chosen !== undefined;
+      const right = answered && chosen === q.ans;
+      const card = document.createElement("div");
+      card.className = "q-card" + (answered ? (right ? " is-right" : " is-wrong") : "");
+      const stemBtn = q.stem_say ? `<button class="btn-tts" type="button" data-say="${q.stem_say}">🔊 原句</button>` : "";
+      const ansBtn = `<button class="btn-tts" type="button" data-say="${q.ans_say}" style="margin-right:6px">🔊 听正解</button>`;
+      card.innerHTML = `
+        <div class="q-stem"><span>${idx+1}. ${q.stem}</span>${stemBtn}</div>
+        <div class="q-opts"></div>
+        <div class="q-exp ${answered?"show":""}">${ansBtn}<b>解析：</b>${q.exp}</div>
+      `;
+      const opts = card.querySelector(".q-opts");
+      q.opts.forEach((op, oi)=>{
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "q-opt";
+        if(answered){
+          if(oi===q.ans) b.classList.add("selected-ok");
+          else if(oi===chosen) b.classList.add("selected-bad");
+        }
+        b.innerHTML = String.fromCharCode(65+oi)+". "+op;
+        b.addEventListener("click", ()=>{
+          state.answers[q.id] = oi; saveState();
+          renderQuiz(key); updateSummary();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(card);
+    });
+  }
+
+  Object.keys(QUIZZES).forEach(key => {
+    renderQuiz(key);
+    const fb = document.getElementById("btnFilter-"+key);
+    const rb = document.getElementById("btnReset-"+key);
+    fb.addEventListener("click", ()=>{
+      state.filters[key] = !state.filters[key];
+      fb.classList.toggle("btn-warn", state.filters[key]);
+      fb.textContent = state.filters[key] ? "显示全部" : "只刷错题";
+      saveState(); renderQuiz(key);
+    });
+    rb.addEventListener("click", ()=>{
+      QUIZZES[key].forEach(q=>delete state.answers[q.id]);
+      state.filters[key] = false; fb.classList.remove("btn-warn"); fb.textContent = "只刷错题";
+      saveState(); renderQuiz(key); updateSummary();
+    });
+  });
+
+  const NEXT_MAP = { s1:"s2", s2:"s3", s3:"s3" };
+  document.querySelectorAll("[data-done-btn]").forEach(b=>{
+    const st = b.dataset.doneBtn;
+    b.addEventListener("click", ()=>{
+      state.doneStages[st] = true; saveState(); updateSummary();
+      if(NEXT_MAP[st] !== st) switchTab(NEXT_MAP[st]);
+    });
+  });
+
+  const studyNotes = document.getElementById("studyNotes");
+  studyNotes.value = state.studyNotes || "";
+  studyNotes.addEventListener("input", ()=>{ state.studyNotes = studyNotes.value; saveState(); updateSummary(); });
+
+  const STAGE_NAMES = {
+    s1: "第1关 L16收官",
+    s2: "第2关 L17ない形",
+    s3: "第3关 6题清坑"
+  };
+
+  function updateSummary(){
+    const doneKeys = Object.keys(STAGE_NAMES).filter(k => state.doneStages[k]);
+    const todoKeys = Object.keys(STAGE_NAMES).filter(k => !state.doneStages[k]);
+    document.getElementById("stagePill").textContent = `通关 ${doneKeys.length}/3 关`;
+    Object.keys(STAGE_NAMES).forEach(s=>{
+      const ok = !!state.doneStages[s];
+      document.getElementById("mark-"+s).textContent = ok ? "✓" : "○";
+      document.querySelector(`.tab[data-tab="${s}"]`).classList.toggle("done-tab", ok);
+    });
+
+    const answered = ALL_QUIZZES.filter(q=>state.answers[q.id]!==undefined);
+    const correct = answered.filter(q=>state.answers[q.id]===q.ans);
+    document.getElementById("quizPill").textContent = `刷题 ${answered.length}/${ALL_QUIZZES.length}（对 ${correct.length}）`;
+
+    const wrongIds = answered.filter(q=>state.answers[q.id]!==q.ans).map(q=>q.id);
+    const now = new Date();
+    const mm = String(now.getMonth()+1).padStart(2,"0");
+    const dd = String(now.getDate()).padStart(2,"0");
+
+    const report = [
+      `【${mm}/${dd} 日语打卡汇报（12/11 周五轻量推进课）】`,
+      `已完成关卡：${doneKeys.length ? doneKeys.map(k=>STAGE_NAMES[k]).join("、") : "暂未标记"}（刷题 ${answered.length}/${ALL_QUIZZES.length}，做对 ${correct.length} 题）`,
+      `未完成/明天继续：${todoKeys.length ? todoKeys.map(k=>STAGE_NAMES[k]).join("、") : "全部 3 关已通关！"}`,
+      `今日错题/卡壳点：${wrongIds.length ? "错题ID " + wrongIds.join(", ") : "刷题零错题"}`
+        + (state.studyNotes.trim() ? `｜备注：${state.studyNotes.trim()}` : "")
+    ].join("\n");
+    document.getElementById("reportPreview").textContent = report;
+  }
+  updateSummary();
+
+  document.getElementById("copyReportBtn").addEventListener("click", async ()=>{
+    const txt = document.getElementById("reportPreview").textContent;
+    try{
+      await navigator.clipboard.writeText(txt);
+      const b = document.getElementById("copyReportBtn");
+      b.textContent = "✓ 已复制，直接发给 Antigravity 即可";
+      setTimeout(()=>{ b.textContent = "📋 一键复制今日进度汇报"; }, 2400);
+    }catch(e){ alert("请长按下方黑框文字手动全选复制。"); }
+  });
+})();
+</script>
+</body>
+</html>
