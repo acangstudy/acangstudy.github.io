@@ -2,10 +2,24 @@
 window.STUDY_HUB_CONFIG = {
   siteTitle: "我的随身学习空间",
   siteSubtitle: "互动刷题 · 竖屏讲义 · 随时点开即学",
-  updatedAt: "2026-12-11"
+  updatedAt: "2026-12-13"
 };
 
 window.STUDY_COURSES = [
+  {
+    id: "day-1213",
+    code: "11",
+    category: "每日滚动日期页",
+    badge: "12/13 周日止拖延校准",
+    accent: "indigo",
+    title: "12/13 周日止拖延校准课 · L16 标星15词 ＋ L16–19 清坑 ＋ L20 收官",
+    desc: "反拖延 3 分钟开机税＋硬封顶 75 分钟：L16 标星 15 词反义配对点读 + L16–19 6 组错题精准清零 + L20 普通形收官 + 记忆库 Top 6 老坑与下周考情预热（独立盲审通过）。",
+    date: "2026-12-13",
+    tags: ["3分钟开机税", "L16标星15词", "L16-19清坑", "L20收官", "18道验收题"],
+    appUrl: "./courses/day-1213/",
+    appLabel: "进入 12/13 周日校准课",
+    pdfs: [{ label: "12/13 周日止拖延校准讲义（18题+答案）PDF", url: "./courses/day-1213/handout.pdf" }]
+  },
   {
     id: "day-1211",
     code: "10",
