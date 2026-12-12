@@ -7,6 +7,20 @@ window.STUDY_HUB_CONFIG = {
 
 window.STUDY_COURSES = [
   {
+    id: "kanji-u11-15",
+    code: "12",
+    category: "🔥 12/15 补考急救",
+    badge: "12/15 汉字补考 · 盲审重修",
+    accent: "amber",
+    title: "12/15 补考急救 · 漢字テスト U11～15（65词＋3套40分真题同款卷）",
+    desc: "专为 12/15（周二）汉字补考盲审重修：修复原归档「歩/売」字形解说错误、消除模擬C重复题与同音词歧义，升级高清日语朗读、65词闪卡、假名速刷与无裁切竖屏讲义 PDF。",
+    date: "2026-12-13",
+    tags: ["12/15补考", "漢字U11-15", "3套40分模拟卷", "65词闪卡", "已盲审"],
+    appUrl: "./courses/kanji-u11-15/",
+    appLabel: "进入 漢字 U11-15 补考冲刺",
+    pdfs: [{ label: "漢字 U11～15 补考急救讲义（模擬A+65词速查表）PDF", url: "./courses/kanji-u11-15/handout.pdf" }]
+  },
+  {
     id: "day-1213",
     code: "11",
     category: "每日滚动日期页",

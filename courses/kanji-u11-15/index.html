@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>12/15 补考急救 · 漢字テスト U11～15（65词＋3套40分真题同款卷）</title>
+<style>
+  @page { size: 112mm 198mm; margin: 5mm; }
+  :root {
+    --bg:#faf8f5; --card:#ffffff; --sec:#f3efe8; --border:#e3ddd2;
+    --fg:#1f2937; --muted:#5b6472; --primary:#1e3a5f; --primary-fg:#ffffff;
+    --err:#c93b2b; --ok:#246b4c;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Kaku Gothic ProN","Noto Sans SC",sans-serif; padding:0 10px 36px; line-height:1.45; }
+  .jp { font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif; }
+  .sticky-bar { position:sticky; top:0; z-index:40; background:rgba(250,248,245,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); margin:0 -10px 10px; padding:6px 10px; }
+  .sticky-in { max-width:860px; margin:0 auto; display:flex; align-items:center; gap:6px; overflow-x:auto; scrollbar-width:none; }
+  .sticky-in::-webkit-scrollbar { display:none; }
+  .home-back { flex-shrink:0; display:inline-flex; align-items:center; text-decoration:none; font-size:12px; font-weight:700; color:var(--primary); background:var(--card); border:1px solid var(--border); border-radius:999px; padding:5px 10px; }
+  .tab-btn { flex-shrink:0; padding:5px 10px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--fg); font-size:12px; font-weight:600; cursor:pointer; }
+  .tab-btn.active { background:var(--primary); color:var(--primary-fg); border-color:var(--primary); }
+  .wrap { max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .hero { background:var(--primary); color:#fff; border-radius:14px; padding:14px 16px; }
+  .hero h1 { font-size:17.5px; margin:3px 0; }
+  .hero p { font-size:12px; opacity:.92; }
+  .hero-top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:flex-start; }
+  .hero-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center; }
+  .stat { padding:4px 10px; border-radius:99px; font-size:12px; font-weight:700; background:rgba(255,255,255,.18); color:#fff; }
+  .stat.err { background:#fdf0ee; color:var(--err); }
+  .bar { height:6px; border-radius:99px; background:rgba(255,255,255,.22); margin-top:10px; overflow:hidden; }
+  .bar > div { height:100%; background:#7dd3fc; transition:width .3s; }
+  .pill-btn { flex-shrink:0; padding:6px 11px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--fg); font-size:12px; font-weight:600; cursor:pointer; }
+  .pill-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:14px; }
+  .twin { display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px; }
+  @media (min-width:720px) { .twin { grid-template-columns:1fr 1fr; } }
+  .col-box { border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .col-head { background:var(--sec); text-align:center; padding:7px; font-size:12px; font-weight:700; border-bottom:1px solid var(--border); }
+  .p-row { display:flex; align-items:center; gap:6px; padding:6px 8px; border-bottom:1px solid var(--border); font-size:12.5px; }
+  .p-row:last-child { border-bottom:none; }
+  .p-num { width:26px; color:var(--muted); font-family:monospace; flex-shrink:0; }
+  .p-q { min-width:84px; font-weight:700; font-size:13.5px; flex-shrink:0; }
+  .p-hint { font-size:11px; font-weight:400; color:var(--muted); margin-left:3px; }
+  .p-in { flex:1; min-width:0; padding:5px 7px; border:1px solid var(--border); border-radius:7px; font-size:13px; background:var(--bg); }
+  .p-ans { font-size:12px; font-weight:700; white-space:nowrap; }
+  .btn { padding:6px 12px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--fg); font-size:12.5px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+  .btn-p { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .btn-e { color:var(--err); border-color:#f3c4bd; background:#fdf0ee; }
+  .btn-tts { padding:3px 7px; border-radius:7px; border:1px solid var(--border); background:var(--sec); color:var(--fg); font-size:11.5px; cursor:pointer; flex-shrink:0; }
+  .hidden { display:none !important; }
+  .fc-box { min-height:240px; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer; user-select:none; }
+  .fb { margin-top:10px; padding:10px 12px; border:1px solid var(--border); border-radius:9px; font-size:13px; background:#fff; }
+  .m-card { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:9px 11px; margin-bottom:7px; }
+  .m-head { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .m-k { font-size:19px; font-weight:700; color:var(--primary); }
+  .m-r { font-size:14px; font-weight:700; }
+  .m-cn { font-size:12px; color:var(--muted); }
+  .m-tip { font-size:12px; color:var(--fg); margin-top:3px; }
+  .m-acts { display:flex; gap:6px; align-items:center; }
+  .report-preview { background:#111827; color:#f9fafb; padding:10px; border-radius:9px; font-size:12px; white-space:pre-wrap; word-break:break-word; margin-top:8px; }
+  .print-only { display:none; }
+  .print-paper-title { display:none; }
+  .print-table { width:100%; border-collapse:collapse; font-size:9px; margin-top:6px; table-layout:fixed; }
+  .print-table th, .print-table td { border:1px solid #d1d5db; padding:3px 4px; text-align:left; word-break:break-word; }
+  .print-table th { background:#f3efe8; }
+  @media print {
+    .sticky-bar, .hero-actions, .bar, .btn-tts, .report-card, #panel-cards, #panel-kana, #panel-mistakes, #paper-controls, #paper-footer, #screen-paper-tip, .p-in { display:none !important; }
+    body { background:#fff; padding:0; font-size:10px; }
+    .hero { background:#fff; color:#111827; border:1px solid #cbd5e1; padding:9px 10px; }
+    .hero p { color:#374151; }
+    .card { border:none; padding:4px 0; }
+    .twin { grid-template-columns:1fr !important; gap:8px; }
+    .col-box { overflow:visible; break-inside:auto; }
+    .p-row { padding:4px 6px; font-size:10.5px; break-inside:avoid; }
+    .p-num { width:22px; font-size:9.5px; }
+    .p-q { min-width:auto; font-size:11px; }
+    .p-ans { display:inline !important; margin-left:auto; color:#1e3a5f !important; font-size:10.5px; }
+    .print-paper-title { display:block !important; font-size:11px; font-weight:700; color:#1e3a5f; margin:4px 0; }
+    .print-only { display:block !important; page-break-before:always; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="sticky-bar" aria-label="模块导航">
+  <div class="sticky-in">
+    <a class="home-back" href="../../">← 首页</a>
+    <button onclick="switchTab('paper')" id="tab-paper" class="tab-btn active" type="button">1. 40分模拟卷</button>
+    <button onclick="switchTab('cards')" id="tab-cards" class="tab-btn" type="button">2. 65词闪卡</button>
+    <button onclick="switchTab('kana')" id="tab-kana" class="tab-btn" type="button">3. 假名速刷</button>
+    <button onclick="switchTab('mistakes')" id="tab-mistakes" class="tab-btn" type="button">4. 错题本</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div style="font-size:11.5px;opacity:.9;font-weight:700">🔥 12/15（周二）语校汉字补考急救 · Qクラス</div>
+        <h1><span class="jp" lang="ja">漢字テスト U11～15</span>（65词・40分双列冲刺）</h1>
+        <p>精准对齐《みんなの日本語 初級Ⅰ 漢字》Unit 11～15 高频 65 词（含 3 套 40 分零重叠模拟卷 + 高清日语朗读）</p>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <span id="stat-mastered" class="stat">已掌握 0/65</span>
+      <span id="stat-mistakes" class="stat err">错题 0</span>
+      <button type="button" id="rateBtn" class="btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)">🔊 语速：1.0x</button>
+      <a class="btn" href="./handout.pdf" target="_blank" rel="noopener" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)">📄 手机竖屏讲义 PDF</a>
+    </div>
+    <div class="bar"><div id="master-bar" style="width:0%"></div></div>
+  </header>
+
+  <section id="panel-paper" class="card">
+    <div id="paper-controls" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button onclick="loadPaper('A')" id="pb-A" class="pill-btn active" type="button">模擬A（基础40点）</button>
+        <button onclick="loadPaper('B')" id="pb-B" class="pill-btn" type="button">模擬B（高频陷阱40点）</button>
+        <button onclick="loadPaper('C')" id="pb-C" class="pill-btn" type="button">模擬C（终极验收40点）</button>
+        <button onclick="loadPaper('R')" id="pb-R" class="pill-btn" type="button">🎲 随机抽40题</button>
+      </div>
+      <span id="paper-score" style="font-weight:700;color:var(--primary);font-size:13px"></span>
+    </div>
+    <div id="screen-paper-tip" style="font-size:12px;color:var(--muted);background:var(--sec);padding:8px 10px;border-radius:8px;margin-top:8px">
+      💡 均以《大家的日语》U11～15 所学汉字与初级常见读法作答：左 20 题看汉字写平假名，右 20 题看平假名+中文义项写汉字（注意送假名与日文新字体！）。
+    </div>
+    <div class="print-paper-title">📝 模擬A（基础 40 题 · 含参考答案）｜均以 U11～15 所学汉字与初级主读音作答</div>
+    <div class="twin">
+      <div class="col-box">
+        <div class="col-head jp" lang="ja">よみかたをひらがなでかいてください（20点）</div>
+        <div id="paper-left"></div>
+      </div>
+      <div class="col-box">
+        <div class="col-head jp" lang="ja">かんじをかいてください（20点）</div>
+        <div id="paper-right"></div>
+      </div>
+    </div>
+    <div id="paper-footer" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+      <div style="display:flex;gap:6px">
+        <button onclick="toggleRevealPaper()" class="btn" type="button">显示/隐藏全部答案</button>
+        <button onclick="loadPaper(currentPaperKey)" class="btn" type="button">清空重做</button>
+      </div>
+      <button onclick="gradePaper()" class="btn btn-p" type="button">交卷批改（40分制）</button>
+    </div>
+  </section>
+
+  <section id="panel-cards" class="hidden">
+    <div class="card" style="margin-bottom:10px">
+      <div id="unit-filters" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;padding-top:8px;border-top:1px solid var(--border)">
+        <label><input type="checkbox" id="chk-unm" onchange="applyCardFilter()" /> 只看未掌握</label>
+        <span id="fc-counter" style="color:var(--muted)">0 / 0</span>
+      </div>
+    </div>
+    <div class="card fc-box" onclick="flipCard()">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+        <span id="fc-unit" style="background:var(--sec);padding:2px 8px;border-radius:6px;font-weight:700">Unit 11</span>
+        <button type="button" class="btn" onclick="event.stopPropagation(); speakCurrentCard();">🔊 朗读</button>
+      </div>
+      <div style="text-align:center;padding:22px 6px">
+        <div id="fc-kanji" class="jp" style="font-size:38px;font-weight:700;letter-spacing:2px" lang="ja"></div>
+        <div id="fc-hint" style="font-size:12px;color:var(--muted);margin-top:6px">点击翻转看平假名、中文与防丢分提醒</div>
+        <div id="fc-back" class="hidden" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)">
+          <div><span id="fc-kana" class="jp" style="font-size:24px;font-weight:700;color:var(--primary);margin-right:8px" lang="ja"></span><span id="fc-cn" style="font-size:15px;font-weight:600"></span></div>
+          <div id="fc-tip" style="margin-top:8px;text-align:left;background:var(--sec);padding:9px 11px;border-radius:9px;font-size:13px"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--border)" onclick="event.stopPropagation()">
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="prevCard()" type="button">← 上一张</button>
+          <button class="btn" onclick="nextCard()" type="button">下一张 →</button>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-e" onclick="markCardMistake()" type="button">记错题</button>
+          <button class="btn btn-p" id="fc-mbtn" onclick="toggleMasterCard()" type="button">已掌握 ✓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-kana" class="hidden card">
+    <div style="display:flex;justify-content:space-between;font-size:12.5px">
+      <strong style="color:var(--primary)">专治假名白丢分：促音・长音・浊音・送假名速刷</strong>
+      <span id="kd-streak" style="font-weight:700;color:var(--primary)">连胜 0</span>
+    </div>
+    <div style="background:var(--sec);border-radius:12px;padding:20px;text-align:center;margin:12px 0">
+      <div id="kd-meta" style="font-size:12px;color:var(--muted);margin-bottom:6px"></div>
+      <div id="kd-word" class="jp" style="font-size:38px;font-weight:700;letter-spacing:3px" lang="ja"></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <input id="kd-input" type="text" class="jp p-in" placeholder="精准输入平假名（写完默读一遍再回车！）" onkeydown="if(event.key==='Enter') checkKanaDrill()" />
+      <button class="btn btn-p" onclick="checkKanaDrill()" type="button">核对</button>
+    </div>
+    <div id="kd-fb" class="fb hidden"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:12px">
+      <button class="btn" onclick="speakText(curKd ? curKd.r : '')" type="button">🔊 听发音</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn" onclick="revealKanaDrill()" type="button">看答案</button>
+        <button class="btn btn-p" onclick="nextKanaDrill()" type="button">下一题 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-mistakes" class="hidden card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div><h2 style="font-size:16px">U11～15 错题清零本</h2><p style="font-size:12px;color:var(--muted)">12/15 补考进考场前只看这里！</p></div>
+      <button class="btn btn-e" onclick="clearMistakes()" type="button">清空全部</button>
+    </div>
+    <div id="mistake-list"></div>
+  </section>
+
+  <section class="card report-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <strong style="font-size:14px">🏁 补考刷题进度一键汇报</strong>
+      <button id="copyReportBtn" class="btn btn-p" type="button">📋 一键复制补考进度汇报</button>
+    </div>
+    <pre id="reportPreview" class="report-preview"></pre>
+  </section>
+
+  <section class="print-only">
+    <h2 style="font-size:12.5px;margin-bottom:6px">📌 漢字 U11～15 全部 65 词考前速查表（含避坑提示）</h2>
+    <table class="print-table">
+      <colgroup>
+        <col style="width:10%">
+        <col style="width:18%">
+        <col style="width:22%">
+        <col style="width:15%">
+        <col style="width:35%">
+      </colgroup>
+      <thead><tr><th>单元</th><th>汉字</th><th>平假名</th><th>中文</th><th>防丢分提示</th></tr></thead>
+      <tbody id="print-all-words"></tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+const U_WORDS = [
+  // Unit 11 (13)
+  {id:"u11-1", unit:"Unit 11", k:"送ります", r:"おくります", cn:"寄、送", tip:"汉字后写「ります」；清音 く。"},
+  {id:"u11-2", unit:"Unit 11", k:"切ります", r:"きります", cn:"切、剪", tip:"汉字后写「ります」。"},
+  {id:"u11-3", unit:"Unit 11", k:"切手", r:"きって", cn:"邮票", tip:"★促音 きって！左列右列都必考。"},
+  {id:"u11-4", unit:"Unit 11", k:"貸します", r:"かします", cn:"借出", tip:"「貸」代+貝，汉字后写「します」。"},
+  {id:"u11-5", unit:"Unit 11", k:"借ります", r:"かります", cn:"借入", tip:"亻+昔；别和 帰ります(かえります) 混！"},
+  {id:"u11-6", unit:"Unit 11", k:"旅行", r:"りょこう", cn:"旅行", tip:"★拗音 りょ + 长音 こう（别漏 う！）。"},
+  {id:"u11-7", unit:"Unit 11", k:"教えます", r:"おしえます", cn:"教、告诉", tip:"★汉字后写「えます」，别漏「え」！"},
+  {id:"u11-8", unit:"Unit 11", k:"教室", r:"きょうしつ", cn:"教室", tip:"拗长音 きょう。"},
+  {id:"u11-9", unit:"Unit 11", k:"習います", r:"ならいます", cn:"学习(技能)", tip:"「習」羽+白，汉字后写「います」。"},
+  {id:"u11-10", unit:"Unit 11", k:"勉強", r:"べんきょう", cn:"学习", tip:"★拗长音 きょう + 浊音 べ；日文「強」右上是「ム」不是「口」！"},
+  {id:"u11-11", unit:"Unit 11", k:"強い", r:"つよい", cn:"强的", tip:"日文「強」右上是「ム」不是「口」，送假名「い」。"},
+  {id:"u11-12", unit:"Unit 11", k:"花", r:"はな", cn:"花", tip:"送分题！"},
+  {id:"u11-13", unit:"Unit 11", k:"花見", r:"はなみ", cn:"赏花", tip:"花(はな)+見(み)。"},
+  // Unit 12 (13)
+  {id:"u12-1", unit:"Unit 12", k:"歩きます", r:"あるきます", cn:"步行、走", tip:"★日文「歩」下面是完整「少」（有右点，8画），绝不写成没右点的简体「步」！"},
+  {id:"u12-2", unit:"Unit 12", k:"待ちます", r:"まちます", cn:"等待", tip:"双人旁 彳+寺，汉字后写「ちます」。"},
+  {id:"u12-3", unit:"Unit 12", k:"立ちます", r:"たちます", cn:"站立", tip:"汉字后写「ちます」。"},
+  {id:"u12-4", unit:"Unit 12", k:"止まります", r:"とまります", cn:"停下", tip:"汉字后写「まります」；他动词 止めます(とめます)。"},
+  {id:"u12-5", unit:"Unit 12", k:"雨", r:"あめ", cn:"雨", tip:"送分题！"},
+  {id:"u12-6", unit:"Unit 12", k:"入ります", r:"はいります", cn:"进入", tip:"汉字后写「ります」；对比 入口(いりぐち)。"},
+  {id:"u12-7", unit:"Unit 12", k:"入口", r:"いりぐち", cn:"入口", tip:"★连浊（浊化）ぐち！"},
+  {id:"u12-8", unit:"Unit 12", k:"出ます", r:"でます", cn:"出去", tip:"汉字后直接接「ます」，无多余送假名；区分 出します(だします)。"},
+  {id:"u12-9", unit:"Unit 12", k:"出します", r:"だします", cn:"寄出、拿出", tip:"同字「出」读 だします！"},
+  {id:"u12-10", unit:"Unit 12", k:"出口", r:"でぐち", cn:"出口", tip:"★连浊（浊化）ぐち！"},
+  {id:"u12-11", unit:"Unit 12", k:"売ります", r:"うります", cn:"卖", tip:"★日文「売」是 上士+冖+下儿（两笔不相连，非「几」），绝不写简体「卖」！"},
+  {id:"u12-12", unit:"Unit 12", k:"使います", r:"つかいます", cn:"使用", tip:"亻+吏，汉字后写「います」。"},
+  {id:"u12-13", unit:"Unit 12", k:"作ります", r:"つくります", cn:"制作", tip:"亻+乍，汉字后写「ります」。"},
+  // Unit 13 (13)
+  {id:"u13-1", unit:"Unit 13", k:"明るい", r:"あかるい", cn:"明亮的", tip:"★送假名两个假名「るい」！"},
+  {id:"u13-2", unit:"Unit 13", k:"明日", r:"あした", cn:"明天", tip:"★熟字训，按初级常见读法 あした 作答！"},
+  {id:"u13-3", unit:"Unit 13", k:"暗い", r:"くらい", cn:"昏暗的", tip:"日+音，送假名「い」。"},
+  {id:"u13-4", unit:"Unit 13", k:"広い", r:"ひろい", cn:"宽广的", tip:"★日文「広」是 广+ム，不写简体「广」！"},
+  {id:"u13-5", unit:"Unit 13", k:"多い", r:"おおい", cn:"多的", tip:"★双 お 长音 おおい（不是 おうい）！"},
+  {id:"u13-6", unit:"Unit 13", k:"少ない", r:"すくない", cn:"少的", tip:"★送假名「ない」，别漏「な」！"},
+  {id:"u13-7", unit:"Unit 13", k:"少し", r:"すこし", cn:"一点儿", tip:"送假名「し」。"},
+  {id:"u13-8", unit:"Unit 13", k:"長い", r:"ながい", cn:"长的", tip:"日文「長」，送假名「い」。"},
+  {id:"u13-9", unit:"Unit 13", k:"短い", r:"みじかい", cn:"短的", tip:"矢+豆，浊音 じ。"},
+  {id:"u13-10", unit:"Unit 13", k:"悪い", r:"わるい", cn:"坏的", tip:"亜+心，送假名「い」。"},
+  {id:"u13-11", unit:"Unit 13", k:"重い", r:"おもい", cn:"重的", tip:"注意「も」别写成「ま」！"},
+  {id:"u13-12", unit:"Unit 13", k:"軽い", r:"かるい", cn:"轻的", tip:"★日文「軽」是 車+圣，不写简体「轻」！"},
+  {id:"u13-13", unit:"Unit 13", k:"早い", r:"はやい", cn:"早的", tip:"日+十，送假名「い」。"},
+  // Unit 14 (12)
+  {id:"u14-1", unit:"Unit 14", k:"便利", r:"べんり", cn:"方便", tip:"★浊音 べんり！"},
+  {id:"u14-2", unit:"Unit 14", k:"不便", r:"ふべん", cn:"不方便", tip:"ふべん。"},
+  {id:"u14-3", unit:"Unit 14", k:"元気", r:"げんき", cn:"健康、精神", tip:"★「気」里面是「メ」，浊音 げ！"},
+  {id:"u14-4", unit:"Unit 14", k:"天気", r:"てんき", cn:"天气", tip:"★「気」里面是「メ」！"},
+  {id:"u14-5", unit:"Unit 14", k:"電気", r:"でんき", cn:"电", tip:"浊音 で，日文「気」。"},
+  {id:"u14-6", unit:"Unit 14", k:"親切", r:"しんせつ", cn:"亲切", tip:"★U14親 + U11切 跨单元王牌词！"},
+  {id:"u14-7", unit:"Unit 14", k:"両親", r:"りょうしん", cn:"父母、双亲", tip:"拗长音 りょう；日文「両」一横+山（非简体「两」），「親」立+木+見。"},
+  {id:"u14-8", unit:"Unit 14", k:"有名", r:"ゆうめい", cn:"有名", tip:"★双长音 ゆうめい！"},
+  {id:"u14-9", unit:"Unit 14", k:"名前", r:"なまえ", cn:"名字", tip:"送分题！"},
+  {id:"u14-10", unit:"Unit 14", k:"地下鉄", r:"ちかてつ", cn:"地铁", tip:"★「鉄」金+失，不写简体「铁」！"},
+  {id:"u14-11", unit:"Unit 14", k:"仕事", r:"しごと", cn:"工作", tip:"★浊音 ごと！"},
+  {id:"u14-12", unit:"Unit 14", k:"食事", r:"しょくじ", cn:"吃饭、用餐", tip:"浊音 じ！"},
+  // Unit 15 (14)
+  {id:"u15-1", unit:"Unit 15", k:"東", r:"ひがし", cn:"东", tip:"★浊音 が；日文「東」！"},
+  {id:"u15-2", unit:"Unit 15", k:"東口", r:"ひがしぐち", cn:"东口", tip:"★连浊（浊化）ぐち！"},
+  {id:"u15-3", unit:"Unit 15", k:"西", r:"にし", cn:"西", tip:"西口(にしぐち)。"},
+  {id:"u15-4", unit:"Unit 15", k:"南", r:"みなみ", cn:"南", tip:"南口(みなみぐち)。"},
+  {id:"u15-5", unit:"Unit 15", k:"北", r:"きた", cn:"北", tip:"北口(きたぐち)。"},
+  {id:"u15-6", unit:"Unit 15", k:"東京", r:"とうきょう", cn:"东京", tip:"★双长音 とうきょう！"},
+  {id:"u15-7", unit:"Unit 15", k:"京都", r:"きょうと", cn:"京都", tip:"拗长音 きょう。"},
+  {id:"u15-8", unit:"Unit 15", k:"夜", r:"よる", cn:"夜晚", tip:"送分题！"},
+  {id:"u15-9", unit:"Unit 15", k:"料理", r:"りょうり", cn:"料理、做菜", tip:"★拗长音 りょうり！"},
+  {id:"u15-10", unit:"Unit 15", k:"口", r:"くち", cn:"嘴；口", tip:"送分题！"},
+  {id:"u15-11", unit:"Unit 15", k:"目", r:"め", cn:"眼睛", tip:"送分题！"},
+  {id:"u15-12", unit:"Unit 15", k:"足", r:"あし", cn:"脚、腿", tip:"送分题！"},
+  {id:"u15-13", unit:"Unit 15", k:"曜日", r:"ようび", cn:"星期", tip:"★长音 よう + 浊音 び！"},
+  {id:"u15-14", unit:"Unit 15", k:"日曜日", r:"にちようび", cn:"星期日", tip:"长音 よう + 浊音 び！"}
+];
+
+const PAPERS = {
+  A: {
+    left: ["u11-1","u11-3","u11-5","u11-6","u11-10","u12-1","u12-2","u12-7","u12-10","u12-11","u13-1","u13-4","u13-5","u13-6","u13-12","u14-1","u14-3","u14-10","u14-11","u15-6"],
+    right: ["u11-2","u11-4","u11-7","u11-9","u11-12","u12-3","u12-5","u12-6","u12-8","u12-12","u12-13","u13-2","u13-3","u13-7","u13-8","u13-11","u14-8","u14-9","u15-9","u15-8"]
+  },
+  B: {
+    left: ["u14-6","u11-8","u11-11","u11-13","u12-4","u12-9","u13-2","u13-9","u13-10","u13-13","u14-2","u14-7","u14-12","u15-2","u15-3","u15-4","u15-5","u15-9","u15-13","u15-14"],
+    right: ["u15-6","u12-1","u13-5","u11-3","u14-11","u12-11","u11-10","u13-12","u14-3","u11-6","u12-7","u13-1","u14-10","u11-5","u13-4","u12-10","u14-1","u11-1","u13-6","u12-2"]
+  },
+  C: {
+    left: ["u11-4","u11-7","u11-9","u12-3","u12-6","u12-8","u12-12","u12-13","u13-3","u13-7","u13-8","u13-11","u14-8","u14-4","u14-5","u15-7","u15-8","u15-10","u15-11","u15-12"],
+    right: ["u14-6","u11-11","u11-13","u12-4","u12-9","u13-9","u13-10","u13-13","u11-8","u14-2","u14-12","u15-1","u15-3","u15-4","u15-5","u14-7","u15-2","u15-14","u12-5","u15-13"]
+  }
+};
+
+const BY_ID = Object.fromEntries(U_WORDS.map(w => [w.id, w]));
+const LS_M = "q_u11_15_mastered_v2";
+const LS_E = "q_u11_15_mistakes_v2";
+const LS_R = "q_u11_15_rate_v2";
+let mastered = new Set(JSON.parse(localStorage.getItem(LS_M) || "[]"));
+let mistakes = new Set(JSON.parse(localStorage.getItem(LS_E) || "[]"));
+let ttsRate = Number(localStorage.getItem(LS_R) || "1.0");
+let lastScoreText = "暂未交卷";
+
+function escHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function pickBestJaVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  const ja = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+  if (!ja.length) return null;
+  const bad = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+  const clean = ja.filter(v => !bad.test(v.name || ""));
+  const pool = clean.length ? clean : ja;
+  const rules = [/google\s*日本語/i, /microsoft.*(nanami|keita)|natural/i, /siri/i, /enhanced|premium|拡張|高品質/i, /kyoko/i, /otoya|hattori|o-ren/i];
+  for (const r of rules) { const hit = pool.find(v => r.test(v.name || "")); if (hit) return hit; }
+  return pool[0];
+}
+if ("speechSynthesis" in window && "onvoiceschanged" in window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = () => { pickBestJaVoice(); };
+}
+function speakText(text) {
+  if (!text || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ja-JP";
+  u.rate = ttsRate || 1.0;
+  const v = pickBestJaVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function applyRateBtn() {
+  document.getElementById("rateBtn").textContent = ttsRate < 0.95 ? "🔊 语速：0.8x" : "🔊 语速：1.0x";
+}
+document.getElementById("rateBtn").addEventListener("click", () => {
+  ttsRate = ttsRate < 0.95 ? 1.0 : 0.8;
+  localStorage.setItem(LS_R, String(ttsRate));
+  applyRateBtn();
+});
+applyRateBtn();
+
+function saveState() {
+  localStorage.setItem(LS_M, JSON.stringify([...mastered]));
+  localStorage.setItem(LS_E, JSON.stringify([...mistakes]));
+  updateStats();
+}
+function updateStats() {
+  document.getElementById("stat-mastered").textContent = `已掌握 ${mastered.size}/${U_WORDS.length}`;
+  document.getElementById("stat-mistakes").textContent = `错题 ${mistakes.size}`;
+  document.getElementById("master-bar").style.width = `${Math.round(mastered.size / U_WORDS.length * 100)}%`;
+  const wrongList = U_WORDS.filter(w => mistakes.has(w.id)).map(w => `${w.k}(${w.r})`);
+  const now = new Date();
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  document.getElementById("reportPreview").textContent = [
+    `【${mm}/${dd} 漢字 U11～15 补考刷题汇报】`,
+    `当前进度：已掌握 ${mastered.size}/${U_WORDS.length} 词｜最近交卷：${lastScoreText}`,
+    `错题本（${wrongList.length} 词）：${wrongList.length ? wrongList.join("、") : "零错题，准备过关！"}`
+  ].join("\n");
+}
+
+function switchTab(t) {
+  ["paper","cards","kana","mistakes"].forEach(n => {
+    document.getElementById("panel-"+n).classList.toggle("hidden", n!==t);
+    document.getElementById("tab-"+n).classList.toggle("active", n===t);
+  });
+  if (t === "mistakes") renderMistakes();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// TAB 1: SCHOOL 40-PT PAPER
+let currentPaperKey = "A";
+let curLeft = [], curRight = [];
+let paperRevealed = false;
+
+function loadPaper(key) {
+  currentPaperKey = key;
+  paperRevealed = false;
+  ["A","B","C","R"].forEach(k => document.getElementById("pb-"+k).classList.toggle("active", k===key));
+  if (key === "R") {
+    const shuf = [...U_WORDS].sort(() => Math.random() - 0.5);
+    curLeft = shuf.slice(0, 20);
+    curRight = shuf.slice(20, 40);
+  } else {
+    curLeft = PAPERS[key].left.map(id => BY_ID[id]);
+    curRight = PAPERS[key].right.map(id => BY_ID[id]);
+  }
+  document.getElementById("paper-score").textContent = "";
+  renderPaper();
+}
+
+function renderPaper() {
+  document.getElementById("paper-left").innerHTML = curLeft.map((w, i) => `
+    <div class="p-row">
+      <span class="p-num">(${i+1})</span>
+      <span class="jp p-q" lang="ja">${w.k}</span>
+      <button type="button" class="btn-tts" onclick="speakText('${w.r}')">🔊</button>
+      <input id="pl-${i}" type="text" placeholder="平假名" class="jp p-in" />
+      <span id="pl-ans-${i}" class="hidden jp p-ans" lang="ja">${w.r}</span>
+    </div>
+  `).join("");
+  document.getElementById("paper-right").innerHTML = curRight.map((w, i) => `
+    <div class="p-row">
+      <span class="p-num">(${i+1})</span>
+      <span class="p-q"><span class="jp" lang="ja">${w.r}</span><span class="p-hint">(${w.cn})</span></span>
+      <button type="button" class="btn-tts" onclick="speakText('${w.r}')">🔊</button>
+      <input id="pr-${i}" type="text" placeholder="汉字+送假名" class="jp p-in" />
+      <span id="pr-ans-${i}" class="hidden jp p-ans" lang="ja">${w.k}</span>
+    </div>
+  `).join("");
+}
+
+function toggleRevealPaper() {
+  paperRevealed = !paperRevealed;
+  curLeft.forEach((w, i) => {
+    const el = document.getElementById("pl-ans-"+i);
+    el.classList.toggle("hidden", !paperRevealed);
+    el.style.color = "var(--primary)";
+    el.textContent = w.r;
+  });
+  curRight.forEach((w, i) => {
+    const el = document.getElementById("pr-ans-"+i);
+    el.classList.toggle("hidden", !paperRevealed);
+    el.style.color = "var(--primary)";
+    el.textContent = w.k;
+  });
+}
+
+function gradePaper() {
+  let score = 0;
+  curLeft.forEach((w, i) => {
+    const v = document.getElementById("pl-"+i).value.trim().replace(/\s+/g,"");
+    const el = document.getElementById("pl-ans-"+i);
+    el.classList.remove("hidden");
+    if (v === w.r) {
+      score++;
+      el.style.color = "var(--ok)";
+      el.textContent = "✓";
+      mastered.add(w.id); mistakes.delete(w.id);
+    } else {
+      el.style.color = "var(--err)";
+      el.textContent = "✗ " + w.r;
+      mistakes.add(w.id);
+    }
+  });
+  curRight.forEach((w, i) => {
+    const v = document.getElementById("pr-"+i).value.trim().replace(/\s+/g,"");
+    const el = document.getElementById("pr-ans-"+i);
+    el.classList.remove("hidden");
+    if (v === w.k) {
+      score++;
+      el.style.color = "var(--ok)";
+      el.textContent = "✓";
+      mastered.add(w.id); mistakes.delete(w.id);
+    } else {
+      el.style.color = "var(--err)";
+      el.textContent = "✗ " + w.k;
+      mistakes.add(w.id);
+    }
+  });
+  lastScoreText = `模擬${currentPaperKey} ${score}/40 点`;
+  saveState();
+  const msg = score >= 32 ? "🎉 补考稳过！" : score >= 24 ? "💪 进步很大，把红字错题抄 5 遍！" : "🔥 错题已自动入库，先去刷闪卡再战！";
+  document.getElementById("paper-score").textContent = `${score} / 40 点 · ${msg}`;
+}
+
+// TAB 2: FLASHCARDS
+const UNIT_LIST = ["全部","Unit 11","Unit 12","Unit 13","Unit 14","Unit 15"];
+let activeUnit = "全部", fCards = [], fIdx = 0, fFlipped = false;
+
+function initUnitFilters() {
+  document.getElementById("unit-filters").innerHTML = UNIT_LIST.map(u =>
+    `<button onclick="setUnit('${u}')" class="pill-btn ${u===activeUnit?'active':''}" type="button">${u}</button>`
+  ).join("");
+}
+function setUnit(u) { activeUnit = u; initUnitFilters(); applyCardFilter(); }
+function applyCardFilter() {
+  const onlyUnm = document.getElementById("chk-unm").checked;
+  fCards = U_WORDS.filter(w => (activeUnit==="全部" || w.unit===activeUnit) && (!onlyUnm || !mastered.has(w.id)));
+  fIdx = 0; renderCard();
+}
+function renderCard() {
+  if (!fCards.length) {
+    document.getElementById("fc-counter").textContent = "0 / 0";
+    document.getElementById("fc-kanji").textContent = "全部掌握 🎉";
+    document.getElementById("fc-back").classList.add("hidden");
+    document.getElementById("fc-hint").classList.add("hidden");
+    return;
+  }
+  const w = fCards[fIdx]; fFlipped = false;
+  document.getElementById("fc-counter").textContent = `${fIdx+1} / ${fCards.length}`;
+  document.getElementById("fc-unit").textContent = w.unit;
+  document.getElementById("fc-kanji").textContent = w.k;
+  document.getElementById("fc-kana").textContent = w.r;
+  document.getElementById("fc-cn").textContent = w.cn;
+  document.getElementById("fc-tip").textContent = "💡 " + w.tip;
+  document.getElementById("fc-back").classList.add("hidden");
+  document.getElementById("fc-hint").classList.remove("hidden");
+  document.getElementById("fc-mbtn").textContent = mastered.has(w.id) ? "已掌握（取消）" : "已掌握 ✓";
+}
+function flipCard() {
+  if (!fCards.length) return;
+  fFlipped = !fFlipped;
+  document.getElementById("fc-back").classList.toggle("hidden", !fFlipped);
+  document.getElementById("fc-hint").classList.toggle("hidden", fFlipped);
+}
+function prevCard() { if (!fCards.length) return; fIdx = (fIdx - 1 + fCards.length) % fCards.length; renderCard(); }
+function nextCard() { if (!fCards.length) return; fIdx = (fIdx + 1) % fCards.length; renderCard(); }
+function toggleMasterCard() {
+  if (!fCards.length) return;
+  const id = fCards[fIdx].id;
+  if (mastered.has(id)) mastered.delete(id);
+  else { mastered.add(id); mistakes.delete(id); }
+  saveState();
+  if (document.getElementById("chk-unm").checked) applyCardFilter(); else nextCard();
+}
+function markCardMistake() {
+  if (!fCards.length) return;
+  mistakes.add(fCards[fIdx].id); mastered.delete(fCards[fIdx].id); saveState(); nextCard();
+}
+function speakCurrentCard() { if (fCards.length) speakText(fCards[fIdx].r); }
+
+// TAB 3: KANA SPEED DRILL
+let kdPool = [], curKd = null, kdStreak = 0;
+function nextKanaDrill() {
+  if (!kdPool.length) kdPool = [...U_WORDS].sort(() => Math.random() - 0.5);
+  curKd = kdPool.pop();
+  document.getElementById("kd-meta").textContent = `${curKd.unit} · 中文：${curKd.cn}`;
+  document.getElementById("kd-word").textContent = curKd.k;
+  const inp = document.getElementById("kd-input");
+  inp.value = "";
+  document.getElementById("kd-fb").classList.add("hidden");
+}
+function checkKanaDrill() {
+  if (!curKd) return;
+  const v = document.getElementById("kd-input").value.trim().replace(/\s+/g,"");
+  const fb = document.getElementById("kd-fb");
+  fb.classList.remove("hidden");
+  if (v === curKd.r) {
+    kdStreak++;
+    document.getElementById("kd-streak").textContent = `连胜 ${kdStreak}${kdStreak>=3?' 🔥':''}`;
+    fb.style.borderColor = "var(--ok)";
+    fb.innerHTML = `<b style="color:var(--ok)">✓ 完全正确！</b> <span class="jp" lang="ja">${curKd.k}（${curKd.r}）</span> · ${curKd.tip}`;
+    mastered.add(curKd.id); mistakes.delete(curKd.id); saveState();
+  } else {
+    kdStreak = 0;
+    document.getElementById("kd-streak").textContent = "连胜 0";
+    fb.style.borderColor = "var(--err)";
+    fb.innerHTML = `<b style="color:var(--err)">✗ 正确：<span class="jp" lang="ja">${curKd.r}</span></b>（你写了：${escHtml(v)||"空"}）<br>${curKd.tip}（已自动入错题本）`;
+    mistakes.add(curKd.id); saveState();
+  }
+}
+function revealKanaDrill() {
+  if (!curKd) return;
+  const fb = document.getElementById("kd-fb");
+  fb.classList.remove("hidden");
+  fb.style.borderColor = "var(--border)";
+  fb.innerHTML = `答案：<b class="jp" style="color:var(--primary)" lang="ja">${curKd.r}</b>（${curKd.cn}）· ${curKd.tip}`;
+}
+
+// TAB 4: MISTAKES
+function renderMistakes() {
+  const box = document.getElementById("mistake-list");
+  if (!mistakes.size) {
+    box.innerHTML = `<div style="text-align:center;padding:24px 8px;font-size:12.5px;color:var(--muted)">目前没有错题 🎉 先去刷一套 40 分双列考卷测测吧！</div>`;
+    return;
+  }
+  box.innerHTML = U_WORDS.filter(w => mistakes.has(w.id)).map(w => `
+    <div class="m-card">
+      <div>
+        <div class="m-head">
+          <span class="jp m-k" lang="ja">${w.k}</span>
+          <span class="jp m-r" lang="ja">${w.r}</span>
+          <span class="m-cn">${w.cn}（${w.unit}）</span>
+        </div>
+        <div class="m-tip">${w.tip}</div>
+      </div>
+      <div class="m-acts">
+        <button onclick="speakText('${w.r}')" class="btn" type="button">🔊</button>
+        <button onclick="resolveM('${w.id}')" class="btn btn-p" type="button">已攻克 ✓</button>
+      </div>
+    </div>
+  `).join("");
+}
+function resolveM(id) { mistakes.delete(id); mastered.add(id); saveState(); renderMistakes(); }
+function clearMistakes() { mistakes.clear(); saveState(); renderMistakes(); }
+
+document.getElementById("copyReportBtn").addEventListener("click", async () => {
+  const txt = document.getElementById("reportPreview").textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    const b = document.getElementById("copyReportBtn");
+    b.textContent = "✓ 已复制，直接发给 Antigravity";
+    setTimeout(() => { b.textContent = "📋 一键复制补考进度汇报"; }, 2200);
+  } catch (e) { alert("请长按黑框手动复制。"); }
+});
+
+// Fill print table
+document.getElementById("print-all-words").innerHTML = U_WORDS.map(w =>
+  `<tr><td>${w.unit.replace("Unit ","U")}</td><td class="jp" lang="ja"><b>${w.k}</b></td><td class="jp" lang="ja">${w.r}</td><td>${w.cn}</td><td>${w.tip}</td></tr>`
+).join("");
+
+// Init
+loadPaper("A");
+initUnitFilters();
+applyCardFilter();
+nextKanaDrill();
+updateStats();
+</script>
+</body>
+</html>
