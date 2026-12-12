@@ -1,0 +1,472 @@
+{
+  "updated_at": "2026-12-12T23:27:32+09:00",
+  "timezone": "Asia/Tokyo",
+  "slots": {
+    "morning": "07:45",
+    "afternoon": "14:40",
+    "rescue": "18:30",
+    "evening": "21:30"
+  },
+  "schedule": {
+    "2026-12-03": {
+      "label": "12/03 (木) · 今晚 L17-19 大考救急",
+      "morning": {
+        "title": "☀️ 12/03 早安｜今天稳住课堂",
+        "body": "上午语校认真听课，重点听 L19 た形与 くなります/になります，晚上回家立刻按考前救急 3 步走！",
+        "url": "https://acangstudy.github.io/courses/minna-l14-19/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 自动锁娱乐App+切黑白屏，15:00 拎包出门！\n① 15:20 标日L14原形6步法25m\n② 16:00 语校作业20m\n③ 16:30 死磕L17-19大考触发词",
+        "url": "https://acangstudy.github.io/courses/minna-l14-19/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/minna-l14-19/"
+      },
+      "evening": {
+        "title": "🚨 今晚 L17-19 大考救急 3 步走",
+        "body": "别回头看圆圆视频！今晚只做这 3 步（23:00前睡觉）：\n① 20:00 原形6步法(25m)：吃透3秒判一二三类动词+8大伪装者\n② 20:30 L17-19触发词(70m)：L17ない形(い→わ+ない/あります→ない)、L18辞书形、L19た形(=て形改た/だ)+たり+なります\n③ 21:50 刷题清零(60m)：点开链接刷完L17-19全部20道模拟题",
+        "url": "https://acangstudy.github.io/courses/q-class-dec/"
+      }
+    },
+    "2026-12-04": {
+      "label": "12/04 (金) · 考L17-19大考 + 跨过L14死结",
+      "morning": {
+        "title": "📝 07:45 早读｜今天考 L17-19 单元大考",
+        "body": "进考场前15m只扫《01号手册》触发词秒杀表：\n• ない形触发：ないで/なければ/なくてもいい\n• 辞书形触发：ことができます/趣味は～こと/まえに\n• た形触发：ことがあります/たり～たり/なります",
+        "url": "https://acangstudy.github.io/courses/minna-l14-19/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜点开进 12/04 专属 3 小时闯关包",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 准时出门！点开本通知直接进入今日4关：\n① 15:20 L14て形破冰(12题)+圆圆L15(8题)\n② 16:20 语校作业(10秒拍完塞包底)\n③ 16:45 助词十大金刚+片假名(20题)\n④ 17:35 L19全部22词三轮默写通关",
+        "url": "https://acangstudy.github.io/courses/day-1204/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/day-1204/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜报进度微调明天",
+        "body": "今天考试+图书馆3小时辛苦了！花2分钟找 Antigravity 报一下今天进度（标日L15看完没、L19单词背了多少）。\n明天预告(周六)：圆圆L16 + 补漏②(数字/形容词变形) + 复习L19&开启L20单词。",
+        "url": "https://acangstudy.github.io/courses/q-class-dec/"
+      }
+    },
+    "2026-12-05": {
+      "label": "12/05 (土) · 周末强补L1-16 + L19/20单词",
+      "morning": {
+        "title": "☀️ 07:45 周末早读｜15分钟热身",
+        "body": "今天没有语校，早上花15m在闪卡里快速过一遍昨天背的 L19 22个单词，错词标星。",
+        "url": "https://acangstudy.github.io/courses/q-class-dec/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！\n① 15:20 视频课(55m)：看圆圆标日 L16（形容词中顿与连词）\n② 16:20 复盘(20m)：清零周五语校作业错题\n③ 16:45 补漏②(60m)：《01号手册》数字/日期/星期/量词 + い/な形容词全变形\n④ 17:50 背单词(45m)：复习L19(22词) + 开启L20前半10词",
+        "url": "https://acangstudy.github.io/courses/q-class-dec/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/q-class-dec/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜报进度微调明天",
+        "body": "花2分钟找 Antigravity 报一下今天进度！\n明天预告(周日)：圆圆L17 + 攻克L20普通形四态总表 + 背完L20 21词。",
+        "url": "https://acangstudy.github.io/courses/q-class-dec/"
+      }
+    },
+    "2026-12-06": {
+      "label": "12/06 (日) · 攻克L20普通形 + L20单词",
+      "morning": {
+        "title": "☀️ 07:45 周末早读｜普通形预热",
+        "body": "早上花15m打开《03号手册》扫一眼 L20 普通形四态（现在肯定/否定/过去/过去否定）轮廓。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜点开进 12/06 周日 3 小时闯关包",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！点开直接开刷：\n① 30m 昨日9错题回炉(12题)\n② 60m 《大家的日语》博主视频 + L20普通形四态(18题)\n③ 45m L19全部22词(备战12/9)\n④ 45m L20全部21词+收工打卡",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜报进度微调明天",
+        "body": "花2分钟找 Antigravity 报一下《大家的日语》博主视频与 L19/L20 43词掌握情况！\n明天预告(周一)：L19.20 43词遮中文终极默写 + 语校作业 + L20敬体改普通形实操。",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      }
+    },
+    "2026-12-07": {
+      "label": "12/07 (月) · 高尾山休假日｜通勤碎片+保底43词",
+      "morning": {
+        "title": "⛰️ 07:45 高尾山出发｜电车上刷 L19/L20 闪卡",
+        "body": "今天学校放假好好玩！去高尾山电车上戴耳机点开 day-1206：\n① 15m 刷第1关9错题(12题)\n② 25m 点读+双面闪卡过一遍 L19(22词) & L20(21词)，不熟的点★",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      },
+      "afternoon": {
+        "title": "🚇 14:40 返程/健身前后｜保底 L20 普通形18题",
+        "body": "今天不强求去图书馆！16-17点回来健身前后，只需保底完成 1 件事：\n• 打开 day-1206 第2关，做完 L20 普通形四态 18 题（约20分钟），保住不断链！",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      },
+      "evening": {
+        "title": "🌙 21:30 睡前收尾｜后天考 L19.20 单词",
+        "body": "明天周二回语校，后天(12/9)考 L19.20 单词！睡前花10m在 day-1206 只看标★难词，点底部复制进度发给 Antigravity 安排周二冲刺。",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      }
+    },
+    "2026-12-08": {
+      "label": "12/08 (火) · 零视频重制课 + 明考L19.20单词",
+      "morning": {
+        "title": "☀️ 07:45 早读｜明考 L19.20 单词",
+        "body": "花15m打开重制课第4关：L19.20 全43词点读+遮中文默写，重点盯 要ります/調べます/修理します/僕/君/いろいろ。",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！不用看视频，只做这一个页面：\n① 第1关 五十音电梯：原形↔ます形+分类(35m)\n② 第2关 动词四态4把钥匙(45m)\n③ 第3关 形容词/名词四态+L20口语(40m)\n④ 第4关 L19.20 43词默写过筛(45m)\n⑤ 第5关 错题清零(15m)，最后点「一键复制进度汇报」",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜睡前再扫一遍错词",
+        "body": "明天上午考 L19.20 单词！睡前5m过一遍第4关标星错词，然后把进度汇报发给 Antigravity，早点睡。",
+        "url": "https://acangstudy.github.io/courses/day-1206/"
+      }
+    },
+    "2026-12-09": {
+      "label": "12/09 (水) · 考L19.20单词 + 形容词四态捡回 + て形 + L21入门",
+      "morning": {
+        "title": "📝 07:45 考前救命｜15分钟只听读 L19.20 词",
+        "body": "别硬默写！点开 day-1209 第1关：①5m L19点读跟念 ②7m L20闪卡中→日标★ ③3m 复念标★词，直接进考场！",
+        "url": "https://acangstudy.github.io/courses/day-1209/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜点开进 day-1209 下午 4 关",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！只做 day-1209：\n① 第2关 形容词/名词四态捡回(50m，12题)\n② 第3关 て形6大用途地图(25m，6题)\n③ 第4关 L21 普通形＋と思います(35m，8题)\n④ 第5关 8道高频错题回炉(15m)+一键复制汇报",
+        "url": "https://acangstudy.github.io/courses/day-1209/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/day-1209/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜报单词考手感与 day-1209 进度",
+        "body": "花2分钟点开 day-1209 底部「一键复制今日进度汇报」发给 Antigravity，顺便说说今天单词考和形容词四态体感！",
+        "url": "https://acangstudy.github.io/courses/day-1209/"
+      }
+    },
+    "2026-12-10": {
+      "label": "12/10 (木) · 上午图书馆自习｜白板13句型普通形深度通关",
+      "morning": {
+        "title": "📚 07:45 图书馆自习日｜上午先攻白板 13 句型普通形",
+        "body": "今天上午直接去图书馆赶进度！推荐先从首页「大家的日语 L14-20 精讲」按 L14→L20 逐课精读（7课全套），再进 day-1210 刷白板 13 句型综合验收！",
+        "url": "https://acangstudy.github.io/courses/day-1210/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:40 下午查漏收尾｜补完剩余关卡 + 复盘错题",
+        "body": "上午如果读完 L14–L20 还有剩余精力或错题，下午花30-45m在 day-1210 点「只刷错题」全部清绿，顺手把语校L20作业收尾，轻松去健身！",
+        "url": "https://acangstudy.github.io/courses/day-1210/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/day-1210/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜报今天图书馆自习成果",
+        "body": "花2分钟点开 day-1210 底部「一键复制今日进度汇报」发给 Antigravity，看看白板 13 句型和形容词四态是不是彻底通了！",
+        "url": "https://acangstudy.github.io/courses/day-1210/"
+      }
+    },
+    "2026-12-11": {
+      "label": "12/11 (金) · 轻量推进：L16收官 + L17ない形 + 6题清坑",
+      "morning": {
+        "title": "☀️ 07:45 早读｜10分钟先收掉昨天 2 道错题",
+        "body": "昨天L15拿了满分太稳了！出门前只花10m点开 day-1211 第3关，刷完6道清坑题（雨が降っています用が、見ている），轻松进教室！",
+        "url": "https://acangstudy.github.io/courses/day-1211/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:40 轻量推进｜1.5小时通关，保底45分钟就赢",
+        "body": "不堆雪球！今天只推 2 步：\n① 保底必做(40m)：去 L16 精讲收官2-5关 + 刷 day-1211 第1关6题\n② 进阶冲刺(50m)：看 L17 ない形精讲 + 刷第2关6题（精力不够可顺延周六）\n做完L16+6道错题就算今天胜利！",
+        "url": "https://acangstudy.github.io/courses/day-1211/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/day-1211/"
+      },
+      "evening": {
+        "title": "🌙 21:30 收工报进度｜不内耗，点一下复制交差",
+        "body": "不管今天做完1关还是3关都是推进！点 day-1211 底部「一键复制今日进度汇报」发给 Antigravity，周末我们慢慢吃掉 L18-L20。",
+        "url": "https://acangstudy.github.io/courses/day-1211/"
+      }
+    },
+    "2026-12-12": {
+      "label": "12/12 (土) · 周末冲刺 L20-22 刷题 + 汉字",
+      "morning": {
+        "title": "☀️ 07:45 周末早读｜穿戴 5 动词快速自测",
+        "body": "早上花15m自测：上衣(着ます)、裤鞋(はきます)、帽子(かぶります)、眼镜(かけます)、领带手表(します)。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！\n① 15:20 视频课(80m)：周末冲刺连看圆圆标日 L23 + L24（双线正式合龙！）\n② 16:45 模拟刷题(50m)：在《03号手册》或互动题库刷完 L20-22 全部20道选择题\n③ 17:40 单词+汉字(50m)：闪卡刷L21.22(42词)+预热《02号手册》汉字L16-20前24字",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜报进度微调明天",
+        "body": "花2分钟找 Antigravity 报模拟题错了几道！\n明天预告(周日)：圆圆L25（彻底追平语校L22！）+ 重刷L20-22错题 + 挑定2篇作文范文 + 汉字后24字。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      }
+    },
+    "2026-12-13": {
+      "label": "12/13 (日) · 反拖延校准：15标星词 + L16-19清坑 + L20收官",
+      "morning": {
+        "title": "☀️ 07:45 3分钟开机税｜先点读5组标星配对词",
+        "body": "昨天一口气打通L16-19（L17对11/12！）太猛了！今天启动反拖延铁律：不求长学，只花3分钟点开 day-1213 第1关听完5组反义配对词+做3题，做完就赢！",
+        "url": "https://acangstudy.github.io/courses/day-1213/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:40 防后悔保底线｜硬封顶75m，保底40m就赢",
+        "body": "不去图书馆也能在家赢！今天严禁爆肝，只做 2 步：\n① 保底必做(40m)：day-1213 第1关(标星15词+6题) + 第3关(6题老坑)\n② 进阶收官(35m)：第2关(6题) + 去 minna-l20 收官7课全套最后1课！\n做完保底今天就是绿色达标，绝不晚上后悔！",
+        "url": "https://acangstudy.github.io/courses/day-1213/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管下午有没有出门，现在花15分钟点开 day-1213 刷完第3关6道老坑＋听一遍标星15词，今晚就绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/day-1213/"
+      },
+      "evening": {
+        "title": "🌙 21:30 周日收工｜报进度＋确认是否加防拖延提醒档",
+        "body": "点 day-1213 底部「一键复制今日进度汇报」发给 Antigravity！顺便告诉我要不要给 Bark 加一档 18:00「晚饭前15分钟防后悔救场」提醒。",
+        "url": "https://acangstudy.github.io/courses/day-1213/"
+      }
+    },
+    "2026-12-14": {
+      "label": "12/14 (月) · 冲刺明天 L21.22 单词",
+      "morning": {
+        "title": "☀️ 07:45 早读｜明考 L21.22 单词",
+        "body": "花15m重点盯难词：役に立ちます / 足りません / 約束 / 意見 / 家賃 / 生け花。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！(注意周一是否休馆)\n① 15:20 复习视频(45m)：回看标日 L22-25 自己最模糊片段\n② 16:10 语校作业(20m)：拍5-6题给AI核对后立刻塞包底\n③ 16:35 语法核对(40m)：复盘 L20-22 易错语法点\n④ 17:20 考前突击(60m)：把 L21.22 全部42个单词遮中文默写两遍",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜睡前过一遍错词",
+        "body": "明天上午考 L21.22 单词小测！睡前花5m扫一眼今天默写错的词，找 Antigravity 报进度后早睡。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      }
+    },
+    "2026-12-15": {
+      "label": "12/15 (火) · 考L21.22单词 + 转战L20-22大考",
+      "morning": {
+        "title": "📝 07:45 早读｜今天考 L21.22 单词小测",
+        "body": "进考场前15m只扫昨天 L21.22 易错词和穿戴5动词对应，稳稳拿下！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！\n① 15:20 查漏(45m)：回看1节最模糊的圆圆视频课\n② 16:10 语校作业(20m)：拍5-6题给AI核对后立刻塞包底\n③ 16:35 大考一轮(55m)：《03号手册》死磕「普通形+だと思います」「は→が替换」「连体修饰」\n④ 17:35 刷题(45m)：二刷《03号手册》20道模拟题，冲85%以上",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜报进度微调明天",
+        "body": "花2分钟找 Antigravity 报模拟题正确率！\n明天预告(周三)：L20-22红字大考终极清零 + 对比L17-22触发词 + 读熟20句作文金句。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      }
+    },
+    "2026-12-16": {
+      "label": "12/16 (水) · 明天L20-22大考终极冲刺",
+      "morning": {
+        "title": "☀️ 07:45 早读｜明考 L20-22 单元大考",
+        "body": "早上花15m默写3个易错变形：いい→よかった/よくなかった、来ます→こない/きた/こなかった。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！今天不看新视频，全力保明天大考：\n① 15:20 终极清零(65m)：重做L20-22所有错题 + 默写普通形转换总表\n② 16:30 语校作业(20m)：拍5-6题给AI核对后立刻塞包底\n③ 16:55 串联防混(50m)：把L17-L22全部语法触发词放一起对比一遍\n④ 17:50 作文热身(30m)：读熟《04号手册》20句万能加分金句",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜明天大考加油",
+        "body": "明天上午 L20-22 红字大考！别熬夜，花2分钟找 Antigravity 确认明早考前必看点后早点休息。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      }
+    },
+    "2026-12-17": {
+      "label": "12/17 (木) · 考L20-22大考 + 冲刺明天作文",
+      "morning": {
+        "title": "📝 07:45 早读｜今天考 L20-22 单元大考",
+        "body": "进考场前15m只看：《03号手册》普通形+と思います(だ陷阱) 与 穿戴5动词，自信进场！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！今天全力攻明天作文テスト：\n① 15:20 作文背诵(60m)：背熟《04号手册》2篇核心模板范文(日本生活+周末爱好)\n② 16:25 语校作业(20m)：拍5-6题给AI核对后立刻塞包底\n③ 16:50 手写实战(90m)：拿稿纸完整手写1遍300字作文(盯紧原稿纸格式与です/ます统一)",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜睡前默念作文骨架",
+        "body": "明天上午作文テスト！睡前默念开头句/转折句/结尾感想句，找 Antigravity 报一下手写练得顺不顺。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      }
+    },
+    "2026-12-18": {
+      "label": "12/18 (金) · 考作文テスト + 启动汉字冲刺",
+      "morning": {
+        "title": "📝 07:45 早读｜今天考手写作文テスト",
+        "body": "进考场前15m把《04号手册》开头句、转折句、结尾感想句默念一遍，上场直接套骨架凑足300字！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！\n① 15:20 视频课(45m)：恢复看圆圆标日下册第1课预热\n② 16:10 语校作业(20m)：拍5-6题给AI核对后立刻塞包底\n③ 16:35 汉字启动(105m)：过一遍《02号手册》Part B 汉字L16-20全部48字并做首轮双向自测",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜报进度微调明天",
+        "body": "花2分钟找 Antigravity 报作文发挥与汉字48字首轮情况！\n明天预告(周六)：汉字L16-20看字写假名25题+看假名写汉字25题 + 全月错题复盘。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      }
+    },
+    "2026-12-19": {
+      "label": "12/19 (土) · 汉字L16-20默写 + 全月复盘",
+      "morning": {
+        "title": "☀️ 07:45 周末早读｜15分钟过易错汉字",
+        "body": "早上花15m扫一遍《02号手册》Part B 里中日字形有差异的汉字：薬 / 駅 / 図 / 銀 / 漢 / 転 / 写 / 真。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！\n① 15:20 汉字默写(90m)：完整做一遍《02号手册》Part B 25+25题，错字抄写5遍\n② 16:55 全月复盘(85m)：打开在线刷题系统，重刷错题本里的汉字和语法题",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜报进度微调明天",
+        "body": "花2分钟找 Antigravity 报汉字默写错了几题！\n明天预告(周日)：汉字L16-20终极二轮清零 + L1-L22知识树总览，迎战12/21收官考。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      }
+    },
+    "2026-12-20": {
+      "label": "12/20 (日) · 明天汉字收官考最后过筛",
+      "morning": {
+        "title": "☀️ 07:45 周末早读｜清零昨天错字",
+        "body": "早上花15m只看昨天抄写5遍的错字，确保今天下午默写一遍过。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 锁娱乐App+黑白屏，15:00 出门！\n① 15:20 汉字终极二轮(90m)：只默写昨天错字与中日字形差异字，冲刺100%过关\n② 16:55 知识树总览(85m)：把全月学过的助词、形容词、动词四形+普通形串着默想一遍",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜最后一战准备就绪",
+        "body": "明天就是12月最后一场 漢字L16-20 收官考！找 Antigravity 报个平安后早点睡。",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      }
+    },
+    "2026-12-21": {
+      "label": "12/21 (月) · 考漢字L16-20 完美收官",
+      "morning": {
+        "title": "📝 07:45 早读｜最后一场 漢字 L16-20 收官考",
+        "body": "进考场前15m最后扫一遍《02号手册》L16-20 易错汉字表，自信进场！考完12月7场硬仗全通关！",
+        "url": "https://acangstudy.github.io/courses/q-class-master/"
+      },
+      "afternoon": {
+        "title": "🎉 14:50 打卡｜考完收官战！",
+        "body": "12月全部7场考试今天收官！如果去图书馆，轻轻松松看1集圆圆下册视频 + 整理寒假复习计划即可。",
+        "url": "https://acangstudy.github.io/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜找我排寒假新清单",
+        "body": "12月大通关达成！今晚花2分钟找 Antigravity 复盘12月战果，顺便把寒假学习清单接上。",
+        "url": "https://acangstudy.github.io/"
+      }
+    },
+    "default": {
+      "label": "每日固定 3 小时节奏",
+      "morning": {
+        "title": "☀️ 07:45 早读｜15分钟复习昨天生词",
+        "body": "出门去语校前花15分钟快速过一遍昨天背过的单词和语法句型。",
+        "url": "https://acangstudy.github.io/"
+      },
+      "afternoon": {
+        "title": "⏰ 14:50 锁机预警｜15:00 去图书馆",
+        "body": "14:50 自动锁娱乐App+切黑白屏，15:00 准时拎包出门！\n① 15:20 视频课(55m)：按顺序看1节圆圆标日新课\n② 16:20 语校作业(20m)：拍题给AI核对后塞包底\n③ 16:45 补习语法(45m)：死磕当天指定1课语法\n④ 17:35 背单词(45m)：背新词+遮中文默写自测",
+        "url": "https://acangstudy.github.io/"
+      },
+      "rescue": {
+        "title": "🛟 18:30 防后悔救场｜晚饭前15分钟就能赢",
+        "body": "不管白天有没有出门，现在花15分钟打开今日日语页面刷完保底错题，今晚绝不后悔！",
+        "url": "https://acangstudy.github.io/"
+      },
+      "evening": {
+        "title": "🌙 21:30 健身收工｜2分钟更新明天清单",
+        "body": "健身洗完后花2分钟找 Antigravity 报一下今天进度，顺手生成明天的详细脚步清单。",
+        "url": "https://acangstudy.github.io/"
+      }
+    }
+  }
+}
