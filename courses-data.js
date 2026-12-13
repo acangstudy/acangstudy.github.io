@@ -7,6 +7,20 @@ window.STUDY_HUB_CONFIG = {
 
 window.STUDY_COURSES = [
   {
+    id: "day-1214",
+    code: "13",
+    category: "🔥 12/14 周一 · 补考前夜",
+    badge: "已盲审 · 先回忆再看答案",
+    accent: "amber",
+    title: "12/14 周一 · 补考前夜：先回忆再看答案（漢字补考 + L21・22 单词 + 13 题默写）",
+    desc: "针对「读得懂、想不起来」专门设计：单词卡先开口再看答案，默写题自己敲假名；漢字关直连 kanji-u11-15 模擬A。保底 40 分钟，硬封顶 75 分钟。",
+    date: "2026-12-13",
+    tags: ["12/15双考", "主动回忆", "L21・22单词", "13题默写", "已盲审"],
+    appUrl: "./courses/day-1214/",
+    appLabel: "进入 12/14 先回忆再看答案",
+    pdfs: []
+  },
+  {
     id: "kanji-u11-15",
     code: "12",
     category: "🔥 12/15 补考急救",
