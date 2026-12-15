@@ -2,10 +2,24 @@
 window.STUDY_HUB_CONFIG = {
   siteTitle: "我的随身学习空间",
   siteSubtitle: "互动刷题 · 竖屏讲义 · 随时点开即学",
-  updatedAt: "2026-12-13"
+  updatedAt: "2026-12-15"
 };
 
 window.STUDY_COURSES = [
+  {
+    id: "minna-l20-22-exam-hack",
+    code: "14",
+    category: "⚡ 考前20分钟急救",
+    badge: "纯应试秒判 · 20题速刷",
+    accent: "rose",
+    title: "《大家的日语》L20–22 考前20分钟应试急救包（秒判口诀 + 12避坑卡 + 20题真题同款）",
+    desc: "专为考前零基础急救打造：交互式「だ/な/の/砍だ」秒判机、12张考场高频陷阱闪卡、20道真题同款四选一（含自动错题急救卡与日语朗读），适配手机夜间模式。",
+    date: "2026-12-15",
+    tags: ["L20-22考前急救", "应试秒判", "12避坑卡", "20题速刷", "错题汇总"],
+    appUrl: "./courses/minna-l20-22-exam-hack/",
+    appLabel: "立即开启 20分钟急救",
+    pdfs: []
+  },
   {
     id: "day-1214",
     code: "13",

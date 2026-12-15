@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L20–22 考前20分钟应试急救包 · 秒判口诀+20题速刷</title>
+<style>
+:root{
+  --bg:#f4f6fb;--card:#ffffff;--text:#182032;--muted:#5b6478;--border:#e2e8f0;
+  --accent:#e11d48;--accent-soft:#fff1f2;--accent-text:#be123c;
+  --blue:#2563eb;--blue-soft:#eff6ff;
+  --green:#16a34a;--green-soft:#f0fdf4;
+  --amber:#d97706;--amber-soft:#fffbeb;
+  --shadow:0 2px 10px rgba(15,23,42,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;
+    --accent:#fb7185;--accent-soft:#3f1422;--accent-text:#fda4af;
+    --blue:#60a5fa;--blue-soft:#172554;
+    --green:#4ade80;--green-soft:#052e16;
+    --amber:#fbbf24;--amber-soft:#422006;
+    --shadow:0 2px 12px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;
+  --accent:#fb7185;--accent-soft:#3f1422;--accent-text:#fda4af;
+  --blue:#60a5fa;--blue-soft:#172554;
+  --green:#4ade80;--green-soft:#052e16;
+  --amber:#fbbf24;--amber-soft:#422006;
+  --shadow:0 2px 12px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;padding-bottom:40px}
+ruby rt{font-size:.58em;color:var(--muted);font-weight:500}
+.topbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--border);padding:8px 10px;display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap}
+.topbar a.home{text-decoration:none;color:var(--blue);font-weight:700;font-size:14px;padding:6px 8px;border-radius:10px;background:var(--blue-soft)}
+.tab{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;cursor:pointer;transition:.15s}
+.tab.on{background:var(--accent);color:#fff}
+.theme-btn{margin-left:auto;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer;flex-shrink:0}
+main{max-width:740px;margin:0 auto;padding:12px 14px}
+section{display:none}section.on{display:block}
+.hero{background:linear-gradient(135deg,#be123c,#e11d48);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:20px;line-height:1.35}
+.hero p{margin:0;font-size:14px;opacity:.94}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0;box-shadow:var(--shadow)}
+.card h2{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
+.tag.blue{background:var(--blue-soft);color:var(--blue)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.rule-box{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.rule-box.blue{background:var(--blue-soft);border-left-color:var(--blue)}
+.rule-box.green{background:var(--green-soft);border-left-color:var(--green)}
+.rule-box.amber{background:var(--amber-soft);border-left-color:var(--amber)}
+.hl{color:var(--accent-text);font-weight:800}
+.hl-b{color:var(--blue);font-weight:800}
+.hl-g{color:var(--green);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--border);padding:7px 6px;text-align:center}
+th{background:var(--bg);font-weight:700;font-size:13px}
+.sim-btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sim-btn{border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:8px 11px;font-size:14px;font-weight:700;cursor:pointer}
+.sim-btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sim-cell{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:14px}
+.sim-cell .lbl{font-size:12px;color:var(--muted);font-weight:700}
+.sim-cell .val{font-size:16px;font-weight:800;margin-top:2px}
+.wear-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.wear-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:14px}
+.wear-item b{color:var(--accent-text);font-size:16px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.blue{background:var(--blue)}
+.btn.green{background:var(--green)}
+.btn.gray{background:var(--muted)}
+.btn.outline{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.flashcard{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 16px;border-radius:16px;background:var(--card);border:2px solid var(--border);box-shadow:var(--shadow);cursor:pointer;user-select:none}
+.flashcard.flipped{border-color:var(--accent);background:var(--accent-soft)}
+.fc-q{font-size:20px;font-weight:800;line-height:1.5}
+.fc-sub{font-size:13px;color:var(--muted);margin-top:8px}
+.fc-ans{margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);width:100%;font-size:16px}
+.fc-actions{display:flex;gap:8px;margin-top:12px}
+.fc-actions .btn{flex:1}
+.progress{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin:8px 0}
+.progress-bar{height:100%;background:var(--accent);transition:width .25s}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.q-stem{font-size:17px;font-weight:700;margin-bottom:10px;line-height:1.65}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:11px;padding:11px 12px;font-size:16px;font-weight:600;cursor:pointer;transition:.12s}
+.opt:active{transform:scale(.99)}
+.opt.correct{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.opt.wrong{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
+.opt.dim{opacity:.55}
+.q-exp{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--blue-soft);font-size:14px;display:none}
+.q-exp.show{display:block}
+.tts-btn{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stat-pill{flex:1;min-width:90px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center}
+.stat-pill .n{font-size:20px;font-weight:800;color:var(--accent-text)}
+.stat-pill .t{font-size:12px;color:var(--muted)}
+.cheat-item{padding:10px 0;border-bottom:1px dashed var(--border);font-size:15px}
+.cheat-item:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home" href="../../">← 大厅</a>
+  <button class="tab on" data-tab="t1">① 5分钟秒判表</button>
+  <button class="tab" data-tab="t2">② 避坑闪卡 <span id="fcBadge"></span></button>
+  <button class="tab" data-tab="t3">③ 20题秒杀 <span id="qzBadge"></span></button>
+  <button class="tab" data-tab="t4">④ 考前1分钟</button>
+  <button class="theme-btn" id="themeBtn" title="切换日夜模式">🌙</button>
+</div>
+
+<main>
+<!-- ==================== TAB 1 ==================== -->
+<section id="t1" class="on">
+  <div class="hero">
+    <h1>⚡ L20–22 考前 20 分钟应试急救包</h1>
+    <p>不讲长篇大道理，只背「看见 A 就选 B」的考场秒判规律！先扫 5 分钟口诀，再翻 12 张陷阱卡，最后狂刷 20 题真题同款。</p>
+  </div>
+
+  <!-- 交互式秒判开关 -->
+  <div class="card">
+    <h2>🎯 考场万能「接续秒判机」（点尾巴看前面怎么接！）</h2>
+    <div style="font-size:13px;color:var(--muted)">L20–22 一半以上的失分，全是分不清<b>什么时候加 だ / な / の / 砍だ</b>。点下面 4 个尾巴，直接对比：</div>
+    <div class="sim-btns" id="simBtns">
+      <button class="sim-btn on" data-k="omou">～と思います / 言いました</button>
+      <button class="sim-btn" data-k="deshou">～でしょう？</button>
+      <button class="sim-btn" data-k="noun">修饰名词（…的N）</button>
+      <button class="sim-btn" data-k="ask">普通形问句（…？）</button>
+    </div>
+    <div id="simAlert" class="rule-box"></div>
+    <div class="sim-grid" id="simGrid"></div>
+  </div>
+
+  <!-- L20 普通形四态 -->
+  <div class="card">
+    <h2><span class="tag">L20</span> 普通形四态速查表（唯一地基）</h2>
+    <table>
+      <thead><tr><th>词性</th><th>现在肯定</th><th>现在否定</th><th>过去肯定</th><th>过去否定</th></tr></thead>
+      <tbody>
+        <tr><td><b>动词</b></td><td><ruby>行<rt>い</rt></ruby>く</td><td><ruby>行<rt>い</rt></ruby>かない</td><td><ruby>行<rt>い</rt></ruby>った</td><td><ruby>行<rt>い</rt></ruby>かなかった</td></tr>
+        <tr><td><b>い形</b></td><td><ruby>高<rt>たか</rt></ruby>い</td><td><ruby>高<rt>たか</rt></ruby>くない</td><td><ruby>高<rt>たか</rt></ruby>かった</td><td><ruby>高<rt>たか</rt></ruby>くなかった</td></tr>
+        <tr><td><b>な形</b></td><td><span class="hl">ひまだ</span></td><td>ひまじゃない</td><td>ひまだった</td><td>ひまじゃなかった</td></tr>
+        <tr><td><b>名词</b></td><td><span class="hl"><ruby>雨<rt>あめ</rt></ruby>だ</span></td><td><ruby>雨<rt>あめ</rt></ruby>じゃない</td><td><ruby>雨<rt>あめ</rt></ruby>だった</td><td><ruby>雨<rt>あめ</rt></ruby>じゃなかった</td></tr>
+      </tbody>
+    </table>
+    <div class="rule-box">
+      <b>必背 3 个坑：</b><br>
+      1. <b>いい（好）</b>变否定/过去必变 <b>よ</b> → <span class="hl">よくない / よかった / よくなかった</span><br>
+      2. 动词、い形容词后面<b>绝不能加 だ</b>！（❌ 行くだ / 高いだ）<br>
+      3. 口语改写：<b>はい→うん</b>｜<b>いいえ→ううん</b>｜<b>～ています→～てる</b>｜<b>～が→～けど</b>｜问句砍 <b>か</b> 且砍 <b>だ</b>（ひま？）
+    </div>
+  </div>
+
+  <!-- L21 三大模板 -->
+  <div class="card">
+    <h2><span class="tag blue">L21</span> 看见这 5 个词直接套公式</h2>
+    <div class="rule-box blue">
+      <b>① ～と<ruby>思<rt>おも</rt></ruby>います（我觉得）</b><br>
+      • 名词/な形现在肯定<b>必须加 <span class="hl">だ</span></b>：<ruby>雨<rt>あめ</rt></ruby><b>だ</b>と<ruby>思<rt>おも</rt></ruby>います。<br>
+      • “我觉得<b>不</b>…” → <b>否定放前面</b>：<ruby>降<rt>ふ</rt></ruby>ら<span class="hl">ない</span>と<ruby>思<rt>おも</rt></ruby>います（❌ 降ると思いません）。<br>
+      • 问看法固定助词：～<span class="hl-b">について</span> どう<ruby>思<rt>おも</rt></ruby>いますか。
+    </div>
+    <div class="rule-box blue">
+      <b>② ～と<ruby>言<rt>い</rt></ruby>いました（说了）</b><br>
+      • 没引号「」→ 前面用<b>普通形</b>（名/な形要带 <b>だ</b>）。<br>
+      • 有引号「」→ 括号里<b>照抄礼貌体</b>：「おやすみなさい」と<ruby>言<rt>い</rt></ruby>いました。
+    </div>
+    <div class="rule-box amber">
+      <b>③ ～でしょう？（…吧？）—— 超级大坑！</b><br>
+      • 名词/な形前面<b>绝对不要 だ</b>！直接接：<ruby>休<rt>やす</rt></ruby>み<span class="hl">でしょう？</span> / きれい<span class="hl">でしょう？</span>
+    </div>
+    <div class="rule-box green">
+      <b>④ L21 高频助词 2 个送分点</b><br>
+      • 举办活动/发生事件用 <span class="hl-g">で</span>：<ruby>東京<rt>とうきょう</rt></ruby><b>で</b>オリンピックがあります。<br>
+      • 提建议“……之类的”用 <span class="hl-g">でも</span>：コーヒー<b>でも</b><ruby>飲<rt>の</rt></ruby>みませんか。
+    </div>
+  </div>
+
+  <!-- L22 名词修饰 + 穿戴动词 -->
+  <div class="card">
+    <h2><span class="tag green">L22</span> 名词修饰 3 条铁律 + 穿戴动词</h2>
+    <div class="rule-box">
+      <b>铁律 1（全场最爱考）：</b>修饰名词的小句里，<b>绝不许出现 は，一律改成 <span class="hl">が</span></b>！<br>
+      例：これは ミラーさん<span class="hl">が</span> <ruby>作<rt>つく</rt></ruby>った ケーキです。（❌ ミラーさんは）
+    </div>
+    <div class="rule-box green">
+      <b>铁律 2（无脑填原形）：</b>看见后面是以下 3 个词，前面动词<b>无脑填辞书形（原形）</b>：<br>
+      • <ruby>食<rt>た</rt></ruby>べる <b><ruby>時間<rt>じかん</rt></ruby></b>（时间）｜ <ruby>会<rt>あ</rt></ruby>う <b><ruby>約束<rt>やくそく</rt></ruby></b>（约定）｜ <ruby>行<rt>い</rt></ruby>く <b><ruby>用事<rt>ようじ</rt></ruby></b>（事情）
+    </div>
+    <div style="font-size:14px;font-weight:700;margin-top:10px">铁律 3：穿戴动词按部位死记（形容“正穿着/戴着的人”必变 <span class="hl">～ている<ruby>人<rt>ひと</rt></ruby></span>）</div>
+    <div class="wear-grid">
+      <div class="wear-item">👕 上衣/外套<br><b><ruby>着<rt>き</rt></ruby>ます</b>（シャツ・コート）</div>
+      <div class="wear-item">👖 裤/裙/鞋/袜（往下套）<br><b>はきます</b>（ズボン・くつ）</div>
+      <div class="wear-item">🧢 帽子（扣头上）<br><b>かぶります</b>（ぼうし）</div>
+      <div class="wear-item">👓 眼镜（架鼻梁）<br><b>かけます</b>（めがね）</div>
+      <div class="wear-item" style="grid-column:span 2">👔 领带/手表/首饰：<b>します</b>（ネクタイ・<ruby>時計<rt>とけい</rt></ruby>） → 例：めがねをかけ<span class="hl">ている</span><ruby>人<rt>ひと</rt></ruby></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:14px">
+    <button class="btn" onclick="goTab('t2')">扫完了！马上翻 12 张避坑闪卡 →</button>
+  </div>
+</section>
+
+<!-- ==================== TAB 2 ==================== -->
+<section id="t2">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">🃏 12 张考场避坑闪卡</h2>
+      <span id="fcCount" class="tag blue">1 / 12</span>
+    </div>
+    <div class="progress"><div class="progress-bar" id="fcBar" style="width:8%"></div></div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">先在心里想 2 秒再点卡片翻面！选「还会错」的会自动加入考前1分钟急救页。</div>
+    <div class="flashcard" id="fcBox"></div>
+    <div class="fc-actions" id="fcBtns" style="display:none">
+      <button class="btn gray" id="fcMiss">还会错 ✗</button>
+      <button class="btn green" id="fcOk">秒懂了 ✓</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:10px">
+      <button class="btn outline sm" id="fcPrev">← 上一张</button>
+      <button class="btn outline sm" id="fcReset">重置闪卡</button>
+      <button class="btn outline sm" id="fcNext">下一张 →</button>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:10px">
+    <button class="btn" onclick="goTab('t3')">去刷 20 道真题同款秒杀题 →</button>
+  </div>
+</section>
+
+<!-- ==================== TAB 3 ==================== -->
+<section id="t3">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <h2 style="margin:0">⚔️ 20 道 L20–22 真题同款秒杀</h2>
+      <div style="display:flex;gap:6px">
+        <button class="btn outline sm" id="onlyWrongBtn">只看错题</button>
+        <button class="btn outline sm" id="resetQzBtn">重做</button>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-pill"><div class="n" id="stDone">0/20</div><div class="t">已刷</div></div>
+      <div class="stat-pill"><div class="n" id="stRight" style="color:var(--green)">0</div><div class="t">做对</div></div>
+      <div class="stat-pill"><div class="n" id="stWrong">0</div><div class="t">错题(需回看)</div></div>
+    </div>
+  </div>
+  <div id="quizList"></div>
+  <div style="text-align:center;margin-top:14px">
+    <button class="btn green" onclick="goTab('t4')">去「考前1分钟」看我的专属错题急救 →</button>
+  </div>
+</section>
+
+<!-- ==================== TAB 4 ==================== -->
+<section id="t4">
+  <div class="hero" style="background:linear-gradient(135deg,#0f766e,#16a34a)">
+    <h1>🏆 考前 1 分钟终极急救卡</h1>
+    <p>进考场前最后扫这 6 条铁律 + 下方你刚刚做错的专属陷阱，稳过！</p>
+  </div>
+
+  <div class="card">
+    <h2>🔒 6 条闭眼默念铁律</h2>
+    <div class="cheat-item"><b>1. と思います / と言いました 前面：</b>名词/な形现在肯定<b>必须加 <span class="hl">だ</span></b>；想说“觉得不”，<b>否定放前面</b>（降らないと思います）。</div>
+    <div class="cheat-item"><b>2. でしょう？ / 普通形问句？ 前面：</b>名词/な形<b>一律砍掉 <span class="hl">だ</span></b>（休みでしょう？／ひま？）。</div>
+    <div class="cheat-item"><b>3. 修饰名词（…的N）：</b>小句主语 <b>は 改 <span class="hl">が</span></b>；な形用 <b><span class="hl">な</span></b>，名词用 <b><span class="hl">の</span></b>（绝不用 だ）。</div>
+    <div class="cheat-item"><b>4. 看见 時間 / 約束 / 用事：</b>前面动词无脑填<b>辞书形（原形）</b>（食べる時間／会う約束／行く用事）。</div>
+    <div class="cheat-item"><b>5. 穿戴动词 + 人：</b>上衣<b>着ます</b>、裤鞋<b>はきます</b>、帽<b>かぶります</b>、眼镜<b>かけます</b>、领带<b>します</b> → 全变 <b><span class="hl">～ている人</span></b>。</div>
+    <div class="cheat-item"><b>6. 3 个高频助词：</b>问看法 <b>について</b>｜举办活动 <b>で</b>｜提建议“之类的” <b>でも</b>。</div>
+  </div>
+
+  <div class="card">
+    <h2>🚨 我刚才卡壳 / 做错的专属错题本</h2>
+    <div id="wrongSummary" style="font-size:15px"></div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  const KEY = "acang_l20_22_hack_v1";
+  let st = { fc:{}, qz:{}, theme:"" };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if(s) st = Object.assign(st, s); } catch(e){}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
+
+  // Theme
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  function applyTheme(){
+    if(st.theme) root.setAttribute("data-theme", st.theme);
+    else root.removeAttribute("data-theme");
+    const isDark = st.theme === "dark" || (!st.theme && matchMedia("(prefers-color-scheme:dark)").matches);
+    themeBtn.textContent = isDark ? "☀️" : "🌙";
+  }
+  themeBtn.onclick = () => {
+    const isDark = st.theme === "dark" || (!st.theme && matchMedia("(prefers-color-scheme:dark)").matches);
+    st.theme = isDark ? "light" : "dark";
+    save(); applyTheme();
+  };
+  applyTheme();
+
+  // TTS
+  window.speakJP = function(text){
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP"; u.rate = 0.92;
+    const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.startsWith("ja"));
+    const best = vs.find(v => /Kyoko|O-Ren|Google|Natural|Enhanced/i.test(v.name)) || vs[0];
+    if(best) u.voice = best;
+    speechSynthesis.speak(u);
+  };
+
+  // Tabs
+  window.goTab = function(id){
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
+    document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
+    if(id === "t4") renderWrongSummary();
+    window.scrollTo(0, 0);
+  };
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => goTab(b.dataset.tab));
+
+  // Simulator
+  const SIM = {
+    omou: {
+      alert: "<b>规则：标准普通形！</b>名词 / な形容词现在肯定<b>必须带 <span class='hl'>だ</span></b>！（90%的人漏掉 だ）",
+      cells: [
+        ["动词", "<ruby>降<rt>ふ</rt></ruby>る / <ruby>降<rt>ふ</rt></ruby>らない + と思います"],
+        ["い形容词", "<ruby>高<rt>たか</rt></ruby>い / <ruby>高<rt>たか</rt></ruby>くない + と思います"],
+        ["な形容词", "<ruby>便利<rt>べんり</rt></ruby><span class='hl'>だ</span> + と思います"],
+        ["名词", "<ruby>雨<rt>あめ</rt></ruby><span class='hl'>だ</span> + と思います"]
+      ]
+    },
+    deshou: {
+      alert: "<b>规则：砍掉 だ！</b>名词 / な形容词直接接 <b>でしょう？</b>（❌ 绝不能写 休みだでしょう）",
+      cells: [
+        ["动词", "<ruby>行<rt>い</rt></ruby>く / <ruby>行<rt>い</rt></ruby>った + でしょう？"],
+        ["い形容词", "おいしい / よかった + でしょう？"],
+        ["な形容词", "きれい<span class='hl'>（去だ）</span> + でしょう？"],
+        ["名词", "<ruby>休<rt>やす</rt></ruby>み<span class='hl'>（去だ）</span> + でしょう？"]
+      ]
+    },
+    noun: {
+      alert: "<b>规则：修饰名词恢复老规矩！</b>な形用 <span class='hl'>な</span>、名词用 <span class='hl'>の</span>，小句里的 <b>は 改 <span class='hl'>が</span></b>！",
+      cells: [
+        ["动词", "<ruby>買<rt>か</rt></ruby>った / <ruby>着<rt>き</rt></ruby>ている + 名词"],
+        ["い形容词", "おもしろい + 名词"],
+        ["な形容词", "きれい<span class='hl'>な</span> + <ruby>人<rt>ひと</rt></ruby>"],
+        ["名词", "65<ruby>歳<rt>さい</rt></ruby><span class='hl'>の</span> + <ruby>人<rt>ひと</rt></ruby>"]
+      ]
+    },
+    ask: {
+      alert: "<b>规则：普通形问句！</b>直接砍掉 <b>か</b>，而且名词 / な形容词的 <b>だ 也要砍掉</b>！",
+      cells: [
+        ["动词", "あした <ruby>行<rt>い</rt></ruby>く？"],
+        ["い形容词", "それ おいしい？"],
+        ["な形容词", "あした ひま<span class='hl'>？</span>（❌ ひまだ？）"],
+        ["名词", "あした <ruby>休<rt>やす</rt></ruby>み<span class='hl'>？</span>（❌ 休みだ？）"]
+      ]
+    }
+  };
+  function renderSim(k){
+    document.querySelectorAll(".sim-btn").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+    document.getElementById("simAlert").innerHTML = SIM[k].alert;
+    document.getElementById("simGrid").innerHTML = SIM[k].cells.map(c =>
+      `<div class="sim-cell"><div class="lbl">${c[0]}</div><div class="val">${c[1]}</div></div>`
+    ).join("");
+  }
+  document.querySelectorAll(".sim-btn").forEach(b => b.onclick = () => renderSim(b.dataset.k));
+  renderSim("omou");
+
+  // Flashcards (12 traps)
+  const FC = [
+    {id:"f1", tag:"L20 陷阱", q:"「いい（好）」的普通形否定和过去是什么？", a:"<span class='hl'>よくない / よかった</span>", tip:"口诀：いい 变否定或过去必须摘面具变回「よ」，绝不是 いくない/いかった！"},
+    {id:"f2", tag:"L20 陷阱", q:"礼貌问句「あした ひまですか。」变成普通形？", a:"<span class='hl'>あした ひま？</span>", tip:"口诀：普通形问句砍「か」，名词/な形的「だ」也一起砍掉！（❌ ひまだ？）"},
+    {id:"f3", tag:"L20 陷阱", q:"「はい」「いいえ」「～ています」在朋友口语里怎么变？", a:"<span class='hl'>うん / ううん / ～てる</span>", tip:"例：知っています → 知ってる（砍掉 い）。"},
+    {id:"f4", tag:"L21 第一大坑", q:"“我觉得明天是休息日”：<br>あしたは <ruby>休<rt>やす</rt></ruby>み（　）と<ruby>思<rt>おも</rt></ruby>います。", a:"填 <span class='hl'>だ</span>（<ruby>休<rt>やす</rt></ruby>み<b>だ</b>と<ruby>思<rt>おも</rt></ruby>います）", tip:"口诀：と思います/と言いました 前面，名词/な形现在肯定必须加「だ」！"},
+    {id:"f5", tag:"L21 第二大坑", q:"“我觉得明天不会下雨”怎么说？<br>A. 降ると思いません<br>B. 降らないと思います", a:"选 <span class='hl'>B. <ruby>降<rt>ふ</rt></ruby>らないと<ruby>思<rt>おも</rt></ruby>います</span>", tip:"口诀：日语“觉得不…”必须把否定放在前面，尾巴保持「と思います」！"},
+    {id:"f6", tag:"L21 超级大坑", q:"“明天是休息日吧？”：<br>あしたは <ruby>休<rt>やす</rt></ruby>み（　）でしょう？", a:"<span class='hl'>什么都不填！</span>（<ruby>休<rt>やす</rt></ruby>みでしょう？）", tip:"口诀：でしょう？ 前面绝对砍掉「だ」！千万别选 休みだでしょう！"},
+    {id:"f7", tag:"L21 助词", q:"问看法“关于日本你怎么想？”：<br><ruby>日本<rt>にほん</rt></ruby>（　）どう<ruby>思<rt>おも</rt></ruby>いますか。", a:"填 <span class='hl'>について</span>", tip:"口诀：看见「どう思いますか」，前面无脑找「について」！"},
+    {id:"f8", tag:"L21 助词", q:"“在东京举办奥运会” & “喝点咖啡什么的吧”各填什么助词？", a:"<ruby>東京<rt>とうきょう</rt></ruby><span class='hl'>で</span> ／ コーヒー<span class='hl'>でも</span>", tip:"口诀：举办活动用「で」，提建议“之类的”用「でも」。"},
+    {id:"f9", tag:"L22 第一大坑", q:"“这是米勒做的蛋糕”：<br>これは ミラーさん（　）<ruby>作<rt>つく</rt></ruby>った ケーキです。", a:"填 <span class='hl'>が</span>（绝不能填 は！）", tip:"口诀：修饰名词的小句里，主语绝不许用「は」，一律改「が」！"},
+    {id:"f10", tag:"L22 送分题", q:"看见「<ruby>時間<rt>じかん</rt></ruby> / <ruby>約束<rt>やくそく</rt></ruby> / <ruby>用事<rt>ようじ</rt></ruby>」，前面动词填什么形？", a:"无脑填 <span class='hl'>辞书形（原形）</span>", tip:"例：食べる時間 / 会う約束 / 行く用事。"},
+    {id:"f11", tag:"L22 穿戴动词", q:"戴眼镜、戴帽子、穿裤子、穿衬衫、打领带，各用哪个动词？", a:"眼镜<b>かけます</b>｜帽<b>かぶります</b>｜裤<b>はきます</b>｜衣<b><ruby>着<rt>き</rt></ruby>ます</b>｜领带<b>します</b>", tip:"考场问“正穿着/戴着…的人”，记得全变成「～ている人」！"},
+    {id:"f12", tag:"L22 接续坑", q:"修饰名词时，な形容词（きれい）和名词（65歳）后面加「だ」吗？", a:"<span class='hl'>不加 だ！</span>用 きれい<b>な</b><ruby>人<rt>ひと</rt></ruby> ／ 65<ruby>歳<rt>さい</rt></ruby><b>の</b><ruby>人<rt>ひと</rt></ruby>", tip:"口诀：只有在「と思います/と言いました」前加 だ，修饰名词永远是 な 和 の！"}
+  ];
+  let fcIdx = 0, fcFlipped = false;
+  function renderFC(){
+    const c = FC[fcIdx];
+    const doneCnt = Object.values(st.fc).filter(v => v === "ok").length;
+    document.getElementById("fcBadge").textContent = doneCnt ? `${doneCnt}/${FC.length}` : "";
+    document.getElementById("fcCount").textContent = `${fcIdx+1} / ${FC.length}`;
+    document.getElementById("fcBar").style.width = `${((fcIdx+1)/FC.length)*100}%`;
+    const box = document.getElementById("fcBox");
+    box.className = "flashcard" + (fcFlipped ? " flipped" : "");
+    const mark = st.fc[c.id] === "ok" ? " ✅已掌握" : (st.fc[c.id] === "miss" ? " ⚠️待回看" : "");
+    box.innerHTML = `<span class="tag">${c.tag}${mark}</span><div class="fc-q" style="margin-top:10px">${c.q}</div>` +
+      (fcFlipped
+        ? `<div class="fc-ans"><div><b>答案：</b>${c.a}</div><div style="font-size:14px;color:var(--muted);margin-top:6px">${c.tip}</div></div>`
+        : `<div class="fc-sub">👆 点击卡片看答案与秒杀口诀</div>`);
+    document.getElementById("fcBtns").style.display = fcFlipped ? "flex" : "none";
+  }
+  document.getElementById("fcBox").onclick = () => { fcFlipped = !fcFlipped; renderFC(); };
+  document.getElementById("fcOk").onclick = () => { st.fc[FC[fcIdx].id] = "ok"; save(); nextFC(); };
+  document.getElementById("fcMiss").onclick = () => { st.fc[FC[fcIdx].id] = "miss"; save(); nextFC(); };
+  function nextFC(){ fcFlipped = false; fcIdx = (fcIdx + 1) % FC.length; renderFC(); }
+  document.getElementById("fcNext").onclick = nextFC;
+  document.getElementById("fcPrev").onclick = () => { fcFlipped = false; fcIdx = (fcIdx - 1 + FC.length) % FC.length; renderFC(); };
+  document.getElementById("fcReset").onclick = () => { st.fc = {}; fcIdx = 0; fcFlipped = false; save(); renderFC(); };
+
+  // Quiz (20 exam-style questions)
+  const QZ = [
+    {id:"q1", tag:"L20 普通形", stem:"あしたは <ruby>暇<rt>ひま</rt></ruby>（　）？（朋友之间问：明天有空吗？）", jp:"あしたは ひま？", opts:["だ","か","（什么都不填）","ですか"], ans:2, exp:"秒判口诀：普通形问句砍「か」，名词/な形容词的「だ」也要一起砍掉！"},
+    {id:"q2", tag:"L20 普通形", stem:"きのうの <ruby>映画<rt>えいが</rt></ruby>は あまり（　）。（昨天的电影不太好）", jp:"きのうの えいがは あまり よくなかった。", opts:["いくなかった","よくなかった","いかなかった","いいじゃなかった"], ans:1, exp:"秒判口诀：いい 变否定/过去必先变回「よ」→ よくない / よかった / よくなかった！"},
+    {id:"q3", tag:"L20 口语", stem:"「コーヒーを <ruby>飲<rt>の</rt></ruby>む？」「ううん、（　）。」", jp:"ううん、のまない。", opts:["飲まない","飲みます","飲んだ","飲まないだ"], ans:0, exp:"秒判口诀：ううん = いいえ（否定），动词普通形否定是 ない形，且动词绝不加 だ！"},
+    {id:"q4", tag:"L20 口语", stem:"「<ruby>木村<rt>きむら</rt></ruby>さんの <ruby>電話番号<rt>でんわばんごう</rt></ruby>を <ruby>知<rt>し</rt></ruby>ってる？」「うん、（　）。」", jp:"うん、しってる。", opts:["知ってる","知らない","知っているだ","知りません"], ans:0, exp:"秒判口诀：うん = はい（肯定），口语里 知っています 省掉 い 变成 知ってる。"},
+    {id:"q5", tag:"L20 普通形", stem:"きのうは <ruby>雨<rt>あめ</rt></ruby>（　）。（昨天下雨了·普通形）", jp:"きのうは あめだった。", opts:["だ","だった","でした","じゃない"], ans:1, exp:"秒判口诀：名词过去肯定普通形 = だった（きのう 提示过去时）。"},
+    {id:"q6", tag:"L21 と思います", stem:"あしたは <ruby>雨<rt>あめ</rt></ruby>（　）と<ruby>思<rt>おも</rt></ruby>います。", jp:"あしたは あめだと おもいます。", opts:["（不填）","な","だ","の"], ans:2, exp:"秒判口诀：と思います 前面，名词/な形容词现在肯定必须加「だ」！"},
+    {id:"q7", tag:"L21 と思います", stem:"<ruby>東京<rt>とうきょう</rt></ruby>は <ruby>交通<rt>こうつう</rt></ruby>が <ruby>便利<rt>べんり</rt></ruby>（　）と<ruby>思<rt>おも</rt></ruby>います。", jp:"とうきょうは こうつうが べんりだと おもいます。", opts:["な","だ","（不填）","です"], ans:1, exp:"秒判口诀：便利 是な形容词，接 と思います 时必须加「だ」！"},
+    {id:"q8", tag:"L21 否定坑", stem:"あしたは <ruby>雨<rt>あめ</rt></ruby>が（　）。（我觉得明天不会下雨）", jp:"あしたは あめが ふらないと おもいます。", opts:["降ると思いません","降らないと思います","降らないだと思いません","降りますと思いません"], ans:1, exp:"秒判口诀：“觉得不…”必须把否定放在前面（降らない），尾巴保持 と思います！"},
+    {id:"q9", tag:"L21 助词", stem:"<ruby>日本<rt>にほん</rt></ruby>の <ruby>物価<rt>ぶっか</rt></ruby>（　）どう<ruby>思<rt>おも</rt></ruby>いますか。", jp:"にほんの ぶっかに ついて どう おもいますか。", opts:["で","を","について","でも"], ans:2, exp:"秒判口诀：看见「どう思いますか」（怎么看），前面固定填「について」（关于）！"},
+    {id:"q10", tag:"L21 と言いました", stem:"ミラーさんは <ruby>来週<rt>らいしゅう</rt></ruby> <ruby>大阪<rt>おおさか</rt></ruby>へ（　）と<ruby>言<rt>い</rt></ruby>いました。", jp:"ミラーさんは らいしゅう おおさかへ いくと いいました。", opts:["行きます","行く","行った","行くだ"], ans:1, exp:"秒判口诀：来週（下周）是将来的事 + 没引号用普通形 → 动词辞书形「行く」！"},
+    {id:"q11", tag:"L21 でしょう坑", stem:"あしたは <ruby>休<rt>やす</rt></ruby>み（　）でしょう？", jp:"あしたは やすみでしょう？", opts:["だ","な","の","（什么都不填）"], ans:3, exp:"秒判口诀：全场第一大坑！でしょう？ 前面名词/な形容词绝对砍掉「だ」！"},
+    {id:"q12", tag:"L21 助词", stem:"ちょっと <ruby>疲<rt>つか</rt></ruby>れましたね。コーヒー（　）<ruby>飲<rt>の</rt></ruby>みませんか。", jp:"コーヒーでも のみませんか。", opts:["で","でも","について","が"], ans:1, exp:"秒判口诀：提建议“喝点咖啡什么的吧”固定用「でも」！"},
+    {id:"q13", tag:"L22 助词大坑", stem:"これは <ruby>母<rt>はは</rt></ruby>（　）<ruby>作<rt>つく</rt></ruby>った <ruby>料理<rt>りょうり</rt></ruby>です。", jp:"これは ははが つくった りょうりです。", opts:["は","が","を","に"], ans:1, exp:"秒判口诀：全场第二大坑！修饰名词的小句里，主语绝不许用 は，一律改「が」！"},
+    {id:"q14", tag:"L22 名词修饰", stem:"ミラーさんが（　）<ruby>車<rt>くるま</rt></ruby>は あれです。（米勒买的车是那辆）", jp:"ミラーさんが かった くるまは あれです。", opts:["買いました","買った","買うだ","買って"], ans:1, exp:"秒判口诀：修饰名词必须用普通形，不能用 ました！已买好→过去普通形「買った」。"},
+    {id:"q15", tag:"L22 原形送分", stem:"<ruby>朝<rt>あさ</rt></ruby>ごはんを（　）<ruby>時間<rt>じかん</rt></ruby>がありません。", jp:"あさごはんを たべる じかんが ありません。", opts:["食べた","食べて","食べる","食べます"], ans:2, exp:"秒判口诀：看见「時間 / 約束 / 用事」，前面动词无脑填辞书形（原形）「食べる」！"},
+    {id:"q16", tag:"L22 原形送分", stem:"<ruby>今日<rt>きょう</rt></ruby>は <ruby>友達<rt>ともだち</rt></ruby>と（　）<ruby>約束<rt>やくそく</rt></ruby>があります。", jp:"きょうは ともだちと あう やくそくが あります。", opts:["会う","会った","会って","会います"], ans:0, exp:"秒判口诀：看见「約束」，前面动词无脑填辞书形（原形）「会う」！"},
+    {id:"q17", tag:"L22 穿戴动词", stem:"あそこで めがねを（　）<ruby>人<rt>ひと</rt></ruby>は <ruby>山田<rt>やまだ</rt></ruby>さんです。", jp:"あそこで めがねを かけている ひとは やまださんです。", opts:["着ている","はいている","かぶっている","かけている"], ans:3, exp:"秒判口诀：眼镜架在鼻梁上用「かけます」→ 正在戴着的人 =「かけている人」！"},
+    {id:"q18", tag:"L22 穿戴动词", stem:"<ruby>白<rt>しろ</rt></ruby>い <ruby>帽子<rt>ぼうし</rt></ruby>を（　）<ruby>人<rt>ひと</rt></ruby>は だれですか。", jp:"しろい ぼうしを かぶっている ひとは だれですか。", opts:["かぶっている","かけている","着ている","している"], ans:0, exp:"秒判口诀：帽子扣头上用「かぶります」→「かぶっている人」！"},
+    {id:"q19", tag:"L22 穿戴动词", stem:"<ruby>黒<rt>くろ</rt></ruby>い ズボンを（　）<ruby>人<rt>ひと</rt></ruby>が <ruby>佐藤<rt>さとう</rt></ruby>さんです。", jp:"くろい ズボンを はいている ひとが さとうさんです。", opts:["着ている","はいている","かけている","かぶっている"], ans:1, exp:"秒判口诀：裤子/裙子/鞋袜往下套的都用「はきます」→「はいている人」！"},
+    {id:"q20", tag:"L21 活动地点", stem:"<ruby>来月<rt>らいげつ</rt></ruby> <ruby>大阪<rt>おおさか</rt></ruby>（　）<ruby>国際会議<rt>こくさいかいぎ</rt></ruby>が あります。", jp:"らいげつ おおさかで こくさいかいぎが あります。", opts:["に","で","を","へ"], ans:1, exp:"秒判口诀：虽然尾巴是 あります，但前面是“会议/派对/比赛”等活动时，地点必须用「で」！"}
+  ];
+
+  let onlyWrong = false;
+  function renderQuiz(){
+    const list = document.getElementById("quizList");
+    const keys = Object.keys(st.qz);
+    const rightCnt = keys.filter(k => st.qz[k] === QZ.find(q=>q.id===k)?.ans).length;
+    const wrongCnt = keys.length - rightCnt;
+    document.getElementById("stDone").textContent = `${keys.length}/${QZ.length}`;
+    document.getElementById("stRight").textContent = rightCnt;
+    document.getElementById("stWrong").textContent = wrongCnt;
+    document.getElementById("qzBadge").textContent = keys.length ? `${rightCnt}/${keys.length}` : "";
+    document.getElementById("onlyWrongBtn").textContent = onlyWrong ? "显示全部20题" : `只看错题(${wrongCnt})`;
+
+    const items = onlyWrong ? QZ.filter(q => st.qz[q.id] !== undefined && st.qz[q.id] !== q.ans) : QZ;
+    if(!items.length){
+      list.innerHTML = `<div class="card" style="text-align:center;color:var(--green);font-weight:700">🎉 目前没有错题！</div>`;
+      return;
+    }
+    list.innerHTML = items.map((q, idx) => {
+      const picked = st.qz[q.id];
+      const answered = picked !== undefined;
+      return `<div class="q-card">
+        <div class="q-head">
+          <span><span class="tag blue">${q.tag}</span> 第 ${QZ.indexOf(q)+1} 题</span>
+          <button class="tts-btn" onclick="speakJP('${q.jp}')">🔊 读一句</button>
+        </div>
+        <div class="q-stem">${q.stem}</div>
+        <div class="opts">
+          ${q.opts.map((o, i) => {
+            let cls = "opt";
+            if(answered){
+              if(i === q.ans) cls += " correct";
+              else if(i === picked) cls += " wrong";
+              else cls += " dim";
+            }
+            return `<button class="${cls}" onclick="pickAns('${q.id}',${i})">${"ABCD"[i]}. ${o}</button>`;
+          }).join("")}
+        </div>
+        <div class="q-exp ${answered ? "show" : ""}">
+          <b>${answered && picked === q.ans ? "✅ 秒杀成功！" : "❌ 踩坑了！记住口诀："}</b> ${q.exp}
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  window.pickAns = function(qid, idx){
+    st.qz[qid] = idx;
+    save();
+    renderQuiz();
+  };
+  document.getElementById("onlyWrongBtn").onclick = () => { onlyWrong = !onlyWrong; renderQuiz(); };
+  document.getElementById("resetQzBtn").onclick = () => { st.qz = {}; onlyWrong = false; save(); renderQuiz(); };
+
+  function renderWrongSummary(){
+    const el = document.getElementById("wrongSummary");
+    const wrongQ = QZ.filter(q => st.qz[q.id] !== undefined && st.qz[q.id] !== q.ans);
+    const missFC = FC.filter(c => st.fc[c.id] === "miss");
+    if(!wrongQ.length && !missFC.length){
+      el.innerHTML = `<div style="color:var(--green);font-weight:700">目前还没有标记错题！快去「② 避坑闪卡」和「③ 20题秒杀」测一遍，错的会自动集中到这里。</div>`;
+      return;
+    }
+    let html = "";
+    if(missFC.length){
+      html += `<div style="font-weight:700;margin-bottom:6px;color:var(--accent-text)">⚠️ 闪卡待回看（${missFC.length}张）：</div>`;
+      html += missFC.map(c => `<div class="cheat-item"><b>${c.q}</b><br>→ 答案：${c.a}（${c.tip}）</div>`).join("");
+    }
+    if(wrongQ.length){
+      html += `<div style="font-weight:700;margin:12px 0 6px;color:var(--accent-text)">❌ 刷题错题（${wrongQ.length}题）：</div>`;
+      html += wrongQ.map(q => `<div class="cheat-item"><b>${q.stem}</b><br>→ 正解：<span class="hl-g">${q.opts[q.ans]}</span><br><span style="font-size:13px;color:var(--muted)">${q.exp}</span></div>`).join("");
+    }
+    el.innerHTML = html;
+  }
+
+  renderFC();
+  renderQuiz();
+})();
+</script>
+<script src="/cloud-sync.js"></script>
+</body>
+</html>
