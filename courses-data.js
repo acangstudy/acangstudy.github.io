@@ -26,6 +26,25 @@ window.STUDY_COURSES = [
     ]
   },
   {
+    id: "verb-drill-master",
+    code: "动词",
+    category: "🎯 核心专项",
+    badge: "科学记忆 · 100%同词干",
+    accent: "rose",
+    title: "日语动词变形科学训练营（60词SM-2闭卷 + 同词干连击 + 20组排雷 + 100题5阶）",
+    desc: "专门攻克动词变形：60词×4态无选项SM-2闭卷主动回忆 + 7天艾宾浩斯打卡 + 100%同词干真迷惑项连击机 + 20组红黑对抗排雷 + 100道5阶魔鬼题库（本地Chrome订阅版整包生成并独立盲审）。",
+    date: "2026-12-17",
+    tags: ["动词变形", "SM-2闭卷", "同词干连击", "100题5阶", "20组排雷"],
+    appUrl: "./courses/verb-drill-master/",
+    appLabel: "进入 动词变形科学训练营",
+    pdfs: [
+      {
+        label: "动词变形科学训练营 · 手机竖屏版 PDF",
+        url: "./courses/verb-drill-master/handout.pdf"
+      }
+    ]
+  },
+  {
     id: "kanji-u11-15",
     code: "漢字",
     category: "🎯 核心专项",

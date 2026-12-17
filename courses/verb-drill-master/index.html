@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日语动词变形科学训练营（60词SM-2闭卷 + 同词干连击 + 20组排雷 + 100题5阶）</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;
+  --accent:#2563eb;--accent-soft:#eff6ff;--accent-border:#bfdbfe;
+  --ok:#059669;--ok-soft:#ecfdf5;--warn:#d97706;--warn-soft:#fffbeb;
+  --bad:#dc2626;--bad-soft:#fef2f2;--purple:#7c3aed;--purple-soft:#f5f3ff;
+  --radius:14px;--shadow:0 4px 18px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.jp{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif}
+a{text-decoration:none;color:inherit}
+
+/* 唯一允许的极窄单行 sticky-bar（48px） */
+.sticky-bar{position:sticky;top:0;z-index:40;height:48px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.04);display:flex;align-items:center}
+.sticky-in{width:100%;max-width:1060px;margin:0 auto;padding:0 10px;display:flex;align-items:center;gap:6px}
+.home-back{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:9px;background:#f1f5f9;color:#0f172a;font-size:.8rem;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.home-back:hover{background:#e2e8f0}
+.tabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:.79rem;font-weight:700;color:var(--muted)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.wrap{max-width:1060px;margin:12px auto 54px;padding:0 12px}
+.hero{background:linear-gradient(135deg,#0f172a,#1e3a8a 55%,#4338ca);color:#fff;border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:1.15rem;font-weight:800;line-height:1.35}
+.hero-sub{font-size:.84rem;opacity:.93;margin-bottom:10px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(255,255,255,.17);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.hero-btn{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 11px;border-radius:9px;font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn:hover{background:#f8fafc;border-color:#cbd5e1}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#1d4ed8}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn-warn{background:var(--warn-soft);border-color:#fde68a;color:#92400e}
+.btn-bad{background:var(--bad-soft);border-color:#fecaca;color:#991b1b}
+.btn-tts{border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.btn-tts:hover{background:#dbeafe}
+
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:13px;box-shadow:var(--shadow)}
+.card-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.card-title{margin:0;font-size:1.03rem;font-weight:800}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700}
+.b-blue{background:var(--accent-soft);color:var(--accent)}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:#b45309}
+.b-bad{background:var(--bad-soft);color:#b91c1c}
+.b-purple{background:var(--purple-soft);color:var(--purple)}
+
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 13px;border-radius:0 11px 11px 0;margin:10px 0;font-size:.86rem}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.mini-box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafcff}
+.mini-box h4{margin:0 0 6px;font-size:.9rem;font-weight:800;color:#1e293b}
+.mini-box p,.mini-box li{margin:4px 0;font-size:.83rem;color:#334155}
+.mini-box ul{margin:4px 0;padding-left:18px}
+
+.morph-wrap{border:2px solid var(--accent-border);background:#f8fbff;border-radius:14px;padding:14px;margin:10px 0}
+.morph-stage{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+.mode-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;align-items:center}
+
+.q-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.q-card.is-right{border-color:#a7f3d0;background:#f7fef9}
+.q-card.is-wrong{border-color:#fecaca;background:#fff8f8}
+.q-stem{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-weight:700;font-size:.91rem;margin-bottom:8px}
+.q-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.q-opt{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:8px 10px;text-align:left;font-size:.85rem;cursor:pointer;font-family:inherit;font-weight:600;line-height:1.5}
+.q-opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.q-opt.selected-ok{background:var(--ok-soft);border-color:var(--ok);color:#065f46;font-weight:800}
+.q-opt.selected-bad{background:var(--bad-soft);border-color:var(--bad);color:#991b1b;font-weight:800}
+.q-exp{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f1f5f9;font-size:.82rem;color:#1e293b;display:none}
+.q-exp.show{display:block}
+.fill-in{width:100%;max-width:300px;padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:.92rem}
+.hidden{display:none!important}
+
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:700;color:#1e293b}
+textarea.notes{width:100%;min-height:76px;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.85rem;resize:vertical}
+pre.report-preview{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;font-size:.78rem;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+
+.print-only{display:none}
+.print-ans{display:none;font-size:.78rem;font-weight:700;color:#1e3a8a;margin-top:4px}
+@media (max-width:760px){ .grid-2,.q-opts{grid-template-columns:1fr} }
+@page{size:112mm 198mm;margin:5mm}
+@media print{
+  .emo,.sticky-bar,.hero-actions,.mode-tabs,.btn-tts,.fill-in,#sm2Card,#drillCard,#qFilters,#reportCard,.no-print{display:none!important}
+  body{background:#fff;font-size:9px;line-height:1.45}
+  .wrap{margin:0;padding:0;max-width:none}
+  .hero{background:#fff!important;color:#0f172a!important;border:1px solid #94a3b8;padding:9px;box-shadow:none}
+  .panel{display:block!important;page-break-before:always}
+  #panel-sm2{page-break-before:auto}
+  #panel-report{display:none!important}
+  .card,.mini-box{box-shadow:none;padding:7px;margin-bottom:6px}
+  .q-card{box-shadow:none;break-inside:avoid;padding:6px;margin-bottom:5px}
+  .grid-2,.q-opts{grid-template-columns:1fr!important;gap:4px}
+  .q-exp,.print-ans,.print-only{display:block!important}
+  table{table-layout:fixed;word-break:break-word;font-size:8px}
+}
+</style>
+</head>
+<body>
+
+<nav class="sticky-bar" aria-label="动词专项模块导航">
+  <div class="sticky-in">
+    <a class="home-back" href="../../">← 首页</a>
+    <div class="tabs" id="mainTabs">
+      <button class="tab active" data-tab="sm2" type="button">🧠 闭卷SM-2</button>
+      <button class="tab" data-tab="drill" type="button">⚡ 同词干连击</button>
+      <button class="tab" data-tab="pairs" type="button">🥊 20组排雷</button>
+      <button class="tab" data-tab="quiz100" type="button">🔥 100题5阶</button>
+      <button class="tab" data-tab="report" type="button">📋 60词总表&amp;汇报</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <h1><span class="emo">🔥</span> 日语动词变形科学训练营（L1–L25 全贯通专精站）</h1>
+    <div class="hero-sub">60 个核心高频动词 × 4 态闭卷 SM-2 主动回忆 + 100% 同词干真迷惑项连击 + 20 组红黑排雷 + 100 题 5 阶魔鬼验收</div>
+    <div class="hero-actions">
+      <span class="pill" id="heroSm2Pill">SM-2 肌肉反射 0/60 词</span>
+      <span class="pill" id="heroQuizPill">100题 0/0</span>
+      <button class="btn hero-btn" id="rateBtn" type="button"><span class="emo">🔊</span> 语速：1.0x</button>
+      <a class="btn hero-btn" href="./handout.pdf" target="_blank" rel="noopener"><span class="emo">📄</span> 手机竖屏讲义 PDF</a>
+    </div>
+  </section>
+
+  <!-- ==================== 1. SM-2 闭卷主动回忆 ==================== -->
+  <section class="panel active" id="panel-sm2">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="emo">🧠</span> 科学记忆①：SM-2 闭卷主动回忆提取机（不给选项，硬挤记忆！）</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="badge b-ok" id="sm2MasterBadge">肌肉反射 0/60 词</span>
+          <span class="badge b-warn" id="sm2QueueBadge">待复查 0</span>
+        </div>
+      </div>
+      <div class="callout ok">
+        <b>为什么闭卷才能真正记住？</b> 看选项选答案容易产生「我好像会了」的错觉。这里直接听音看 <code>ます形</code> → 在脑中默念或手打平假名 → 点「揭晓答案」→ 自评：<b>忘光 2 题后立刻强推重现 + 记忆钩子，犹豫 5 题后复查</b>！
+      </div>
+      <div class="morph-wrap" id="sm2Card">
+        <div class="mode-tabs" id="sm2FamTabs">
+          <button class="btn btn-primary" data-fam="0" type="button">全部 60 词</button>
+          <button class="btn" data-fam="1" type="button">①促音</button>
+          <button class="btn" data-fam="2" type="button">②拨音</button>
+          <button class="btn" data-fam="3" type="button">③イ音便</button>
+          <button class="btn" data-fam="4" type="button">④老实し</button>
+          <button class="btn" data-fam="5" type="button">⑤Ⅱ类</button>
+          <button class="btn" data-fam="6" type="button">⑥Ⅲ类&amp;特例</button>
+        </div>
+        <div class="morph-stage" id="sm2Stage"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title" style="font-size:.96rem"><span class="emo">📅</span> 7 天艾宾浩斯防遗忘每日 10 分钟训练节拍（点击打勾）</h3>
+        <span class="badge b-blue">抗遗忘周期表</span>
+      </div>
+      <div class="grid-2" id="schedGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 同词干真迷惑项连击机 ==================== -->
+  <section class="panel" id="panel-drill">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="emo">⚡</span> 科学记忆②：全同词干「真迷惑项」肌肉反射连击机</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="badge b-ok" id="dStreakBadge">连击 0</span>
+          <span class="badge b-purple" id="dBestBadge">最高 0</span>
+          <span class="badge b-bad" id="dRetryBadge">回炉池 0 题</span>
+        </div>
+      </div>
+      <div class="callout warn">
+        <b>零废题保证：</b> 本连击机 4 个选项<b>全部来自同一个词干的不同错变</b>（如 <code>買って / 買いて / 買んで / 買て</code>），绝不拿无关动词凑数！答错立刻塞进回炉池，需连对 2 次才放行。
+      </div>
+      <div class="morph-wrap" id="drillCard" style="border-color:#c4b5fd;background:#faf8ff">
+        <div class="mode-tabs" id="drillModes">
+          <button class="btn btn-primary" data-dmode="all" type="button">4 态全混合</button>
+          <button class="btn" data-dmode="dict" type="button">3楼 辞书形</button>
+          <button class="btn" data-dmode="nai" type="button">1楼 ない形</button>
+          <button class="btn" data-dmode="te" type="button">て形音便</button>
+          <button class="btn" data-dmode="ta" type="button">た形双胞胎</button>
+        </div>
+        <div class="morph-stage" id="drillStage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 20 组易混红黑对抗 + 6 大家族 ==================== -->
+  <section class="panel" id="panel-pairs">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="emo">🗂️</span> 6 大音变家族 &amp; 五十音 5 层电梯总图</h2>
+        <span class="badge b-blue">《大家的日语》ます形唯一判类法</span>
+      </div>
+      <div class="grid-2" id="famGrid" style="margin-bottom:10px"></div>
+      <div class="callout warn">
+        <b>🛗 五十音 5 层电梯总口诀（2 楼 ます形为锚点）：</b> 上 3 楼 <b>う段</b> 变辞书形；下 1 楼 <b>あ段</b> 变ない形（孤零零 <code>い→わ</code>；<code>あります→ない</code>）。て/た双胞胎：<code>い・ち・り→って</code>、<code>み・び・に→んで</code>、<code>き→いて / ぎ→いで</code>（<code>行きます→行って</code>）、<code>し→して</code>；特殊 Ⅱ 类 8 词（<code>起・見・借・浴・足・降・い・着</code>）直接去 <code>ます</code>！
+      </div>
+    </div>
+
+    <div class="card" style="background:#fffafa;border-color:#fecaca">
+      <div class="card-head">
+        <h2 class="card-title"><span class="emo">🥊</span> 20 组最致命易混动词「红黑对抗卡」</h2>
+        <span class="badge b-bad">考场专杀双胞胎陷阱</span>
+      </div>
+      <div class="grid-2" id="pairsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 100 题 5 阶魔鬼题库 ==================== -->
+  <section class="panel" id="panel-quiz100">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="emo">🔥</span> 100 题 5 阶魔鬼强化题库（100% 同词干真迷惑项）</h2>
+        <span class="badge b-purple" id="qScoreBadge">已做 0/100 ｜ 正确 0</span>
+      </div>
+      <div class="mode-tabs" id="qFilters">
+        <button class="btn btn-primary" data-qf="all" type="button">全部100题</button>
+        <button class="btn" data-qf="1" type="button">①判类排雷(20)</button>
+        <button class="btn" data-qf="2" type="button">②电梯辞书&amp;ない(20)</button>
+        <button class="btn" data-qf="3" type="button">③て形音便(20)</button>
+        <button class="btn" data-qf="4" type="button">④た形普通形(20)</button>
+        <button class="btn" data-qf="5" type="button">⑤L22–25实战(20)</button>
+        <button class="btn" data-qf="wrong" type="button">只刷错题</button>
+        <button class="btn" id="qResetBtn" type="button">重置100题</button>
+      </div>
+      <div id="quiz100Box"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 60 词总表 & 汇报 ==================== -->
+  <section class="panel" id="panel-report">
+    <div class="card" id="reportCard">
+      <div class="card-head">
+        <h2 class="card-title"><span class="emo">📋</span> 个人训练战绩 &amp; 一键复制打卡汇报</h2>
+        <span class="badge b-ok">同步云端</span>
+      </div>
+      <div id="reportStats" class="grid-2" style="margin-bottom:10px"></div>
+      <textarea class="notes" id="studyNotes" placeholder="记录今天卡壳的动词（如：帰ります总是误判成Ⅱ类…）"></textarea>
+      <pre class="report-preview" id="reportPreview"></pre>
+      <button class="btn btn-primary" id="copyReportBtn" type="button"><span class="emo">📋</span> 一键复制今日进度汇报</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="emo">📖</span> 60 核心动词全态速查总表（支持搜索与点读）</h2>
+        <input type="text" id="verbSearchIn" class="fill-in no-print" placeholder="搜汉字、假名或中文…" style="max-width:220px;padding:5px 9px;font-size:.82rem">
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>ます形</th><th>类</th><th>辞书形</th><th>ない形</th><th>て形</th><th>た形</th><th>L22例句</th></tr></thead>
+          <tbody id="verbTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+const STORAGE_KEY = "verb_drill_master_v1";
+const DATA = {"families":[{"id":1,"name":"促音便家族（う・つ・る → って）","rule":"Ⅰ类动词ます前是 い・ち・り（含特殊Ⅰ类：帰ります・切ります・入ります・走ります・知ります・要ります），去掉ます后变成 って","rhyme":"一ちり，变促音；归切入走知要，长得像二其实是老大","scene":"排队买票（買います→買って）、等电车（待ちます→待って）、坐电车回家（乗ります→乗って・帰ります→帰って）"},{"id":2,"name":"撥音便家族（ぬ・ぶ・む → んで）","rule":"Ⅰ类动词ます前是 に・び・み，去掉ます后变成 んで（浊化）","rhyme":"你比米，鼻音连，变成んで不用猜","scene":"去居酒屋喝酒玩乐（飲みます→飲んで・遊びます→遊んで・呼びます→呼んで・死にます→死んで）"},{"id":3,"name":"イ音便家族（く → いて / ぐ → いで）","rule":"Ⅰ类动词ます前是 き 变 いて，ます前是 ぎ 变 いで；唯一例外：行きます → 行って","rhyme":"き变いて，ぎ变いで；唯独去（行きます）变成行って","scene":"在图书馆看书写字（書きます→書いて・聞きます→聞いて），周末去游泳（泳ぎます→泳いで・急ぎます→急いで）"},{"id":4,"name":"サ行无音便家族（す → して）","rule":"Ⅰ类动词ます前是 し，去掉ます后直接加 て（即 して），不发生音变","rhyme":"し不动，直接接て最轻松","scene":"交作业借东西聊天（出します→出して・貸します→貸して・話します→話して・消します→消して）"},{"id":5,"name":"Ⅱ类直接接家族（え段・特殊い段 → て）","rule":"ます前是 え段假名，或少数特殊 い段假名（見ます・起きます・借ります・降ります(下车)・浴びます・います・できます・足ります・信じます等），直接去ます加 て","rhyme":"二类最乖巧，去ます直接加て就搞定","scene":"早上起床洗澡穿衣吃早饭（起きます→起きて・浴びます→浴びて・着ます→着て・食べます→食べて）"},{"id":6,"name":"Ⅲ类不规则家族（来ます・します）","rule":"只有两个核心词根：来ます → 来て（きて），します → して（含所有「名詞＋します」复合动词）","rhyme":"来变きて，做变して，三类就这俩祖宗","scene":"朋友来家里一起学习做饭（来ます→来て・勉強します→勉強して・料理します→料理して・散歩します→散歩して）"}],"pairs":[{"id":1,"a":"要ります","aKana":"いります","aCls":"Ⅰ","aKey":"いります（需要）→ 要って","b":"います","bKana":"います","bCls":"Ⅱ","bKey":"います（在/有）→ いて","tip":"多一个り就是Ⅰ类促音要って，光溜溜います是Ⅱ类いて！"},{"id":2,"a":"降ります","aKana":"おります","aCls":"Ⅱ","aKey":"おります（下車）→ 降りて","b":"降ります","bKana":"ふります","bCls":"Ⅰ","bKey":"ふります（下雨）→ 降って","tip":"人下车（おり）直接降りて，天降雨（ふり）促音降って！"},{"id":3,"a":"帰ります","aKana":"かえります","aCls":"Ⅰ","aKey":"かえります（回家）→ 帰って","b":"借ります","bKana":"かります","bCls":"Ⅱ","bKey":"かります（借入）→ 借りて","tip":"回家（かえ）是一类老大帰って，借钱（かり）是二类老实借りて！"},{"id":4,"a":"着ます","aKana":"きます","aCls":"Ⅱ","aKey":"きます（穿衣）→ 着て","b":"来ます","bKana":"きます","bCls":"Ⅲ","bKey":"きます（来）→ 来て","tip":"虽然都念きて，但穿衣是Ⅱ类、来是Ⅲ类，变形结果一模一样！"},{"id":5,"a":"貸します","aKana":"かします","aCls":"Ⅰ","aKey":"かします（借出）→ 貸して","b":"借ります","bKana":"かります","bCls":"Ⅱ","bKey":"かります（借入）→ 借りて","tip":"借出（かします）Ⅰ类して，借入（かります）Ⅱ类りて，て形大不同！"},{"id":6,"a":"行きます","aKana":"いきます","aCls":"Ⅰ","aKey":"いきます（去）→ 行って","b":"書きます","bKana":"かきます","bCls":"Ⅰ","bKey":"かきます（書）→ 書いて","tip":"都是Ⅰ类き结尾，唯独去（行きます）搞特殊变行って，写乖乖变書いて！"},{"id":7,"a":"あります","aKana":"あります","aCls":"Ⅰ","aKey":"あります（有・无生命）→ あって","b":"います","bKana":"います","bCls":"Ⅱ","bKey":"います（有・有生命）→ いて","tip":"死物ありますⅠ类あって，活物いますⅡ类いて！"},{"id":8,"a":"浴びます","aKana":"あびます","aCls":"Ⅱ","aKey":"あびます（淋浴）→ 浴びて","b":"呼びます","bKana":"よびます","bCls":"Ⅰ","bKey":"よびます（呼叫）→ 呼んで","tip":"洗澡（あび）特例Ⅱ类浴びて，叫人（よび）正常Ⅰ类拨音呼んで！"},{"id":9,"a":"起きます","aKana":"おきます","aCls":"Ⅱ","aKey":"おきます（起床）→ 起きて","b":"置きます","bKana":"おきます","bCls":"Ⅰ","bKey":"おきます（放置）→ 置いて","tip":"同音不同命！起床（起）Ⅱ类起きて，放东西（置）Ⅰ类置いて！"},{"id":10,"a":"切ります","aKana":"きります","aCls":"Ⅰ","aKey":"きります（切/剪）→ 切って","b":"着ます","bKana":"きます","bCls":"Ⅱ","bKey":"きます（穿衣）→ 着て","tip":"切菜（きり）Ⅰ类促音切って，穿衣（き）Ⅱ类直接着て！"},{"id":11,"a":"はきます","aKana":"はきます","aCls":"Ⅰ","aKey":"はきます（穿裤子/靴）→ はいて","b":"かけます","bKana":"かけます","bCls":"Ⅱ","bKey":"かけます（戴眼镜）→ かけて","tip":"下半身穿（はきます）Ⅰ类イ音便はいて，脸上戴（かけます）え段Ⅱ类かけて！"},{"id":12,"a":"話します","aKana":"はなします","aCls":"Ⅰ","aKey":"はなします（話话）→ 話して","b":"します","bKana":"します","bCls":"Ⅲ","bKey":"します（做）→ して","tip":"都去ます加て，但说话是Ⅰ类（ない形話さない），做是Ⅲ类（ない形しない）！"},{"id":13,"a":"入ります","aKana":"はいります","aCls":"Ⅰ","aKey":"はいります（進入）→ 入って","b":"入れます","bKana":"いれます","bCls":"Ⅱ","bKey":"いれます（放入）→ 入れて","tip":"自己走进去（はいり）Ⅰ类促音入って，把手里的放进去（いれ）Ⅱ类入れて！"},{"id":14,"a":"出ます","aKana":"でます","aCls":"Ⅱ","aKey":"でます（出去）→ 出て","b":"出します","bKana":"だします","bCls":"Ⅰ","bKey":"だします（寄出/取出）→ 出して","tip":"人出门（で）Ⅱ类出て，寄信交作业（だし）Ⅰ类出して！"},{"id":15,"a":"知ります","aKana":"しります","aCls":"Ⅰ","aKey":"しります（知道）→ 知って","b":"調べます","bKana":"しらべます","bCls":"Ⅱ","bKey":"しらべます（调查）→ 調べて","tip":"知道（しり）是Ⅰ类促音知って，查资料（しらべ）え段Ⅱ类調べて！"},{"id":16,"a":"見ます","aKana":"みます","aCls":"Ⅱ","aKey":"みます（看）→ 見て","b":"見せます","bKana":"みせます","bCls":"Ⅱ","bKey":"みせます（给看）→ 見せて","tip":"两个都是Ⅱ类乖宝宝！自己看（見て），给别人看（見せて）！"},{"id":17,"a":"開きます","aKana":"あきます","aCls":"Ⅰ","aKey":"あきます（自動開）→ 開いて","b":"開けます","bKana":"あけます","bCls":"Ⅱ","bKey":"あけます（人为開）→ 開けて","tip":"门自己开（あき）Ⅰ类イ音便開いて，人去开门（あけ）Ⅱ类開けて！"},{"id":18,"a":"閉まります","aKana":"しまります","aCls":"Ⅰ","aKey":"しまります（自動閉）→ 閉まって","b":"閉めます","bKana":"しめます","bCls":"Ⅱ","bKey":"しめます（人为閉）→ 閉めて","tip":"门自己关（しまり）Ⅰ类促音閉まって，人去关门（しめ）Ⅱ类閉めて！"},{"id":19,"a":"乗ります","aKana":"のります","aCls":"Ⅰ","aKey":"のります（乘坐）→ 乗って","b":"登ります","bKana":"のぼります","bCls":"Ⅰ","bKey":"のぼります（攀登）→ 登って","tip":"都是Ⅰ类促音家族！坐电车（乗って），爬富士山（登って）！"},{"id":20,"a":"待ちます","aKana":"まちます","aCls":"Ⅰ","aKey":"まちます（等待）→ 待って","b":"持ちます","bKana":"もちます","bCls":"Ⅰ","bKey":"もちます（拿/拥有）→ 持って","tip":"都是Ⅰ类促音家族！站着等人（待って），手里拿着（持って）！"}],"schedule7d":[{"day":1,"title":"Day 1：搭建 6 大家族骨架","focus":"通读 6 个音变家族规则与口诀，重点死磕 5 个特殊Ⅰ类（帰る・切る・入る・知る・要る）","goal":"不看提示，能在 30 秒内背出促音・拨音・イ音便・サ行・Ⅱ类・Ⅲ类六大变形公式"},{"day":2,"title":"Day 2：红黑对抗卡 1–10 破冰","focus":"集中刷完前 10 组高危易混词（重点：降ります双义、起きますvs置きます、行きます例外）","goal":"看到假名能 2 秒内说出分类（Ⅰ/Ⅱ/Ⅲ）与对应 て形，正确率达 90%"},{"day":3,"title":"Day 3：红黑对抗卡 11–20 收官","focus":"刷完后 10 组易混词（重点：自动词/他动词配对 開く/開ける、閉まる/閉める、入る/入れる）","goal":"20 组对抗卡全部过关，错题单独打标"},{"day":4,"title":"Day 4：L1–L14 动词大混战","focus":"将前面所有课的基础动词打乱顺序，做随机 て形 反应训练","goal":"连续抽测 25 个动词，反应时间控制在 3 秒/词以内"},{"day":5,"title":"Day 5：逆向推导（て形 → ます形）","focus":"看到 て形（如 帰って、起きて、置いて、浴びて、呼んで）瞬间反推原ます形与词义","goal":"消除看到 って 就乱猜的毛病，实现双向秒切"},{"day":6,"title":"Day 6：生活场景造句串联","focus":"用「～て、～て、～ます」串起自己的一天（起床→洗澡→坐电车→上班/上学→回家）","goal":"不靠草稿纸，流畅口头输出 2 段 5 句以上的连贯动作描写"},{"day":7,"title":"Day 7：全量终极压力测试","focus":"6 大家族 + 20 组红黑对抗卡 + 错题本全量清空测试","goal":"20 组易混词满分通关，正式解锁 L17–L25 ない形・た形・辞書形全链条！"}],"verbs":[{"id":1,"fam":1,"masu":"買います","kana":"かいます","grp":"Ⅰ类","dict":"買う","dictKana":"かう","wDict":["買る","買つ","買いる"],"nai":"買わない","naiKana":"かわない","wNai":["買あない","買いない","買えない"],"te":"買って","teKana":"かって","wTe":["買いて","買んで","買て"],"ta":"買った","taKana":"かった","wTa":["買いた","買んだ","買た"],"zh":"买","hook":"い结尾促音变って，ない形特别注意い变わ而不是あ。","l22Ex":"昨日買った本","l22Kana":"きのうかったほん","l22Zh":"昨天买的书"},{"id":2,"fam":1,"masu":"会います","kana":"あいます","grp":"Ⅰ类","dict":"会う","dictKana":"あう","wDict":["会る","会く","会いる"],"nai":"会わない","naiKana":"あわない","wNai":["会あない","会いない","会らない"],"te":"会って","teKana":"あって","wTe":["会いて","会んで","会て"],"ta":"会った","taKana":"あった","wTa":["会いた","会んだ","会た"],"zh":"见、会面","hook":"い结尾促音变って，ない形同样是い变わ。","l22Ex":"昨日会った人","l22Kana":"きのうあったひと","l22Zh":"昨天见的人"},{"id":3,"fam":1,"masu":"使います","kana":"つかいます","grp":"Ⅰ类","dict":"使う","dictKana":"つかう","wDict":["使る","使す","使いる"],"nai":"使わない","naiKana":"つかわない","wNai":["使あない","使いない","使えない"],"te":"使って","teKana":"つかって","wTe":["使いて","使んで","使て"],"ta":"使った","taKana":"つかった","wTa":["使いた","使んだ","使た"],"zh":"使用","hook":"い结尾促音变って，变ない形时千万别忘了把い换成わ。","l22Ex":"私が使っているパソコン","l22Kana":"わたしがつかっているぱそこん","l22Zh":"我正在使用的电脑"},{"id":4,"fam":1,"masu":"待ちます","kana":"まちます","grp":"Ⅰ类","dict":"待つ","dictKana":"まつ","wDict":["待る","待う","待いる"],"nai":"待たない","naiKana":"またない","wNai":["待わない","待いない","待ちない"],"te":"待って","teKana":"まって","wTe":["待いて","待んで","待て"],"ta":"待った","taKana":"まった","wTa":["待いた","待んだ","待た"],"zh":"等待","hook":"ち属た行，辞书形变つ，ない形变た，て形促音变って。","l22Ex":"駅で待った時間","l22Kana":"えきでまったじかん","l22Zh":"在车站等的时间"},{"id":5,"fam":1,"masu":"持ちます","kana":"もちます","grp":"Ⅰ类","dict":"持つ","dictKana":"もつ","wDict":["持る","持う","持す"],"nai":"持たない","naiKana":"もたない","wNai":["持わない","持いない","持てない"],"te":"持って","teKana":"もって","wTe":["持いて","持んで","持て"],"ta":"持った","taKana":"もった","wTa":["持いた","持んだ","持た"],"zh":"拿、持有","hook":"看到ち马上想到た行，た・ち・つ・て・と规律走促音。","l22Ex":"私が持っているかばん","l22Kana":"わたしがもっているかばん","l22Zh":"我拿着的包"},{"id":6,"fam":1,"masu":"立ちます","kana":"たちます","grp":"Ⅰ类","dict":"立つ","dictKana":"たつ","wDict":["立る","立う","立いる"],"nai":"立たない","naiKana":"たたない","wNai":["立わない","立いない","立らない"],"te":"立って","teKana":"たって","wTe":["立いて","立んで","立て"],"ta":"立った","taKana":"たった","wTa":["立いた","立んだ","立た"],"zh":"站立","hook":"い・ち・り一家亲，ち变って，辞书形是たつ。","l22Ex":"あそこに立っている人","l22Kana":"あそこにたっているひと","l22Zh":"站在那边的人"},{"id":7,"fam":1,"masu":"取ります","kana":"とります","grp":"Ⅰ类","dict":"取る","dictKana":"とる","wDict":["取う","取つ","取いる"],"nai":"取らない","naiKana":"とらない","wNai":["取ない","取いない","取わない"],"te":"取って","teKana":"とって","wTe":["取て","取いて","取んで"],"ta":"取った","taKana":"とった","wTa":["取た","取いた","取んだ"],"zh":"取、拿","hook":"り前面是お段と，标准Ⅰ类动词，促音变って。","l22Ex":"昨日取った書真","l22Kana":"きのうとったしゃしん","l22Zh":"昨天拍的照片"},{"id":8,"fam":1,"masu":"乗ります","kana":"のります","grp":"Ⅰ类","dict":"乗る","dictKana":"のる","wDict":["乗う","乗つ","乗いる"],"nai":"乗らない","naiKana":"のらない","wNai":["乗ない","乗いない","乗わない"],"te":"乗って","teKana":"のって","wTe":["乗て","乗いて","乗んで"],"ta":"乗った","taKana":"のった","wTa":["乗た","乗いた","乗んだ"],"zh":"乘坐","hook":"り前面是の(お段)，不是Ⅱ类，促音变って。","l22Ex":"毎朝乗る電車","l22Kana":"まいあさのるでんしゃ","l22Zh":"每天早上坐的电车"},{"id":9,"fam":1,"masu":"降ります","kana":"ふります","grp":"Ⅰ类","dict":"降る","dictKana":"ふる","wDict":["降う","降つ","降いる"],"nai":"降らない","naiKana":"ふらない","wNai":["降ない","降いない","降わない"],"te":"降って","teKana":"ふって","wTe":["降て","降いて","降んで"],"ta":"降った","taKana":"ふった","wTa":["降た","降いた","降んだ"],"zh":"下（雨、雪）","hook":"下雨ふります是Ⅰ类(促音って)，别和下车おります(Ⅱ类)搞混。","l22Ex":"昨日降った雪","l22Kana":"きのうふったゆき","l22Zh":"昨天下的雪"},{"id":10,"fam":1,"masu":"帰ります","kana":"かえります","grp":"Ⅰ类","dict":"帰る","dictKana":"かえる","wDict":["帰う","帰つ","帰いる"],"nai":"帰らない","naiKana":"かえらない","wNai":["帰ない","帰いない","帰わない"],"te":"帰って","teKana":"かえって","wTe":["帰て","帰いて","帰んで"],"ta":"帰った","taKana":"かえった","wTa":["帰た","帰いた","帰んだ"],"zh":"回去、回家","hook":"假二类头号陷阱：长得像え段+ります，其实是Ⅰ类促音变って。","l22Ex":"昨日帰った時間","l22Kana":"きのうかえったじかん","l22Zh":"昨天回家的时间"},{"id":11,"fam":1,"masu":"要ります","kana":"いります","grp":"Ⅰ类","dict":"要る","dictKana":"いる","wDict":["要う","要つ","要く"],"nai":"要らない","naiKana":"いらない","wNai":["要ない","要わない","要えない"],"te":"要って","teKana":"いって","wTe":["要て","要いて","要んで"],"ta":"要った","taKana":"いった","wTa":["要た","要いた","要んだ"],"zh":"需要","hook":"假二类陷阱：需要いります是Ⅰ类(要って)，别和在います搞混。","l22Ex":"ビザが要る国","l22Kana":"びざがいるくに","l22Zh":"需要签证的国家"},{"id":12,"fam":1,"masu":"切ります","kana":"きります","grp":"Ⅰ类","dict":"切る","dictKana":"きる","wDict":["切う","切つ","切く"],"nai":"切らない","naiKana":"きらない","wNai":["切ない","切わない","切えない"],"te":"切って","teKana":"きって","wTe":["切て","切いて","切んで"],"ta":"切った","taKana":"きった","wTa":["切た","切いた","切んだ"],"zh":"切、剪","hook":"假二类陷阱：切ります是Ⅰ类(切って)，穿衣きます才是Ⅱ类。","l22Ex":"はさみで切った紙","l22Kana":"はさみできったかみ","l22Zh":"用剪刀剪的纸"},{"id":13,"fam":1,"masu":"走ります","kana":"はしります","grp":"Ⅰ类","dict":"走る","dictKana":"はしる","wDict":["走う","走つ","走いる"],"nai":"走らない","naiKana":"はしらない","wNai":["走ない","走わない","走えない"],"te":"走って","teKana":"はしって","wTe":["走て","走いて","走んで"],"ta":"走った","taKana":"はしった","wTa":["走た","走いた","走んだ"],"zh":"跑、行驶","hook":"假二类陷阱：り前是し(い段)，但必须按Ⅰ类促音变って。","l22Ex":"公園を走っている人","l22Kana":"こうえんをはしっているひと","l22Zh":"在公园跑步的人"},{"id":14,"fam":1,"masu":"入ります","kana":"はいります","grp":"Ⅰ类","dict":"入る","dictKana":"はいる","wDict":["入う","入つ","入す"],"nai":"入らない","naiKana":"はいらない","wNai":["入ない","入わない","入えない"],"te":"入って","teKana":"はいって","wTe":["入て","入いて","入んで"],"ta":"入った","taKana":"はいった","wTa":["入た","入いた","入んだ"],"zh":"进入","hook":"假二类陷阱：り前是い(い段)，却是实打实的Ⅰ类促音变。","l22Ex":"私がよく入る店","l22Kana":"わたしがよくはいるみせ","l22Zh":"我常进的店"},{"id":15,"fam":1,"masu":"知ります","kana":"しります","grp":"Ⅰ类","dict":"知る","dictKana":"しる","wDict":["知う","知つ","知いる"],"nai":"知らない","naiKana":"しらない","wNai":["知ない","知わない","知えない"],"te":"知って","teKana":"しって","wTe":["知て","知いて","知んで"],"ta":"知った","taKana":"しった","wTa":["知た","知いた","知んだ"],"zh":"知道、认识","hook":"假二类高频词：否定是知りません(不知道)，て形促音知って。","l22Ex":"私が知っている人","l22Kana":"わたしがしっているひと","l22Zh":"我认识的人"},{"id":16,"fam":2,"masu":"飲みます","kana":"のみます","grp":"Ⅰ类","dict":"飲む","dictKana":"のむ","wDict":["飲る","飲ぶ","飲ぬ"],"nai":"飲まない","naiKana":"のまない","wNai":["飲いない","飲ばない","飲めない"],"te":"飲んで","teKana":"のんで","wTe":["飲って","飲いて","飲て"],"ta":"飲んだ","taKana":"のんだ","wTa":["飲った","飲いた","飲た"],"zh":"喝","hook":"み・び・に拨音便，み变んで，别忘浊音で。","l22Ex":"朝飲んだコーヒー","l22Kana":"あさのんだこーひー","l22Zh":"早上喝的咖啡"},{"id":17,"fam":2,"masu":"読みます","kana":"よみます","grp":"Ⅰ类","dict":"読む","dictKana":"よむ","wDict":["読る","読ぶ","読ぬ"],"nai":"読まない","naiKana":"よまない","wNai":["読いない","読ばない","読めない"],"te":"読んで","teKana":"よんで","wTe":["読って","読いて","読て"],"ta":"読んだ","taKana":"よんだ","wTa":["読った","読いた","読た"],"zh":"读、阅读","hook":"ま行拨音变んで，辞书形是む。","l22Ex":"昨日読んだ本","l22Kana":"きのうよんだほん","l22Zh":"昨天读的书"},{"id":18,"fam":2,"masu":"休みます","kana":"やすみます","grp":"Ⅰ类","dict":"休む","dictKana":"やすむ","wDict":["休る","休ぶ","休ぬ"],"nai":"休まない","naiKana":"やすまない","wNai":["休いない","休ばない","休めない"],"te":"休んで","teKana":"やすんで","wTe":["休って","休いて","休て"],"ta":"休んだ","taKana":"やすんだ","wTa":["休った","休いた","休た"],"zh":"休息、请假","hook":"み变んで，ない形变まない，辞书形やすむ。","l22Ex":"会社を休んだ日","l22Kana":"かいしゃをやすんだひ","l22Zh":"向公司请假的日子"},{"id":19,"fam":2,"masu":"住みます","kana":"すみます","grp":"Ⅰ类","dict":"住む","dictKana":"すむ","wDict":["住る","住ぶ","住ぬ"],"nai":"住まない","naiKana":"すまない","wNai":["住いない","住ばない","住めない"],"te":"住んで","teKana":"すんで","wTe":["住って","住いて","住て"],"ta":"住んだ","taKana":"すんだ","wTa":["住った","住いた","住た"],"zh":"居住","hook":"拨音便住んで，表达居住状态常搭配ています(住んでいます)。","l22Ex":"私が住んでいる町","l22Kana":"わたしがすんでいるまち","l22Zh":"我居住的城镇"},{"id":20,"fam":2,"masu":"遊びます","kana":"あそびます","grp":"Ⅰ类","dict":"遊ぶ","dictKana":"あそぶ","wDict":["遊る","遊む","遊ぬ"],"nai":"遊ばない","naiKana":"あそばない","wNai":["遊いない","遊まない","遊べない"],"te":"遊んで","teKana":"あそんで","wTe":["遊って","遊いて","遊て"],"ta":"遊んだ","taKana":"あそんだ","wTa":["遊った","遊いた","遊た"],"zh":"玩、游玩","hook":"び属ば行，辞书形变ぶ，ない形变ば，て形拨音变んで。","l22Ex":"子供が遊んでいる公園","l22Kana":"こどもがあそんでいるこうえん","l22Zh":"孩子们正在玩的公园"},{"id":21,"fam":2,"masu":"呼びます","kana":"よびます","grp":"Ⅰ类","dict":"呼ぶ","dictKana":"よぶ","wDict":["呼る","呼む","呼ぬ"],"nai":"呼ばない","naiKana":"よばない","wNai":["呼いない","呼まない","呼べない"],"te":"呼んで","teKana":"よんで","wTe":["呼って","呼いて","呼て"],"ta":"呼んだ","taKana":"よんだ","wTa":["呼った","呼いた","呼た"],"zh":"叫、呼叫","hook":"び变ぶ(辞书形)、ば(ない形)、んで(て形)，浊音要牢记。","l22Ex":"タクシーを呼んだ人","l22Kana":"たくしーをよんだひと","l22Zh":"叫了出租车的人"},{"id":22,"fam":2,"masu":"運びます","kana":"はこびます","grp":"Ⅰ类","dict":"運ぶ","dictKana":"はこぶ","wDict":["運る","運む","運ぬ"],"nai":"運ばない","naiKana":"はこばない","wNai":["運いない","運まない","運べない"],"te":"運んで","teKana":"はこんで","wTe":["運って","運いて","運て"],"ta":"運んだ","taKana":"はこんだ","wTa":["運った","運いた","運た"],"zh":"搬运","hook":"び变拨音んで，和呼ぶ、遊ぶ同属ば行拨音三兄弟。","l22Ex":"昨日運んだ荷物","l22Kana":"きのうはこんだにもつ","l22Zh":"昨天搬运的行李"},{"id":23,"fam":2,"masu":"死にます","kana":"しにます","grp":"Ⅰ类","dict":"死ぬ","dictKana":"しぬ","wDict":["死る","死む","死ぶ"],"nai":"死なない","naiKana":"しなない","wNai":["死いない","死まない","死ねない"],"te":"死んで","teKana":"しんで","wTe":["死って","死いて","死て"],"ta":"死んだ","taKana":"しんだ","wTa":["死った","死いた","死た"],"zh":"死","hook":"な行唯一动词，辞书形是ぬ，て形拨音变んで。","l22Ex":"昔死んだ犬","l22Kana":"むかししんだいぬ","l22Zh":"以前死掉的狗"},{"id":24,"fam":3,"masu":"書きます","kana":"かきます","grp":"Ⅰ类","dict":"書く","dictKana":"かく","wDict":["書る","書ぐ","書す"],"nai":"書かない","naiKana":"かかない","wNai":["書いない","書がない","書けない"],"te":"書いて","teKana":"かいて","wTe":["書って","書いで","書んで"],"ta":"書いた","taKana":"かいた","wTa":["書った","書いだ","書んだ"],"zh":"写","hook":"き变いて(无浊音)，辞书形か行う段く。","l22Ex":"私が書いたレポート","l22Kana":"わたしがかいたれぽーと","l22Zh":"我写的报告"},{"id":25,"fam":3,"masu":"聞きます","kana":"ききます","grp":"Ⅰ类","dict":"聞く","dictKana":"きく","wDict":["聞る","聞ぐ","聞す"],"nai":"聞かない","naiKana":"きかない","wNai":["聞いない","聞がない","聞けない"],"te":"聞いて","teKana":"きいて","wTe":["聞って","聞いで","聞んで"],"ta":"聞いた","taKana":"きいた","wTa":["聞った","聞いだ","聞んだ"],"zh":"听、问","hook":"きイ音便变いて，没有浊音点，辞书形きく。","l22Ex":"昨日聞いたニュース","l22Kana":"きのうきいたにゅーす","l22Zh":"昨天听到的新闻"},{"id":26,"fam":3,"masu":"働きます","kana":"はたらきます","grp":"Ⅰ类","dict":"働く","dictKana":"はたらく","wDict":["働る","働ぐ","働す"],"nai":"働かない","naiKana":"はたらかない","wNai":["働いない","働がない","働けない"],"te":"働いて","teKana":"はたらいて","wTe":["働って","働いで","働んで"],"ta":"働いた","taKana":"はたらいた","wTa":["働った","働いだ","働んだ"],"zh":"工作、劳动","hook":"き直接变いて，ない形变かない。","l22Ex":"私が働いている会社","l22Kana":"わたしがはたらいているかいしゃ","l22Zh":"我工作的公司"},{"id":27,"fam":3,"masu":"歩きます","kana":"あるきます","grp":"Ⅰ类","dict":"歩く","dictKana":"あるく","wDict":["歩る","歩ぐ","歩す"],"nai":"歩かない","naiKana":"あるかない","wNai":["歩いない","歩がない","歩けない"],"te":"歩いて","teKana":"あるいて","wTe":["歩って","歩いで","歩んで"],"ta":"歩いた","taKana":"あるいた","wTa":["歩った","歩いだ","歩んだ"],"zh":"步行、走","hook":"き变いて，た形就是あるいた。","l22Ex":"昨日歩いた道","l22Kana":"きのうあるいたみち","l22Zh":"昨天走过的路"},{"id":28,"fam":3,"masu":"泳ぎます","kana":"およぎます","grp":"Ⅰ类","dict":"泳ぐ","dictKana":"およぐ","wDict":["泳る","泳く","泳す"],"nai":"泳がない","naiKana":"およがない","wNai":["泳いない","泳かない","泳げない"],"te":"泳いで","teKana":"およいで","wTe":["泳って","泳いて","泳んで"],"ta":"泳いだ","taKana":"およいだ","wTa":["泳った","泳いた","泳んだ"],"zh":"游泳","hook":"ぎ带浊音点，变いで/いだ也必须带浊音点。","l22Ex":"昨日泳いだプール","l22Kana":"きのうおよいだぷーる","l22Zh":"昨天游泳的泳池"},{"id":29,"fam":3,"masu":"脱ぎます","kana":"ぬぎます","grp":"Ⅰ类","dict":"脱ぐ","dictKana":"ぬぐ","wDict":["脱る","脱く","脱す"],"nai":"脱がない","naiKana":"ぬがない","wNai":["脱いない","脱かない","脱げない"],"te":"脱いで","teKana":"ぬいで","wTe":["脱って","脱いて","脱んで"],"ta":"脱いだ","taKana":"ぬいだ","wTa":["脱った","脱いた","脱んだ"],"zh":"脱（衣服、鞋等）","hook":"ぎ带浊音，イ音便变いで，辞书形是ぬぐ。","l22Ex":"部屋で脱いだコート","l22Kana":"へやでぬいだこーと","l22Zh":"在房间脱下的外套"},{"id":30,"fam":3,"masu":"行きます","kana":"いきます","grp":"Ⅰ类","dict":"行く","dictKana":"いく","wDict":["行る","行ぐ","行す"],"nai":"行かない","naiKana":"いかない","wNai":["行いない","行がない","行けない"],"te":"行って","teKana":"いって","wTe":["行いて","行いで","行んで"],"ta":"行った","taKana":"いった","wTa":["行いた","行いだ","行んだ"],"zh":"去","hook":"全书唯一特例：虽是き结尾，て/た形却促音变行って/行った。","l22Ex":"昨日行った店","l22Kana":"きのういったみせ","l22Zh":"昨天去的店"},{"id":31,"fam":4,"masu":"話します","kana":"はなします","grp":"Ⅰ类","dict":"話す","dictKana":"はなす","wDict":["話る","話く","話ぬ"],"nai":"話さない","naiKana":"はなさない","wNai":["話しない","話せない","話さないで"],"te":"話して","teKana":"はなして","wTe":["話って","話んで","話いて"],"ta":"話した","taKana":"はなした","wTa":["話った","話んだ","話いた"],"zh":"说话、交谈","hook":"す行结尾最老实，し→す、さ、して、した，完全不发生音便。","l22Ex":"きのう 話した 人は 先生です。","l22Kana":"きのう はなした ひとは せんせいです。","l22Zh":"昨天说话的那个人是老师。"},{"id":32,"fam":4,"masu":"貸します","kana":"かします","grp":"Ⅰ类","dict":"貸す","dictKana":"かす","wDict":["貸る","貸う","貸つ"],"nai":"貸さない","naiKana":"かさない","wNai":["貸しない","貸せない","貸さないで"],"te":"貸して","teKana":"かして","wTe":["貸って","貸いて","貸んで"],"ta":"貸した","taKana":"かした","wTa":["貸った","貸いた","貸んだ"],"zh":"借出","hook":"「貸し」→「貸す」，し直接变して，千万别误判成Ⅱ类。","l22Ex":"友達に 貸した 本は まだ 返ってきません。","l22Kana":"ともだちに かした ほんは まだ かえってきません。","l22Zh":"借给朋友的书还没还回来。"},{"id":33,"fam":4,"masu":"出します","kana":"だします","grp":"Ⅰ类","dict":"出す","dictKana":"だす","wDict":["出る","出く","出む"],"nai":"出さない","naiKana":"ださない","wNai":["出しない","出せない","出さないで"],"te":"出して","teKana":"だして","wTe":["出って","出いて","出んで"],"ta":"出した","taKana":"だした","wTa":["出った","出いた","出んだ"],"zh":"拿出、寄出、提交","hook":"出します看到し音就是Ⅰ类す行，直接变して/した。","l22Ex":"きのう 出した レポートを 先生は 見ましたか。","l22Kana":"きのう だした れぽーとを せんせいは みましたか。","l22Zh":"昨天提交的报告老师看了吗？"},{"id":34,"fam":4,"masu":"消します","kana":"けします","grp":"Ⅰ类","dict":"消す","dictKana":"けす","wDict":["消る","消く","消ぐ"],"nai":"消さない","naiKana":"けさない","wNai":["消しない","消せない","消さないで"],"te":"消して","teKana":"けして","wTe":["消って","消いて","消いで"],"ta":"消した","taKana":"けした","wTa":["消った","消いた","消いだ"],"zh":"关掉（电器）、擦掉、熄灭","hook":"し→す/さ/して/した，把灯关掉（けす）也要记住是Ⅰ类。","l22Ex":"部屋を 出るとき 消した 電気の スイッチは ここです。","l22Kana":"へやを でるとき けした でんきの すいっちは ここです。","l22Zh":"离开房间时关掉的电灯开关在这里。"},{"id":35,"fam":4,"masu":"押します","kana":"おします","grp":"Ⅰ类","dict":"押す","dictKana":"おす","wDict":["押る","押つ","押ぶ"],"nai":"押さない","naiKana":"おさない","wNai":["押しない","押せない","押さないで"],"te":"押して","teKana":"おして","wTe":["押って","押んで","押いて"],"ta":"押した","taKana":"おした","wTa":["押った","押んだ","押いた"],"zh":"按、推","hook":"按电梯按钮「押す」，し结尾老老实实变して/した。","l22Ex":"いま 押した ボタンは ３階の ボタンです。","l22Kana":"いま おした ぼたんは さんがいの ぼたんです。","l22Zh":"刚才按下的按钮是3楼的按钮。"},{"id":36,"fam":4,"masu":"返します","kana":"かえします","grp":"Ⅰ类","dict":"返す","dictKana":"かえす","wDict":["返る","返く","返む"],"nai":"返さない","naiKana":"かえさない","wNai":["返しない","返せない","返さないで"],"te":"返して","teKana":"かえして","wTe":["返って","返いて","返んで"],"ta":"返した","taKana":"かえした","wTa":["返った","返いた","返んだ"],"zh":"归还","hook":"注意与「帰ります(かえる)」区分，「返します」有し音是Ⅰ类す行。","l22Ex":"あした 返す 本を かばんに 入れました。","l22Kana":"あした かえす ほんを かばんに いれました。","l22Zh":"把明天要还的书放进包里了。"},{"id":37,"fam":5,"masu":"食べます","kana":"たべます","grp":"Ⅱ类","dict":"食べる","dictKana":"たべる","wDict":["食べう","食べす","食べく"],"nai":"食べない","naiKana":"たべない","wNai":["食べさない","食べらない","食べれない"],"te":"食べて","teKana":"たべて","wTe":["食べって","食べんで","食べいて"],"ta":"食べた","taKana":"たべた","wTa":["食べった","食べんだ","食べいた"],"zh":"吃","hook":"ます前是え段(べ)，标准Ⅱ类，直接去ます加る/ない/て/た。","l22Ex":"けさ 食べた パンは とても おいしかったです。","l22Kana":"けさ たべた ぱんは とても おいしかったです。","l22Zh":"今天早上吃的面包非常好吃。"},{"id":38,"fam":5,"masu":"寝ます","kana":"ねます","grp":"Ⅱ类","dict":"寝る","dictKana":"ねる","wDict":["寝う","寝す","寝つ"],"nai":"寝ない","naiKana":"ねない","wNai":["寝らない","寝さない","寝れない"],"te":"寝て","teKana":"ねて","wTe":["寝って","寝んで","寝いて"],"ta":"寝た","taKana":"ねた","wTa":["寝った","寝んだ","寝いた"],"zh":"睡觉","hook":"ます前是え段(ね)，直接去ます加る/ない/て/た。","l22Ex":"わたしが 寝る 時間は 毎日 １１時です。","l22Kana":"わたしが ねる じかんは まいにち じゅういちじです。","l22Zh":"我每天睡觉的时间是11点。"},{"id":39,"fam":5,"masu":"教えます","kana":"おしえます","grp":"Ⅱ类","dict":"教える","dictKana":"おしえる","wDict":["教えう","教えす","教えく"],"nai":"教えない","naiKana":"おしえない","wNai":["教えらない","教えさない","教えれない"],"te":"教えて","teKana":"おしえて","wTe":["教えって","教えいて","教えんで"],"ta":"教えた","taKana":"おしえた","wTa":["教えった","教えいた","教えんだ"],"zh":"教、告诉","hook":"ます前是え段(え)，标准Ⅱ类无脑切ます。","l22Ex":"先生に 教えてもらった 言葉を 覚えました。","l22Kana":"せんせいに おしえてもらった ことばを おぼえました。","l22Zh":"记住了老师教给我的单词。"},{"id":40,"fam":5,"masu":"覚えます","kana":"おぼえます","grp":"Ⅱ类","dict":"覚える","dictKana":"おぼえる","wDict":["覚えう","覚えす","覚えむ"],"nai":"覚えない","naiKana":"おぼえない","wNai":["覚えらない","覚えさない","覚えれない"],"te":"覚えて","teKana":"おぼえて","wTe":["覚えって","覚えんで","覚えいて"],"ta":"覚えた","taKana":"おぼえた","wTa":["覚えった","覚えんだ","覚えいた"],"zh":"记住、学会","hook":"ます前是え段(え)，Ⅱ类词干稳定，绝不音便。","l22Ex":"きょう 覚える 漢字は 全部で １０個です。","l22Kana":"きょう おぼえる かんじは ぜんぶで じゅっこです。","l22Zh":"今天要记住的汉字一共有10个。"},{"id":41,"fam":5,"masu":"忘れます","kana":"わすれます","grp":"Ⅱ类","dict":"忘れる","dictKana":"わすれる","wDict":["忘れう","忘れす","忘れく"],"nai":"忘れない","naiKana":"わすれない","wNai":["忘れらない","忘れさない","忘れれない"],"te":"忘れて","teKana":"わすれて","wTe":["忘れって","忘れいて","忘れんで"],"ta":"忘れた","taKana":"わすれた","wTa":["忘れった","忘れいた","忘れんだ"],"zh":"忘记","hook":"ます前是え段(れ)，直接去ます加后缀。","l22Ex":"電車に 忘れた かさを 取りに 行きます。","l22Kana":"でんしゃに わすれた かさを とりに いきます。","l22Zh":"去取忘在电车上的伞。"},{"id":42,"fam":5,"masu":"開けます","kana":"あけます","grp":"Ⅱ类","dict":"開ける","dictKana":"あける","wDict":["開けう","開けす","開けく"],"nai":"開けない","naiKana":"あけない","wNai":["開けらない","開けさない","開けれない"],"te":"開けて","teKana":"あけて","wTe":["開けって","開けいて","開けんで"],"ta":"開けた","taKana":"あけた","wTa":["開けった","開けいた","開けんだ"],"zh":"打开（门、窗、书等）","hook":"ます前是え段(け)，标准Ⅱ类去ます接て/た。","l22Ex":"きのう わたしが 開けた 窓が まだ 開いています。","l22Kana":"きのう わたしが あけた まどが まだ あいています。","l22Zh":"昨天我打开的窗户还开着。"},{"id":43,"fam":5,"masu":"閉めます","kana":"しめます","grp":"Ⅱ类","dict":"閉める","dictKana":"しめる","wDict":["閉めう","閉めす","閉めむ"],"nai":"閉めない","naiKana":"しめない","wNai":["閉めらない","閉めさない","閉めれない"],"te":"閉めて","teKana":"しめて","wTe":["閉めって","閉めんで","閉めいて"],"ta":"閉めた","taKana":"しめた","wTa":["閉めった","閉めんだ","閉めいた"],"zh":"关闭（门、窗等）","hook":"ます前是え段(め)，与開けます成对记，都是Ⅱ类。","l22Ex":"帰るとき 閉める ドアの かぎを 持っていません。","l22Kana":"かえるとき しめる どあの かぎを もっていません。","l22Zh":"我没有带回去时要锁上的门的钥匙。"},{"id":44,"fam":5,"masu":"かけます","kana":"かけます","grp":"Ⅱ类","dict":"かける","dictKana":"かける","wDict":["かけう","かけす","かけく"],"nai":"かけない","naiKana":"かけない","wNai":["かけらない","かけさない","かけれない"],"te":"かけて","teKana":"かけて","wTe":["かけって","かけいて","かけんで"],"ta":"かけた","taKana":"かけた","wTa":["かけった","かけいた","かけんだ"],"zh":"戴（眼镜）、打（电话）","hook":"ます前是え段(け)，L22戴眼镜用かけています，标准Ⅱ类。","l22Ex":"めがねを かけて いる 人は ミラーさんです。","l22Kana":"めがねを かけて いる ひとは みらーさんです。","l22Zh":"戴着眼镜的那个人是米勒先生。"},{"id":45,"fam":5,"masu":"あげます","kana":"あげます","grp":"Ⅱ类","dict":"あげる","dictKana":"あげる","wDict":["あげう","あげす","あげぐ"],"nai":"あげない","naiKana":"あげない","wNai":["あげらない","あげさない","あげれない"],"te":"あげて","teKana":"あげて","wTe":["あげって","あげいで","あげんで"],"ta":"あげた","taKana":"あげた","wTa":["あげった","あげいだ","あげんだ"],"zh":"给（别人）","hook":"ます前是え段(げ)，去ます直接接后缀。","l22Ex":"誕生日に 友達に あげる 時計を 買いました。","l22Kana":"たんじょうびに ともだちに あげる とけいを かいました。","l22Zh":"买了生日要送给朋友的手表。"},{"id":46,"fam":5,"masu":"起きます","kana":"おきます","grp":"特殊Ⅱ类","dict":"起きる","dictKana":"おきる","wDict":["起きく","起きう","起きす"],"nai":"起きない","naiKana":"おきない","wNai":["起きかない","起きらない","起きさない"],"te":"起きて","teKana":"おきて","wTe":["起きてい","起きって","起きいて"],"ta":"起きた","taKana":"おきた","wTa":["起きった","起きいた","起きんだ"],"zh":"起床、发生","hook":"特殊Ⅱ类8词之一：虽然ます前是い段(き)，但按Ⅱ类直接去ます。","l22Ex":"きょう ７時に 起きた 人は わたしだけです。","l22Kana":"きょう しちじに おきた ひとは わたしだけです。","l22Zh":"今天7点起床的人只有我一个。"},{"id":47,"fam":5,"masu":"見ます","kana":"みます","grp":"特殊Ⅱ类","dict":"見る","dictKana":"みる","wDict":["見む","見う","見す"],"nai":"見ない","naiKana":"みない","wNai":["見まない","見らない","見さない"],"te":"見て","teKana":"みて","wTe":["見って","見んで","見いて"],"ta":"見た","taKana":"みた","wTa":["見った","見んだ","見いた"],"zh":"看、观看","hook":"单音节い段特殊Ⅱ类：ます前只有一个假名み，直接去ます。","l22Ex":"きのう 見た 映画は とても おもしろかったです。","l22Kana":"きのう みた えいがは とても おもしろかったです。","l22Zh":"昨天看的电影非常有趣。"},{"id":48,"fam":5,"masu":"借ります","kana":"かります","grp":"特殊Ⅱ类","dict":"借りる","dictKana":"かりる","wDict":["借りう","借りす","借りく"],"nai":"借りない","naiKana":"かりない","wNai":["借りらない","借りさない","借りれない"],"te":"借りて","teKana":"かりて","wTe":["借りって","借りんで","借りいて"],"ta":"借りた","taKana":"かりた","wTa":["借りった","借りんだ","借りいた"],"zh":"借入","hook":"特殊Ⅱ类8词之一：虽然是い段(り)，但绝不是Ⅰ类，直接去ます。","l22Ex":"図書館で 借りた 本は 来週 返します。","l22Kana":"としょかんで かりた ほんは らいしゅう かえします。","l22Zh":"在图书馆借的书下周归还。"},{"id":49,"fam":5,"masu":"浴びます","kana":"あびます","grp":"特殊Ⅱ类","dict":"浴びる","dictKana":"あびる","wDict":["浴びぶ","浴びう","浴びす"],"nai":"浴びない","naiKana":"あびない","wNai":["浴びばない","浴びらない","浴びさない"],"te":"浴びて","teKana":"あびて","wTe":["浴びんで","浴びって","浴びいて"],"ta":"浴びた","taKana":"あびた","wTa":["浴びんだ","浴びった","浴びいた"],"zh":"淋（浴）","hook":"特殊Ⅱ类8词之一：シャワーを浴びます，不要按び变成んで。","l22Ex":"朝 シャワーを 浴びる 時間は １０分ぐらいです。","l22Kana":"あさ しゃわーを あびる じかんは じゅっぷんぐらいです。","l22Zh":"早上淋浴的时间大约是10分钟。"},{"id":50,"fam":5,"masu":"足ります","kana":"たります","grp":"特殊Ⅱ类","dict":"足りる","dictKana":"たりる","wDict":["足りう","足りす","足りく"],"nai":"足りない","naiKana":"たりない","wNai":["足りらない","足りさない","足りれない"],"te":"足りて","teKana":"たりて","wTe":["足りって","足りんで","足りいて"],"ta":"足りた","taKana":"たりた","wTa":["足りった","足りんだ","足りいた"],"zh":"足够、够用","hook":"特殊Ⅱ类8词之一：い段(り)却按Ⅱ类直接去ます。","l22Ex":"お金が 足りない とき、この カードを 使います。","l22Kana":"おかねが たりない とき、この かーどを つかいます。","l22Zh":"钱不够的时候，用这张卡。"},{"id":51,"fam":5,"masu":"降ります","kana":"おります","grp":"特殊Ⅱ类","dict":"降りる","dictKana":"おりる","wDict":["降りう","降りす","降りつ"],"nai":"降りない","naiKana":"おりない","wNai":["降りらない","降りさない","降りれない"],"te":"降りて","teKana":"おりて","wTe":["降りって","降りんで","降りいて"],"ta":"降りた","taKana":"おりた","wTa":["降りった","降りんだ","降りいた"],"zh":"下（车、电车等）","hook":"下车(おりる)是特殊Ⅱ类，注意与下雨(ふる/Ⅰ类)彻底区分。","l22Ex":"わたしが 降りる 駅は 次の 駅です。","l22Kana":"わたしが おりる えきは つぎの えきです。","l22Zh":"我要下车的车站是下一站。"},{"id":52,"fam":5,"masu":"います","kana":"います","grp":"特殊Ⅱ类","dict":"いる","dictKana":"いる","wDict":["いう","いす","いく"],"nai":"いない","naiKana":"いない","wNai":["いらない","いさない","いれない"],"te":"いて","teKana":"いて","wTe":["いって","いんで","いいて"],"ta":"いた","taKana":"いた","wTa":["いった","いんだ","いいた"],"zh":"在、有（人或动物）","hook":"单音节い段特殊Ⅱ类：去ます剩い，直接变いる/いない/いて/いた。","l22Ex":"あそこに いる 人は だれですか。","l22Kana":"あそこに いる ひとは だれですか。","l22Zh":"在那边的人是谁？"},{"id":53,"fam":5,"masu":"着ます","kana":"きます","grp":"特殊Ⅱ类","dict":"着る","dictKana":"きる","wDict":["着く","着う","着す"],"nai":"着ない","naiKana":"きない","wNai":["着かない","着らない","着さない"],"te":"着て","teKana":"きて","wTe":["着って","着いて","着んで"],"ta":"着た","taKana":"きた","wTa":["着った","着いた","着んだ"],"zh":"穿（上衣、大衣等）","hook":"单音节い段特殊Ⅱ类，注意与「来ます(くる/Ⅲ类)」读音相同但汉字与变形完全不同。","l22Ex":"白い シャツを 着て いる 人は 佐藤さんです。","l22Kana":"しろい しゃつを きて いる ひとは さとうさんです。","l22Zh":"穿着白衬衫的那个人是佐藤先生。"},{"id":54,"fam":6,"masu":"来ます","kana":"きます","grp":"Ⅲ类","dict":"来る","dictKana":"くる","wDict":["来う","来す","来く"],"nai":"来ない","naiKana":"こない","wNai":["来らない","来さない","来かない"],"te":"来て","teKana":"きて","wTe":["来って","来いて","来んで"],"ta":"来た","taKana":"きた","wTa":["来った","来いた","来んだ"],"zh":"来","hook":"Ⅲ类只有两个头牌之一：读音会变「き→く→こ→き→き」，死记硬背。","l22Ex":"あした 日本へ 来る 友達を 迎えに 行きます。","l22Kana":"あした にほんへ くる ともだちを むかえに いきます。","l22Zh":"明天去接来日本的朋友。"},{"id":55,"fam":6,"masu":"します","kana":"します","grp":"Ⅲ类","dict":"する","dictKana":"する","wDict":["しう","しす","しく"],"nai":"しない","naiKana":"しない","wNai":["しらない","しさない","しれない"],"te":"して","teKana":"して","wTe":["しって","しんで","しいて"],"ta":"した","taKana":"した","wTa":["しった","しんだ","しいた"],"zh":"做、干","hook":"Ⅲ类大boss「する」，变形固定为する/しない/して/した。","l22Ex":"あした する 仕事が たくさん あります。","l22Kana":"あした する しごとが たくさん あります。","l22Zh":"明天有很多要做的工作。"},{"id":56,"fam":6,"masu":"勉強します","kana":"べんきょうします","grp":"Ⅲ类","dict":"勉強する","dictKana":"べんきょうする","wDict":["勉強しう","勉強しす","勉強しく"],"nai":"勉強しない","naiKana":"べんきょうしない","wNai":["勉強しらない","勉強しさない","勉強しれない"],"te":"勉強して","teKana":"べんきょうして","wTe":["勉強しって","勉強しんで","勉強しいて"],"ta":"勉強した","taKana":"べんきょうした","wTa":["勉強しった","勉強しんだ","勉強しいた"],"zh":"学习","hook":"动作名词+します全是Ⅲ类，直接跟着「します」一起变。","l22Ex":"きのう 勉強した 文法を もう 忘れました。","l22Kana":"きのう べんきょうした ぶんぽうを もう わすれました。","l22Zh":"昨天学的语法已经忘了。"},{"id":57,"fam":6,"masu":"あります","kana":"あります","grp":"Ⅰ类","dict":"ある","dictKana":"ある","wDict":["あう","あす","あく"],"nai":"ない","naiKana":"ない","wNai":["あらない","ありない","あさない"],"te":"あって","teKana":"あって","wTe":["ありて","あんで","あいて"],"ta":"あった","taKana":"あった","wTa":["ありた","あんだ","あいた"],"zh":"有、在（物品）","hook":"特例中的特例：Ⅰ类正常变ある/あって/あった，唯独ない形直接变成「ない」。","l22Ex":"机の 上に ある 本は わたしのです。","l22Kana":"つくえの うえに ある ほんは わたしのです。","l22Zh":"桌子上的书是我的。"},{"id":58,"fam":6,"masu":"はきます","kana":"はきます","grp":"Ⅰ类","dict":"はく","dictKana":"はく","wDict":["はきる","はう","はす"],"nai":"はかない","naiKana":"はかない","wNai":["はきない","はけない","はきらない"],"te":"はいて","teKana":"はいて","wTe":["はって","はきって","はいで"],"ta":"はいた","taKana":"はいた","wTa":["はった","はきった","はいだ"],"zh":"穿（裤子、裙子、鞋等下身衣物）","hook":"L22穿戴注意：き→く/か/いて/いた，き变いて是Ⅰ类く行。","l22Ex":"黒い くつを はいて いる 人は 課長です。","l22Kana":"くろい くつを はいて いる ひとは かちょうです。","l22Zh":"穿着黑皮鞋的那个人是科长。"},{"id":59,"fam":6,"masu":"かぶります","kana":"かぶります","grp":"Ⅰ类","dict":"かぶる","dictKana":"かぶる","wDict":["かぶりる","かぶう","かぶす"],"nai":"かぶらない","naiKana":"かぶらない","wNai":["かぶりない","かぶれない","かぶりらない"],"te":"かぶって","teKana":"かぶって","wTe":["かぶりて","かぶんで","かぶいて"],"ta":"かぶった","taKana":"かぶった","wTa":["かぶりた","かぶんだ","かぶいた"],"zh":"戴（帽子）","hook":"L22穿戴注意：り→る/ら/って/った，促音便Ⅰ类る行。","l22Ex":"帽子を かぶって いる 人は だれですか。","l22Kana":"ぼうしを かぶって いる ひとは だれですか。","l22Zh":"戴着帽子的那个人是谁？"},{"id":60,"fam":6,"masu":"もらいます","kana":"もらいます","grp":"Ⅰ类","dict":"もらう","dictKana":"もらう","wDict":["もらいる","もらす","もらく"],"nai":"もらわない","naiKana":"もらわない","wNai":["もらいない","もらえない","もらあない"],"te":"もらって","teKana":"もらって","wTe":["もらいて","もらんで","もらってて"],"ta":"もらった","taKana":"もらった","wTa":["もらいた","もらんだ","もらいった"],"zh":"得到、收到","hook":"い→う/わ/って/った，记住ない形是「わ」不是「あ」。","l22Ex":"友達に もらった ケーキを 食べました。","l22Kana":"ともだちに もらった けーきを たべました。","l22Zh":"吃了从朋友那里收到的蛋糕。"}],"questions":[{"id":"q_1","stage":1,"tag":"阶梯①·判类排雷","stem":"「食べます」はどのグループですか。（「食べます（吃）」属于哪一类？）","say":"たべます","opts":["Ⅱ类","Ⅰ类","Ⅲ类","无法判断"],"ans":0,"exp":"「ます」前是「べ」（え段假名），符合Ⅱ类动词规则。口诀：ます前え段，稳稳属二类。"},{"id":"q_2","stage":1,"tag":"阶梯①·判类排雷","stem":"「書きます」はどのグループですか。（「書きます（写）」属于哪一类？）","say":"かきます","opts":["Ⅱ类","Ⅰ类","Ⅲ类","特殊Ⅱ类"],"ans":1,"exp":"「ます」前是「き」（い段假名），且不在特殊Ⅱ类词表中，属Ⅰ类动词。口诀：ます前い段，默认属一类。"},{"id":"q_3","stage":1,"tag":"阶梯①·判类排雷","stem":"「起きます」はどのグループですか。（「起きます（起床）」属于哪一类？）","say":"おきます","opts":["Ⅰ类","Ⅲ类","Ⅱ类","假Ⅱ类"],"ans":2,"exp":"虽是「ます」前「き」（い段），但它是特殊Ⅱ类（上一段）动词「起きる（起床）」。口诀：起床洗澡看借来，特殊二类记心怀。"},{"id":"q_4","stage":1,"tag":"阶梯①·判类排雷","stem":"「見ます」はどのグループですか。（「見ます（看）」属于哪一类？）","say":"みます","opts":["Ⅰ类","无法判断","Ⅲ类","Ⅱ类"],"ans":3,"exp":"去掉「ます」后仅剩一个假名「み」，属于特殊Ⅱ类动词。口诀：ます前仅一字，直接归二类。"},{"id":"q_5","stage":1,"tag":"阶梯①·判类排雷","stem":"「帰ります」はどのグループですか。（「帰ります（回去）」属于哪一类？）","say":"かえります","opts":["Ⅰ类","Ⅱ类","Ⅲ类","特殊Ⅱ类"],"ans":0,"exp":"汉字为「帰ります」，虽辞书形「かえる」以eru结尾，但它是著名的假二类（实为Ⅰ类动词）。口诀：要归切走入知，假二类全是一类。"},{"id":"q_6","stage":1,"tag":"阶梯①·判类排雷","stem":"「切ります」はどのグループですか。（「切ります（切、剪）」属于哪一类？）","say":"きります","opts":["Ⅱ类","Ⅰ类","Ⅲ类","特殊Ⅱ类"],"ans":1,"exp":"「切ります（切、剪）」是假二类动词，实属Ⅰ类（辞书形「切る」）。口诀：要归切走入知，假二类全是一类。"},{"id":"q_7","stage":1,"tag":"阶梯①·判类排雷","stem":"「要ります」はどのグループですか。（「要ります（需要）」属于哪一类？）","say":"いります","opts":["Ⅲ类","Ⅱ类","Ⅰ类","特殊Ⅱ类"],"ans":2,"exp":"「要ります（需要）」是假二类动词，实属Ⅰ类动词。口诀：要归切走入知，假二类全是一类。"},{"id":"q_8","stage":1,"tag":"阶梯①·判类排雷","stem":"「走ります」はどのグループですか。（「走ります（跑）」属于哪一类？）","say":"はしります","opts":["特殊Ⅱ类","Ⅱ类","Ⅲ类","Ⅰ类"],"ans":3,"exp":"「走ります（跑）」是假二类动词，实属Ⅰ类动词。口诀：要归切走入知，假二类全是一类。"},{"id":"q_9","stage":1,"tag":"阶梯①·判类排雷","stem":"「入ります」はどのグループですか。（「入ります（进入）」属于哪一类？）","say":"はいります","opts":["Ⅰ类","Ⅱ类","Ⅲ类","特殊Ⅱ类"],"ans":0,"exp":"「入ります（进入）」是假二类动词，实属Ⅰ类动词。口诀：要归切走入知，假二类全是一类。"},{"id":"q_10","stage":1,"tag":"阶梯①·判类排雷","stem":"「知ります」はどのグループですか。（「知ります（知道）」属于哪一类？）","say":"しります","opts":["Ⅱ类","Ⅰ类","Ⅲ类","特殊Ⅱ类"],"ans":1,"exp":"「知ります（知道）」是假二类动词，实属Ⅰ类动词。口诀：要归切走入知，假二类全是一类。"},{"id":"q_11","stage":1,"tag":"阶梯①·判类排雷","stem":"「借ります」はどのグループですか。（「借ります（借入）」属于哪一类？）","say":"かります","opts":["Ⅰ类","Ⅲ类","Ⅱ类","无法判断"],"ans":2,"exp":"「借ります（借入）」是特殊Ⅱ类动词，不要和假二类混淆。口诀：借入二类（かりる），别当一类变。"},{"id":"q_12","stage":1,"tag":"阶梯①·判类排雷","stem":"「浴びます」はどのグループですか。（「浴びます（淋浴）」属于哪一类？）","say":"あびます","opts":["Ⅰ类","无法判断","Ⅲ类","Ⅱ类"],"ans":3,"exp":"「浴びます（淋浴）」是特殊Ⅱ类动词。口诀：起床洗澡看借来，特殊二类记心怀。"},{"id":"q_13","stage":1,"tag":"阶梯①·判类排雷","stem":"「降ります」はどのグループですか。（「降ります（下车）」属于哪一类？）","say":"おります","opts":["Ⅱ类","Ⅰ类","Ⅲ类","假Ⅱ类"],"ans":0,"exp":"「降ります（下车）」是特殊Ⅱ类动词（辞书形「降りる」）。口诀：下车「おります」，特殊二类属。"},{"id":"q_14","stage":1,"tag":"阶梯①·判类排雷","stem":"「できます」はどのグループですか。（「できます（能、会、完成）」属于哪一类？）","say":"できます","opts":["Ⅰ类","Ⅱ类","Ⅲ类","假Ⅱ类"],"ans":1,"exp":"「できます（能、会、完成）」是特殊Ⅱ类动词。口诀：できる能力二类属，去ます直接加。"},{"id":"q_15","stage":1,"tag":"阶梯①·判类排雷","stem":"「足ります」はどのグループですか。（「足ります（足够）」属于哪一类？）","say":"たります","opts":["Ⅰ类","Ⅲ类","Ⅱ类","无法判断"],"ans":2,"exp":"「足ります（足够）」是特殊Ⅱ类动词（辞书形「足りる」）。口诀：足够「たります」，稳稳归二类。"},{"id":"q_16","stage":1,"tag":"阶梯①·判类排雷","stem":"「来ます」はどのグループですか。（「来ます（来）」属于哪一类？）","say":"きます","opts":["Ⅰ类","Ⅱ类","特殊Ⅱ类","Ⅲ类"],"ans":3,"exp":"「来ます（来）」与「します（做）」同属Ⅲ类动词（サ变/カ变）。口诀：来和做，三类就俩窝。"},{"id":"q_17","stage":1,"tag":"阶梯①·判类排雷","stem":"「します」はどのグループですか。（「します（做）」属于哪一类？）","say":"します","opts":["Ⅲ类","Ⅱ类","Ⅰ类","特殊Ⅱ类"],"ans":0,"exp":"「します」是Ⅲ类动词（サ变动词）。口诀：来和做，三类就俩窝。"},{"id":"q_18","stage":1,"tag":"阶梯①·判类排雷","stem":"「勉強します」はどのグループですか。（「勉強します（学习）」属于哪一类？）","say":"べんきょうします","opts":["Ⅰ类","Ⅲ类","Ⅱ类","特殊Ⅱ类"],"ans":1,"exp":"「名词+します」构成的动词全部属于Ⅲ类动词。口诀：名词加します，统统归三类。"},{"id":"q_19","stage":1,"tag":"阶梯①·判类排雷","stem":"「います」はどのグループですか。（「います（有/在，指人或动物）」属于哪一类？）","say":"います","opts":["Ⅰ类","Ⅲ类","Ⅱ类","无法判断"],"ans":2,"exp":"「います（有/在，指人或动物）」去掉「ます」后仅剩「い」一个假名，属特殊Ⅱ类动词。口诀：ます前仅一字，直接归二类。"},{"id":"q_20","stage":1,"tag":"阶梯①·判类排雷","stem":"「あります」はどのグループですか。（「あります（有/在，指无生命物体）」属于哪一类？）","say":"あります","opts":["特殊Ⅱ类","Ⅱ类","Ⅲ类","Ⅰ类"],"ans":3,"exp":"「あります（有/在，指无生命物体）」ます前是「り」，属Ⅰ类动词（注意其ない形特殊为「ない」）。口诀：あります属一类，否定直接变成ない。"},{"id":"q_21","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「書きます」の辞書形はどれですか。（「書きます（写）」的辞书形是哪一个？）","say":"かきます","opts":["かく","かきる","かける","かか"],"ans":0,"exp":"Ⅰ类动词变辞书形：い段假名「き」升至う段「く」。口诀：一类辞书形，い段变う段。"},{"id":"q_22","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「買います」の「ない形」はどれですか。（「買います（买）」的ない形是哪一个？）","say":"かいます","opts":["かいらない","かわない","かない","かうない"],"ans":1,"exp":"Ⅰ类动词「い」结尾变ない形时，防滑条触发：「い」不变成「あ」，而变成「わ」。口诀：い变わ加ない，千万别滑倒。"},{"id":"q_23","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「あります」の「ない形」はどれですか。（「あります（有/在）」的ない形是哪一个？）","say":"あります","opts":["あらない","ありない","ない","あるない"],"ans":2,"exp":"「あります」是唯一特例，ない形直接是「ない」，绝不能变成「あらない」。口诀：あります否定，直接就是ない。"},{"id":"q_24","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「来ます」の辞書形はどれですか。（「来ます（来）」的辞书形是哪一个？）","say":"きます","opts":["きる","ける","くう","くる"],"ans":3,"exp":"Ⅲ类动词「来ます（きます）」的辞书形读作「来る（くる）」。口诀：来ます辞书くる，否定こない。"},{"id":"q_25","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「来ます」の「ない形」はどれですか。（「来ます（来）」的ない形是哪一个？）","say":"きます","opts":["こない","くない","きない","かけない"],"ans":0,"exp":"Ⅲ类动词「来ます」的ない形固定为「来ない（こない）」。口诀：来ます辞书くる，否定こない。"},{"id":"q_26","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「します」の「ない形」はどれですか。（「します（做）」的ない形是哪一个？）","say":"します","opts":["さない","しない","せない","すない"],"ans":1,"exp":"Ⅲ类动词「します」的ない形固定为「しない」。口诀：します辞书する，否定しない。"},{"id":"q_27","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「食べます」の辞書形はどれですか。（「食べます（吃）」的辞书形是哪一个？）","say":"たべます","opts":["たべう","たぶ","たべる","たべない"],"ans":2,"exp":"Ⅱ类动词变辞书形：直接去掉「ます」加「る」。口诀：二类去ます直接加。"},{"id":"q_28","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「見ます」の「ない形」はどれですか。（「見ます（看）」的ない形是哪一个？）","say":"みます","opts":["まない","みらない","みうない","みない"],"ans":3,"exp":"「見ます」属特殊Ⅱ类，直接去「ます」加「ない」。口诀：二类去ます直接加。"},{"id":"q_29","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「帰ります」の「ない形」はどれですか。（「帰ります（回去）」的ない形是哪一个？）","say":"かえります","opts":["かえらない","かえない","かえりない","かえるない"],"ans":0,"exp":"「帰ります」是假二类（实为Ⅰ类），变ない形将「り」降至あ段「ら」加「ない」。口诀：假二类当一类变，り→ら加ない。"},{"id":"q_30","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「飲みます」の辞書形はどれですか。（「飲みます（喝）」的辞书形是哪一个？）","say":"のみます","opts":["のみる","のむ","のま","のめる"],"ans":1,"exp":"Ⅰ类动词「飲みます」：い段「み」升至う段「む」。口诀：一类辞书形，い段变う段。"},{"id":"q_31","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「待ちます」の「ない形」はどれですか。（「待ちます（等待）」的ない形是哪一个？）","say":"まちます","opts":["まちない","まつない","またない","まてない"],"ans":2,"exp":"Ⅰ类动词「待ちます」：い段「ち」降至あ段「た」加「ない」。口诀：ち→た加ない，一类下楼。"},{"id":"q_32","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「話します」の辞書形はどれですか。（「話します（说话）」的辞书形是哪一个？）","say":"はなします","opts":["はなせる","はなしる","はなさ","はなす"],"ans":3,"exp":"Ⅰ类动词「話します」：い段「し」升至う段「す」。口诀：一类辞书形，い段变う段。"},{"id":"q_33","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「泳ぎます」の「ない形」はどれですか。（「泳ぎます（游泳）」的ない形是哪一个？）","say":"およぎます","opts":["およがない","およぎない","およぐない","およげない"],"ans":0,"exp":"Ⅰ类动词「泳ぎます」：い段「ぎ」降至あ段「が」加「ない」。口诀：一类ない形，い段变あ段。"},{"id":"q_34","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「起きます」の辞書形はどれですか。（「起きます（起床）」的辞书形是哪一个？）","say":"おきます","opts":["おく","おきる","おか","おける"],"ans":1,"exp":"「起きます（起床）」属特殊Ⅱ类，直接去「ます」加「る」。口诀：特殊二类去ます直接加る。"},{"id":"q_35","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「借ります」の「ない形」はどれですか。（「借ります（借入）」的ない形是哪一个？）","say":"かります","opts":["からない","かりらない","かりない","かるない"],"ans":2,"exp":"「借ります」属特殊Ⅱ类，直接去「ます」加「ない」。口诀：借入二类，去ます加ない。"},{"id":"q_36","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「会います」の「ない形」はどれですか。（「会います（见面）」的ない形是哪一个？）","say":"あいます","opts":["あうない","あない","あいない","あわない"],"ans":3,"exp":"Ⅰ类动词「会います」含「い」防滑条：「い」变「わ」加「ない」。口诀：い变わ加ない，千万别滑倒。"},{"id":"q_37","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「行きます」の「ない形」はどれですか。（「行きます（去）」的ない形是哪一个？）","say":"いきます","opts":["いかない","いかい","いきない","いくない"],"ans":0,"exp":"Ⅰ类动词「行きます」变ない形正常走电梯：「き」变「か」加「ない」（只有て形特殊）。口诀：行きますない形正常变，き→か加ない。"},{"id":"q_38","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「使います」の「ない形」はどれですか。（「使います（使用）」的ない形是哪一个？）","say":"つかいます","opts":["つかいない","つかわない","つかない","つかうない"],"ans":1,"exp":"Ⅰ类动词「使います」含「い」防滑条：「い」变「わ」加「ない」。口诀：い变わ加ない，千万别滑倒。"},{"id":"q_39","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「寝ます」の辞書形はどれですか。（「寝ます（睡觉）」的辞书形是哪一个？）","say":"ねます","opts":["ぬ","ねう","ねる","ねない"],"ans":2,"exp":"Ⅱ类动词「寝ます」直接去「ます」加「る」。口诀：二类去ます直接加る。"},{"id":"q_40","stage":2,"tag":"阶梯②·电梯辞书&ない","stem":"「切ります」の「ない形」はどれですか。（「切ります（切、剪）」的ない形是哪一个？）","say":"きります","opts":["きない","きりない","きるない","きらない"],"ans":3,"exp":"「切ります」是假二类（实为Ⅰ类），变ない形将「り」降至あ段「ら」加「ない」。口诀：假二类当一类变，り→ら加ない。"},{"id":"q_41","stage":3,"tag":"阶梯③·て形音便","stem":"「買います」の「て形」はどれですか。（「買います（买）」的て形是哪一个？）","say":"かいます","opts":["かって","かいて","かんで","かして"],"ans":0,"exp":"Ⅰ类动词「い/ち/り」发生促音便，变为「って」。口诀：いちり，促音って。"},{"id":"q_42","stage":3,"tag":"阶梯③·て形音便","stem":"「待ちます」の「て形」はどれですか。（「待ちます（等待）」的て形是哪一个？）","say":"まちます","opts":["まちて","まって","まんで","まいて"],"ans":1,"exp":"Ⅰ类动词「ち」发生促音便，变为「って」。口诀：いちり，促音って。"},{"id":"q_43","stage":3,"tag":"阶梯③·て形音便","stem":"「帰ります」の「て形」はどれですか。（「帰ります（回去）」的て形是哪一个？）","say":"かえります","opts":["かえて","かえりて","かえって","かえんで"],"ans":2,"exp":"「帰ります」是假二类（实为Ⅰ类），「り」发生促音便变为「って」。口诀：假二类当一类，り变って。"},{"id":"q_44","stage":3,"tag":"阶梯③·て形音便","stem":"「飲みます」の「て形」はどれですか。（「飲みます（喝）」的て形是哪一个？）","say":"のみます","opts":["のみて","のって","のいて","のんで"],"ans":3,"exp":"Ⅰ类动词「み/び/に」发生拨音便，变为「んで」。口诀：みびに，拨音んで。"},{"id":"q_45","stage":3,"tag":"阶梯③·て形音便","stem":"「遊びます」の「て形」はどれですか。（「遊びます（玩）」的て形是哪一个？）","say":"あそびます","opts":["あそんで","あそびて","あそって","あそいて"],"ans":0,"exp":"Ⅰ类动词「び」发生拨音便，变为「んで」。口诀：みびに，拨音んで。"},{"id":"q_46","stage":3,"tag":"阶梯③·て形音便","stem":"「書きます」の「て形」はどれですか。（「書きます（写）」的て形是哪一个？）","say":"かきます","opts":["かって","かいて","かいで","かして"],"ans":1,"exp":"Ⅰ类动词「き」发生い音便，变为「いて」。口诀：き变いて，ぎ变いで。"},{"id":"q_47","stage":3,"tag":"阶梯③·て形音便","stem":"「泳ぎます」の「て形」はどれですか。（「泳ぎます（游泳）」的て形是哪一个？）","say":"およぎます","opts":["およぎて","およいて","およいで","およって"],"ans":2,"exp":"Ⅰ类动词「ぎ」发生浊音い音便，变为「いで」。口诀：き变いて，ぎ变いで。"},{"id":"q_48","stage":3,"tag":"阶梯③·て形音便","stem":"「行きます」の「て形」はどれですか。（「行きます（去）」的て形是哪一个？）","say":"いきます","opts":["いいて","いきって","いきで","いって"],"ans":3,"exp":"「行きます」是Ⅰ类て形唯一特例，不按「き→いて」，而促音便为「行って（いって）」。口诀：去哪「行きます」，特殊变いって。"},{"id":"q_49","stage":3,"tag":"阶梯③·て形音便","stem":"「話します」の「て形」はどれですか。（「話します（说话）」的て形是哪一个？）","say":"はなします","opts":["はなして","はなって","はないて","はなんで"],"ans":0,"exp":"Ⅰ类动词「し」不发生音便，直接去「ます」加「て」。口诀：し不变，直接して。"},{"id":"q_50","stage":3,"tag":"阶梯③·て形音便","stem":"「起きます」の「て形」はどれですか。（「起きます（起床）」的て形是哪一个？）","say":"おきます","opts":["おいて","おきて","おって","おんで"],"ans":1,"exp":"「起きます」属特殊Ⅱ类动词，直接去「ます」加「て」，绝不发生い音便。口诀：特殊二类去ます直接加て。"},{"id":"q_51","stage":3,"tag":"阶梯③·て形音便","stem":"行きます（いきます）的「て形」是？","say":"いきます","opts":["いで","いいて","いって","いきて"],"ans":2,"exp":"「行きます」是Ⅰ类（五段）动词「き」结尾的唯一例外，不发生い音便，而是促音便「いって」。口诀：去（行きます）要特别记，不走い音便走促音「いって」。"},{"id":"q_52","stage":3,"tag":"阶梯③·て形音便","stem":"急ぎます（いそぎます）的「て形」是？","say":"いそぎます","opts":["いそって","いそいて","いそぎて","いそいで"],"ans":3,"exp":"Ⅰ类动词ます前是「ぎ」，发生浊音的い音便「いで」，即「いそいで」。口诀：き变いて，ぎ变いで，浊音别丢点。"},{"id":"q_53","stage":3,"tag":"阶梯③·て形音便","stem":"運びます（はこびます）的「て形」是？","say":"はこびます","opts":["はこんで","はこびて","はこって","はこいで"],"ans":0,"exp":"Ⅰ类动词ます前是「び」，属于「み・び・に」组，拨音便后接浊音「で」，即「はこんで」。口诀：みびに变んで，拨音后面带浊点。"},{"id":"q_54","stage":3,"tag":"阶梯③·て形音便","stem":"消します（けします）的「て形」是？","say":"けします","opts":["けって","けして","けいて","けしって"],"ans":1,"exp":"Ⅰ类动词ます前是「し」，不发生音便，直接去ます加て，即「けして」。口诀：し字最省心，去ます直接加て。"},{"id":"q_55","stage":3,"tag":"阶梯③·て形音便","stem":"浴びます（あびます）的「て形」是？","say":"あびます","opts":["あって","あんで","あびて","あびって"],"ans":2,"exp":"「浴びます」是经典的Ⅱ类（一段）特殊例外动词，虽是い段假名「び」前接ます，但按Ⅱ类变化，直接去ます加て。口诀：洗澡（あびます）是二类例外，直接去ます变あびて。"},{"id":"q_56","stage":3,"tag":"阶梯③·て形音便","stem":"帰ります（かえります）的「て形」是？","say":"かえります","opts":["かえんで","かえりて","かえいで","かえって"],"ans":3,"exp":"「帰ります」虽然ます前是え段「え」+「り」，但是Ⅰ类（五段）特殊例外动词，属于「い・ち・り」促音便，变为「かえって」。口诀：回家（かえります）是一类例外，い・ち・り促音变って。"},{"id":"q_57","stage":3,"tag":"阶梯③·て形音便","stem":"遊びます（あそびます）的「て形」是？","say":"あそびます","opts":["あそんで","あそびて","あそって","あそいて"],"ans":0,"exp":"Ⅰ类动词ます前是「び」，属于「み・び・に」拨音便组，变为「あそんで」。口诀：みびに变んで，遊び变あそんで。"},{"id":"q_58","stage":3,"tag":"阶梯③·て形音便","stem":"置きます（おきます）的「て形」是？","say":"おきます","opts":["おって","おいて","おいで","おきて"],"ans":1,"exp":"Ⅰ类动词「置きます（放）」ます前是「き」，发生い音便变为「おいて」（注意与Ⅱ类例外「起きます→おきて」区分）。口诀：放置是一类，き变いて变おいて。"},{"id":"q_59","stage":3,"tag":"阶梯③·て形音便","stem":"待ちます（まちます）的「て形」是？","say":"まちます","opts":["まいで","まちて","まって","まんで"],"ans":2,"exp":"Ⅰ类动词ます前是「ち」，属于「い・ち・り」促音便组，变为「まって」。口诀：いちり变って，ち字变小っ再加て。"},{"id":"q_60","stage":3,"tag":"阶梯③·て形音便","stem":"借ります（かります）的「て形」是？","say":"かります","opts":["かんで","かって","かりって","かりて"],"ans":3,"exp":"「借ります（借入）」是Ⅱ类特殊例外动词，直接去ます加て变为「かりて」（注意与「買います→かって」区分）。口诀：借入是二类例外，直接去ます变かりて。"},{"id":"q_61","stage":4,"tag":"阶梯④·た形与普通形","stem":"行きます（いきます）的「た形」是？","say":"いきます","opts":["いった","いいた","いだ","いきた"],"ans":0,"exp":"「た形」与「て形」规则完全相同，把「いって」的「て」换成「た」即可，即「いった」。口诀：て形た形双胞胎，て换た来で换だ。"},{"id":"q_62","stage":4,"tag":"阶梯④·た形与普通形","stem":"あります的「た形」是？","say":"あります","opts":["ありた","あった","あんだ","あいた"],"ans":1,"exp":"「あります」是Ⅰ类动词，ます前是「り」，促音便「あって」把「て」换成「た」变为「あった」。口诀：あります是いちり组，促音变あった。"},{"id":"q_63","stage":4,"tag":"阶梯④·た形与普通形","stem":"来ます（きます）的「た形」是？","say":"きます","opts":["こた","くた","きた","きった"],"ans":2,"exp":"Ⅲ类（カ变）动词「来ます」的「て形」是「きて」，「た形」读作「きた」（注意ない形是こない、辞书形是くる）。口诀：来ます三类变，て形きてた形きた。"},{"id":"q_64","stage":4,"tag":"阶梯④·た形与普通形","stem":"飲みます（のみます）的「た形」是？","say":"のみます","opts":["のった","のんた","のみた","のんだ"],"ans":3,"exp":"「飲みます」的「て形」是「のんで」，浊音「で」直接换成浊音「だ」，即「のんだ」。口诀：で换だ，拨音浊点不分开。"},{"id":"q_65","stage":4,"tag":"阶梯④·た形与普通形","stem":"泳ぎます（およぎます）的「た形」是？","say":"およぎます","opts":["およいだ","およいた","およぎた","およんだ"],"ans":0,"exp":"「泳ぎます」的「て形」是「およいで」，将「で」换成「だ」，即「およいだ」。口诀：ぎ变いで也变いだ，浊音一路跟着走。"},{"id":"q_66","stage":4,"tag":"阶梯④·た形与普通形","stem":"書きます（かきます）的「た形」是？","say":"かきます","opts":["かいだ","かいた","かきた","かった"],"ans":1,"exp":"「書きます」的「て形」是「かいて」，将「て」换成「た」，即「かいた」。口诀：き变いて也变いた，清音对清音。"},{"id":"q_67","stage":4,"tag":"阶梯④·た形与普通形","stem":"見ます（みます）的「た形」是？","say":"みます","opts":["みんだ","みった","みた","みいた"],"ans":2,"exp":"「見ます」是Ⅱ类特殊例外动词，去ます直接加「た」，变为「みた」。口诀：看（みます）是二类例外，去ます直接加た。"},{"id":"q_68","stage":4,"tag":"阶梯④·た形与普通形","stem":"勉強します（べんきょうします）的「た形」是？","say":"べんきょうします","opts":["べんきょうさった","べんきょうしった","べんきょうしだ","べんきょうした"],"ans":3,"exp":"Ⅲ类（サ变）动词「～します」去ます直接加「た」，变为「べんきょうした」。口诀：します是三类，た形统一变した。"},{"id":"q_69","stage":4,"tag":"阶梯④·た形与普通形","stem":"「食べません」（たべません）的普通形（现在否定）是？","say":"たべません","opts":["たべない","たべらない","たべなかった","たべてない"],"ans":0,"exp":"Ⅱ类动词「食べます」的普通形否定（ない形）直接去ます加「ない」，即「たべない」。口诀：二类否定最简单，去ます直接加ない。"},{"id":"q_70","stage":4,"tag":"阶梯④·た形与普通形","stem":"「買いませんでした」（かいませんでした）的普通形（过去否定）是？","say":"かいませんでした","opts":["かいなかった","かわなかった","かなかった","かわないだった"],"ans":1,"exp":"Ⅰ类动词「買います」的ない形是「かわない」（い→わ），过去否定把「ない」变成「なかった」，即「かわなかった」。口诀：ない变なかった，い段前变あ段（い变わ）。"},{"id":"q_71","stage":4,"tag":"阶梯④·た形与普通形","stem":"「ありません」的普通形（现在否定）是？","say":"ありません","opts":["ありない","あらない","ない","なかった"],"ans":2,"exp":"「あります」的普通形否定是特殊词「ない」，不是「あらない」。口诀：あります否定最特别，直接记住就是ない。"},{"id":"q_72","stage":4,"tag":"阶梯④·た形与普通形","stem":"「ありませんでした」的普通形（过去否定）是？","say":"ありませんでした","opts":["ありなかった","あらなかった","ないだった","なかった"],"ans":3,"exp":"「ない」的过去形是「なかった」，因此「ありませんでした」的普通形是「なかった」。口诀：过去否定看ない，ない去い加かった。"},{"id":"q_73","stage":4,"tag":"阶梯④·た形与普通形","stem":"「来ません」（きません）的普通形（现在否定）是？","say":"きません","opts":["こない","きない","くない","こらない"],"ans":0,"exp":"Ⅲ类动词「来ます」的ない形读作「こない」，是日语里必须单独背诵的高频特殊变形。口诀：来ます否定读こない，千万别读成きない。"},{"id":"q_74","stage":4,"tag":"阶梯④·た形与普通形","stem":"「しませんでした」的普通形（过去否定）是？","say":"しませんでした","opts":["さなかった","しなかった","しないだった","したなかった"],"ans":1,"exp":"Ⅲ类动词「します」的ない形是「しない」，过去否定把「ない」变成「なかった」，即「しなかった」。口诀：します否定しない，过去否定しなかった。"},{"id":"q_75","stage":4,"tag":"阶梯④·た形与普通形","stem":"「いいです」的普通形（过去肯定）是？","say":"いいです","opts":["いいだった","いかった","よかった","よくなかった"],"ans":2,"exp":"「いいです」变形时必须回到原形「よい」，过去肯定为「よかった」。口诀：いい变化回よい，过去肯定よかった。"},{"id":"q_76","stage":4,"tag":"阶梯④·た形与普通形","stem":"「いいです」的普通形（现在否定）是？","say":"いいです","opts":["よかった","いくない","いいじゃない","よくない"],"ans":3,"exp":"「いいです」回到「よい」变形，现在否定是「よくない」。口诀：い形容词去い加くない，いい变よくない。"},{"id":"q_77","stage":4,"tag":"阶梯④·た形与普通形","stem":"「静かでした」（しずかでした）的普通形（过去肯定）是？","say":"しずかでした","opts":["しずかだった","しずかかった","しずかであった","しずかだ"],"ans":0,"exp":"な形容词「静か（だ）」的过去肯定普通形是「だった」，即「しずかだった」。口诀：名词な形是一伙，でした普通变だった。"},{"id":"q_78","stage":4,"tag":"阶梯④·た形与普通形","stem":"「雨じゃありません」（あめじゃありません）的普通形（现在否定）是？","say":"あめじゃありません","opts":["あめない","あめじゃない","あめではないだ","あめじゃなかった"],"ans":1,"exp":"名词的现在否定普通形把「じゃありません」换成「じゃない」，即「あめじゃない」。口诀：名词否定じゃありません，普通形直接换じゃない。"},{"id":"q_79","stage":4,"tag":"阶梯④·た形与普通形","stem":"「高かったです」（たかかったです）的普通形（过去肯定）是？","say":"たかかったです","opts":["たかいだった","たかだった","たかかった","たかくなかった"],"ans":2,"exp":"い形容词普通形只需直接去掉句尾的「です」，即「たかかった」。口诀：い形普通最省力，去掉句尾です就行。"},{"id":"q_80","stage":4,"tag":"阶梯④·た形与普通形","stem":"「飲みません」（のみません）的普通形（现在否定）是？","say":"のみません","opts":["のむない","のみない","のまなかった","のまない"],"ans":3,"exp":"Ⅰ类动词「飲みます」ます前是「み」（い段），变あ段「ま」后加「ない」，即「のまない」。口诀：一类ない形变あ段，み变ま再加ない。"},{"id":"q_81","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"「わたしが（ ）ケーキはおいしいです。」（我做的蛋糕很好吃）","say":"わたしがつくったケーキはおいしいです","opts":["つくった","つくるだ","つくって","つくります"],"ans":0,"exp":"L22连体修饰名词「ケーキ」，修饰从句必须用普通形，且已经做好的蛋糕用过去式「つくった」，从句主语用「が」不用「は」。口诀：修饰名词普通形，从句主语要用が。"},{"id":"q_82","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L22连体修饰：表达「我母亲做的料理」时，括号里应填？「母（ ）作った料理」","say":"ははがつくったりょうり","opts":["は","が","を","に"],"ans":1,"exp":"L22重点语法：在修饰名词的连体修饰从句中，主语必须用「が」，不能用「は」。口诀：大主语用は，从句里的小主语用が。"},{"id":"q_83","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"「あそこで（ ）人はミラーさんです。」（在那边站着的人是米勒先生）","say":"あそこでたっているひとはミラーさんです","opts":["たって","たっています","たっている","たった"],"ans":2,"exp":"描述某人当前的状态或动作修饰名词「人」，需用「ている」的普通形「たっている」。口诀：正在状态修饰人，ている普通放前面。"},{"id":"q_84","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"穿戴动词实战：「衬衫（シャツ）」（上半身衣物）应该用哪个动词的「ています」形？","say":"シャツをきています","opts":["きた","きます","きて","きています"],"ans":3,"exp":"上半身衣物用「着ます（きます）」，表示当前穿着状态必须用「きています」。口诀：穿衣状态用ている，上身着る变きています。"},{"id":"q_85","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"穿戴动词实战：「帽子（ぼうし）」（戴在头上）表示「正戴着帽子」是？","say":"ぼうしをかぶっています","opts":["かぶっています","かぶります","かぶって","かぶった"],"ans":0,"exp":"戴帽子用「かぶります」，Ⅰ类促音便「かぶって」，表示状态用「かぶっています」。口诀：头上戴帽かぶる，状态かぶっています。"},{"id":"q_86","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"穿戴动词实战：「鞋子（くつ）」（穿在下半身/脚上）表示「正穿着鞋子」是？","say":"くつをはいています","opts":["はきます","はいています","はいて","はいた"],"ans":1,"exp":"裤子、裙子、鞋子、袜子用「はきます」，Ⅰ类い音便「はいて」，状态用「はいています」。口诀：下身鞋袜裤はく，状态はいています。"},{"id":"q_87","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"穿戴动词实战：「眼镜（めがね）」（挂在脸上）表示「正戴着眼镜」是？","say":"めがねをかけています","opts":["かけて","かけます","かけています","かけた"],"ans":2,"exp":"戴眼镜用「かけます」，Ⅱ类动词直接去ます变「かけて」，状态用「かけています」。口诀：眼镜挂着かける，状态かけています。"},{"id":"q_88","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"穿戴动词实战：「领带（ネクタイ）」（系在脖子上）表示「正系着领带」是？","say":"ネクタイをしています","opts":["した","します","して","しています"],"ans":3,"exp":"领带、手表、饰品等用「します」，表示当前戴着的状态用「しています」。口诀：饰品领带用する，状态统一しています。"},{"id":"q_89","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L23「とき」：「日本へ（ ）とき、このカメラを買いました。」（去日本之后/到达日本时买了这台相机）","say":"にほんへいったときこのカメラをかいました","opts":["いった","いく","いって","いきます"],"ans":0,"exp":"动作已完成（已到达日本之后才买），「とき」前用た形「いった」（若用「いく」则表示去日本之前在出发地买）。口诀：事后用た形，事前用辞书形。"},{"id":"q_90","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L23「とき」：「（ ）とき、電気を消します。」（睡觉前关灯／表达睡觉的时候）","say":"ねるときでんきをけします","opts":["ねた","ねる","ねて","ねます"],"ans":1,"exp":"关灯在睡着之前完成，「とき」前用辞书形「ねる」。口诀：动作未完成前，とき前面辞书形。"},{"id":"q_91","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L23「と」：「このボタンを（ ）と、おつりが出ます。」（一按这个按钮，就会找零）","say":"このボタンをおすとおつりがでます","opts":["おして","おした","おす","おします"],"ans":2,"exp":"L23自然法则与机械必然结果「と」，前面必须接动词辞书形「おす」。口诀：一……就……用と，前面必须辞书形。"},{"id":"q_92","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L23「と」：「道を（ ）と、左に銀行があります。」（转弯后左边就有银行）","say":"みちをまがるとひだりにぎんこうがあります","opts":["まがります","まがった","まがって","まがる"],"ans":3,"exp":"指路说明必然会看到的结果时，「と」前接辞书形「まがる」。口诀：指路必然结果と，前面动词辞书形。"},{"id":"q_93","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L25「たら」：「雨が（ ）たら、出かけません。」（如果下雨就不出门）","say":"あめがふったらでかけません","opts":["ふっ","ふり","ふって","ふる"],"ans":0,"exp":"「たら」接在た形后直接加「ら」。「降ります（ふります）」た形是「ふった」，加「ら」即为「ふったら」。口诀：たら就是た形加ら，降ります变ふったら。"},{"id":"q_94","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L25「たら」：「駅に（ ）たら、電話してください。」（到车站后请打电话）","say":"えきについたらでんわしてください","opts":["つき","つい","ついて","つく"],"ans":1,"exp":"「着きます（つきます）」是Ⅰ类い音便，た形是「ついた」，接「ら」为「ついたら」。口诀：到达着きます，变ついた再加ら。"},{"id":"q_95","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L25「たら」：「時間が（ ）たら、行きます。」（如果有时间我就去）","say":"じかんがあったらいきます","opts":["あって","あり","あっ","ある"],"ans":2,"exp":"「あります」た形是「あった」，直接加「ら」构成条件形「あったら」。口诀：ありますた形あった，条件形就是あったら。"},{"id":"q_96","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L25「たら」：「（ ）たら、買いません。」（如果贵的话就不买）","say":"たかかったらかいません","opts":["たかだっ","たかい","たかくて","たかかっ"],"ans":3,"exp":"い形容词「たら」由过去形「たかかった」加「ら」构成，即「たかかったら」。口诀：い形たら，かった直接加个ら。"},{"id":"q_97","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L25「ても」：「雨が（ ）ても、行きます。」（即使下雨我也去）","say":"あめがふってもいきます","opts":["ふっ","ふり","ふった","ふる"],"ans":0,"exp":"「ても」接在动词て形后直接加「も」。「降ります」て形是「ふって」，加「も」即为「ふっても」。口诀：ても就是て形加も，降ります变ふっても。"},{"id":"q_98","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L25「ても」：「（ ）ても、買います。」（即使贵我也要买）","say":"たかくてもかいます","opts":["たかい","たかく","たかった","たかで"],"ans":1,"exp":"い形容词「ても」把词尾「い」换成「く」，再加「ても」，即「たかくても」。口诀：い形ても，去い加く再加ても。"},{"id":"q_99","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L25「ても」：「（ ）ても、いいですか。」（即使不忙也可以吗？／「忙しくない」的ても形）","say":"いそがしくなくてもいいですか","opts":["いそがしくなくて","いそがしくない","いそがしくなく","いそがしかった"],"ans":2,"exp":"否定形「ない」视同い形容词，去「い」加「くても」，即「いそがしくなくても」。口诀：ない变なくても，否定让步很顺口。"},{"id":"q_100","stage":5,"tag":"阶梯⑤·L22-25实战","stem":"L25「ても」：名词/な形容词的「ても」形式是「でも」。「日曜日（ ）、働きます。」（即使是星期天也要工作）","say":"にちようびでもはたらきます","opts":["なら","ても","だったら","でも"],"ans":3,"exp":"名词和な形容词表示「即使……也……」时，直接加「でも」。口诀：名词な形用でも，动词い形用ても。"}]};
+
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const DEFAULT_STATE = {
+  tab: "sm2",
+  ttsRate: 1.0,
+  sm2Master: {},
+  schedDone: {},
+  bestStreak: 0,
+  retryIds: [],
+  qAns: {},
+  notes: ""
+};
+let st = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return Object.assign({}, DEFAULT_STATE, raw, {
+      sm2Master: Object.assign({}, raw.sm2Master || {}),
+      schedDone: Object.assign({}, raw.schedDone || {}),
+      retryIds: Array.isArray(raw.retryIds) ? raw.retryIds : [],
+      qAns: Object.assign({}, raw.qAns || {})
+    });
+  } catch { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+})();
+function saveState(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch {}
+  refreshStats();
+}
+
+/* ==================== TTS ==================== */
+function pickBestJaVoice(){
+  if (!("speechSynthesis" in window)) return null;
+  const vs = window.speechSynthesis.getVoices() || [];
+  const ja = vs.filter(v => v.lang && v.lang.toLowerCase().replace("_","-").startsWith("ja"));
+  const bad = ["kyoko","otoya","compact","samantha"];
+  return ja.find(v => !bad.some(b => v.name.toLowerCase().includes(b))) || ja[0] || null;
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = pickBestJaVoice;
+function speakJa(text){
+  if (!text || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP";
+    u.rate = st.ttsRate || 1.0;
+    const v = pickBestJaVoice();
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]");
+  if (b) { e.stopPropagation(); speakJa(b.getAttribute("data-say")); }
+});
+const rateBtn = document.getElementById("rateBtn");
+function applyRate(){ rateBtn.innerHTML = "<span class='emo'>🔊</span> 语速：" + (st.ttsRate === 0.75 ? "0.75x 慢" : "1.0x"); }
+rateBtn.onclick = () => { st.ttsRate = st.ttsRate === 1.0 ? 0.75 : 1.0; applyRate(); saveState(); };
+
+/* ==================== TABS ==================== */
+function switchTab(tid){
+  st.tab = tid;
+  document.querySelectorAll("#mainTabs .tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tid));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tid));
+  saveState();
+}
+document.getElementById("mainTabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]");
+  if (b) switchTab(b.dataset.tab);
+});
+
+/* ==================== 1. SM-2 闭卷提取机 & 7天表 ==================== */
+let sm2Fam = 0, sm2Queue = [], sm2Cur = null, sm2Revealed = false;
+const SM2_FORMS = [
+  { key:"dict", kanaKey:"dictKana", label:"3楼 辞书形" },
+  { key:"nai", kanaKey:"naiKana", label:"1楼 ない形" },
+  { key:"te", kanaKey:"teKana", label:"て形音便" },
+  { key:"ta", kanaKey:"taKana", label:"た形双胞胎" }
+];
+function nextSm2(){
+  const pool = sm2Fam === 0 ? DATA.verbs : DATA.verbs.filter(v => v.fam === sm2Fam);
+  let chosen;
+  if (sm2Queue.length && sm2Queue[0].wait <= 0) {
+    const it = sm2Queue.shift();
+    chosen = DATA.verbs.find(v => v.id === it.vid) || pool[0];
+  } else {
+    sm2Queue.forEach(x => x.wait--);
+    const unm = pool.filter(v => !st.sm2Master[v.id]);
+    const src = unm.length ? unm : pool;
+    chosen = src[Math.floor(Math.random() * src.length)];
+  }
+  const f = SM2_FORMS[Math.floor(Math.random() * SM2_FORMS.length)];
+  sm2Cur = { v: chosen, f };
+  sm2Revealed = false;
+  renderSm2();
+}
+function renderSm2(){
+  const mc = DATA.verbs.filter(v => st.sm2Master[v.id]).length;
+  document.getElementById("sm2MasterBadge").textContent = `肌肉反射 ${mc}/${DATA.verbs.length} 词`;
+  document.getElementById("sm2QueueBadge").textContent = `待复查 ${sm2Queue.length}`;
+  const stage = document.getElementById("sm2Stage");
+  if (!stage || !sm2Cur) return;
+  const { v, f } = sm2Cur;
+  stage.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <div>
+        <span class="badge b-blue">${esc(v.grp)}</span>
+        <strong class="jp" lang="ja" style="font-size:1.35rem;margin-left:6px">${esc(v.masu)}</strong>
+        <span style="color:#475569;font-size:.88rem">（${esc(v.kana)} · ${esc(v.zh)}）</span>
+      </div>
+      <button class="btn-tts" type="button" data-say="${esc(v.kana)}">🔊 听题</button>
+    </div>
+    <div style="font-size:.96rem;font-weight:800;color:#065f46;margin-bottom:8px">请闭卷默念或写出它的：【${f.label}】</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+      <input type="text" class="fill-in jp" placeholder="可先手打平假名测试自己，再点揭晓" autocomplete="off" autocapitalize="off">
+      <button class="btn btn-primary" id="sm2RevealBtn" type="button">👁️ 揭晓答案</button>
+    </div>
+    <div id="sm2AnsBox" class="${sm2Revealed ? "" : "hidden"}" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-top:6px">
+      <div style="font-size:1.1rem;font-weight:800;color:#1e3a8a">
+        正解：<span class="jp" lang="ja">${esc(v[f.key])}（${esc(v[f.kanaKey])}）</span>
+        <button class="btn-tts" type="button" data-say="${esc(v[f.kanaKey])}">🔊</button>
+      </div>
+      <div style="font-size:.82rem;color:#334155;margin:4px 0"><b>记忆钩子：</b>${esc(v.hook)}</div>
+      <div style="font-size:.8rem;color:#475569;margin-bottom:8px"><b>L22 例句：</b><span class="jp" lang="ja">${esc(v.l22Ex)}</span>（${esc(v.l22Zh)}） <button class="btn-tts" type="button" data-say="${esc(v.l22Kana)}">🔊</button></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-ok" data-sm2rate="easy" type="button">😎 秒出（已掌握）</button>
+        <button class="btn btn-warn" data-sm2rate="mid" type="button">🤔 犹豫（5题后复查）</button>
+        <button class="btn btn-bad" data-sm2rate="hard" type="button">😵 忘光（2题后强推）</button>
+      </div>
+    </div>
+  `;
+}
+document.getElementById("sm2FamTabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-fam]");
+  if (!b) return;
+  sm2Fam = Number(b.dataset.fam);
+  document.querySelectorAll("#sm2FamTabs .btn").forEach(x => x.classList.toggle("btn-primary", x === b));
+  nextSm2();
+});
+document.getElementById("sm2Stage").addEventListener("click", e => {
+  if (e.target.closest("#sm2RevealBtn")) {
+    sm2Revealed = true;
+    document.getElementById("sm2AnsBox")?.classList.remove("hidden");
+    if (sm2Cur) speakJa(sm2Cur.v[sm2Cur.f.kanaKey]);
+    return;
+  }
+  const rb = e.target.closest("[data-sm2rate]");
+  if (!rb || !sm2Cur) return;
+  const r = rb.dataset.sm2rate, vid = sm2Cur.v.id;
+  if (r === "easy") st.sm2Master[vid] = true;
+  else if (r === "mid") { delete st.sm2Master[vid]; sm2Queue.push({ vid, wait: 5 }); }
+  else { delete st.sm2Master[vid]; sm2Queue.unshift({ vid, wait: 2 }); }
+  saveState();
+  nextSm2();
+});
+
+function renderSchedule(){
+  document.getElementById("schedGrid").innerHTML = DATA.schedule7d.map(d => {
+    const done = !!st.schedDone[d.day];
+    return `
+      <button type="button" data-sday="${d.day}" style="text-align:left;cursor:pointer;border:1px solid ${done ? "#10b981" : "#cbd5e1"};background:${done ? "#ecfdf5" : "#fff"};border-radius:10px;padding:8px 10px;font-size:.81rem">
+        <div style="font-weight:800;color:${done ? "#065f46" : "#0f172a"}">${done ? "☑ " : "☐ "}${esc(d.title)}</div>
+        <div style="color:#475569;font-size:.77rem;margin-top:2px">${esc(d.focus)}｜<b>目标：</b>${esc(d.goal)}</div>
+      </button>
+    `;
+  }).join("");
+}
+document.getElementById("schedGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-sday]");
+  if (!b) return;
+  st.schedDone[b.dataset.sday] = !st.schedDone[b.dataset.sday];
+  saveState();
+  renderSchedule();
+});
+
+/* ==================== 2. 同词干真迷惑项连击机 ==================== */
+let dMode = "all", dStreak = 0, dCur = null, dAns = false;
+function buildDrillQ(){
+  const rl = st.retryIds || [];
+  let v;
+  if (rl.length && Math.random() < 0.55) {
+    const rid = rl[Math.floor(Math.random() * rl.length)];
+    v = DATA.verbs.find(x => x.id === rid) || DATA.verbs[0];
+  } else {
+    v = DATA.verbs[Math.floor(Math.random() * DATA.verbs.length)];
+  }
+  const m = dMode === "all" ? ["dict","nai","te","ta"][Math.floor(Math.random() * 4)] : dMode;
+  const meta = {
+    dict: { label:"3楼 辞书形", wKey:"wDict", kKey:"dictKana" },
+    nai:  { label:"1楼 ない形", wKey:"wNai", kKey:"naiKana" },
+    te:   { label:"て形音便",   wKey:"wTe",  kKey:"teKana" },
+    ta:   { label:"た形双胞胎", wKey:"wTa",  kKey:"taKana" }
+  }[m];
+  const ansText = v[m];
+  const opts = [ansText, ...(v[meta.wKey] || []).slice(0, 3)].sort(() => Math.random() - 0.5);
+  return { vid:v.id, say:v.kana, ansSay:v[meta.kKey], prompt:`「${v.masu}（${v.kana} · ${v.zh}）」的【${meta.label}】是？`, opts, ansText, hook:v.hook };
+}
+function updateDrillBadges(){
+  document.getElementById("dStreakBadge").textContent = `连击 ${dStreak}`;
+  document.getElementById("dBestBadge").textContent = `最高 ${st.bestStreak || 0}`;
+  document.getElementById("dRetryBadge").textContent = `回炉池 ${(st.retryIds || []).length} 题`;
+}
+function nextDrill(){
+  dCur = buildDrillQ();
+  dAns = false;
+  updateDrillBadges();
+  document.getElementById("drillStage").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px">
+      <div style="font-weight:800;font-size:.96rem">${esc(dCur.prompt)}</div>
+      <button class="btn-tts" type="button" data-say="${esc(dCur.say)}">🔊 听题</button>
+    </div>
+    <div class="q-opts">
+      ${dCur.opts.map((o, i) => `<button class="q-opt jp" lang="ja" data-dopt="${i}" type="button">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}
+    </div>
+    <div id="drillFb" class="q-exp" style="margin-top:9px"></div>
+    <div style="text-align:right;margin-top:8px">
+      <button class="btn btn-primary" id="nextDrillBtn" type="button">下一题 →</button>
+    </div>
+  `;
+}
+document.getElementById("drillModes").addEventListener("click", e => {
+  const b = e.target.closest("[data-dmode]");
+  if (!b) return;
+  dMode = b.dataset.dmode;
+  document.querySelectorAll("#drillModes .btn").forEach(x => x.classList.toggle("btn-primary", x === b));
+  nextDrill();
+});
+document.getElementById("drillStage").addEventListener("click", e => {
+  if (e.target.closest("#nextDrillBtn")) { nextDrill(); return; }
+  const b = e.target.closest("[data-dopt]");
+  if (!b || dAns || !dCur) return;
+  dAns = true;
+  const idx = Number(b.dataset.dopt);
+  const ok = dCur.opts[idx] === dCur.ansText;
+  document.querySelectorAll("#drillStage [data-dopt]").forEach((btn, i) => {
+    if (dCur.opts[i] === dCur.ansText) btn.classList.add("selected-ok");
+    else if (i === idx && !ok) btn.classList.add("selected-bad");
+  });
+  if (ok) {
+    dStreak++;
+    if (dStreak > (st.bestStreak || 0)) st.bestStreak = dStreak;
+    const ri = st.retryIds.indexOf(dCur.vid);
+    if (ri !== -1) st.retryIds.splice(ri, 1);
+    if (dCur.ansSay) speakJa(dCur.ansSay);
+  } else {
+    dStreak = 0;
+    st.retryIds.push(dCur.vid, dCur.vid);
+    st.retryIds = st.retryIds.slice(0, 24);
+  }
+  saveState();
+  updateDrillBadges();
+  const fb = document.getElementById("drillFb");
+  fb.classList.add("show");
+  fb.innerHTML = `${ok ? "<b style='color:#059669'>✓ 反射正确！</b>" : "<b style='color:#dc2626'>✗ 已加倍塞入回炉池（需连对2次清零）！</b>"} ${esc(dCur.hook)}`;
+});
+
+/* ==================== 3. 6 大家族 & 20 组易混 ==================== */
+document.getElementById("famGrid").innerHTML = DATA.families.map(f => `
+  <div class="mini-box" style="background:#f8fbff">
+    <h4>${esc(f.name)}</h4>
+    <p><b>口诀：</b>${esc(f.rhyme)}</p>
+    <p>${esc(f.rule)}</p>
+    <p style="color:#475569"><b>画面：</b>${esc(f.scene)}</p>
+  </div>
+`).join("");
+
+document.getElementById("pairsGrid").innerHTML = DATA.pairs.map(p => `
+  <div class="mini-box" style="background:#fff;border-color:#fecaca">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+      <span class="jp" lang="ja" style="font-weight:800;font-size:.92rem;color:#b91c1c">${esc(p.a)}（${esc(p.aKana)}）${esc(p.aCls)}</span>
+      <button class="btn-tts" type="button" data-say="${esc(p.aKana)}、${esc(p.bKana)}">🔊 对比</button>
+    </div>
+    <div style="font-size:.78rem;color:#7f1d1d;margin-bottom:4px">关键变形：<b>${esc(p.aKey)}</b></div>
+    <div class="jp" lang="ja" style="font-weight:800;font-size:.92rem;color:#1d4ed8">vs ${esc(p.b)}（${esc(p.bKana)}）${esc(p.bCls)}</div>
+    <div style="font-size:.78rem;color:#1e3a8a;margin-bottom:4px">关键变形：<b>${esc(p.bKey)}</b></div>
+    <div style="font-size:.78rem;color:#334155;background:#f8fafc;padding:4px 7px;border-radius:6px"><b>秒杀口诀：</b>${esc(p.tip)}</div>
+  </div>
+`).join("");
+
+/* ==================== 4. 100 题 5 阶题库 ==================== */
+let qFilter = "all";
+function renderQuiz100(){
+  const box = document.getElementById("quiz100Box");
+  let list = DATA.questions;
+  if (qFilter === "wrong") list = DATA.questions.filter(q => st.qAns[q.id] !== undefined && st.qAns[q.id] !== q.ans);
+  else if (qFilter !== "all") list = DATA.questions.filter(q => String(q.stage) === qFilter);
+
+  const done = DATA.questions.filter(q => st.qAns[q.id] !== undefined).length;
+  const ok = DATA.questions.filter(q => st.qAns[q.id] === q.ans).length;
+  document.getElementById("qScoreBadge").textContent = `已做 ${done}/100 ｜ 正确 ${ok}`;
+  if (!list.length) {
+    box.innerHTML = '<div class="callout ok">当前筛选下没有错题 🎉</div>';
+    return;
+  }
+  box.innerHTML = list.map(q => {
+    const chosen = st.qAns[q.id];
+    const answered = chosen !== undefined;
+    const isOk = answered && chosen === q.ans;
+    return `
+      <div class="q-card ${answered ? (isOk ? "is-right" : "is-wrong") : ""}">
+        <div class="q-stem">
+          <span><b>第 ${q.id.replace("q_","")} 题</b> <span class="badge b-blue">${esc(q.tag)}</span> · ${esc(q.stem)}</span>
+          <button class="btn-tts" type="button" data-say="${esc(q.say)}">🔊</button>
+        </div>
+        <div class="q-opts">
+          ${q.opts.map((o, oi) => {
+            let oc = "q-opt";
+            if (answered) {
+              if (oi === q.ans) oc += " selected-ok";
+              else if (oi === chosen) oc += " selected-bad";
+            }
+            return `<button type="button" class="${oc}" data-qpick="${q.id}:${oi}">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`;
+          }).join("")}
+        </div>
+        <div class="q-exp ${answered ? "show" : ""}"><b>解析：</b>${esc(q.exp)}</div>
+        <div class="print-ans">正解：${String.fromCharCode(65+q.ans)}</div>
+      </div>
+    `;
+  }).join("");
+}
+document.getElementById("quiz100Box").addEventListener("click", e => {
+  const b = e.target.closest("[data-qpick]");
+  if (!b) return;
+  const [qid, oi] = b.dataset.qpick.split(":");
+  st.qAns[qid] = Number(oi);
+  saveState();
+  renderQuiz100();
+});
+document.getElementById("qFilters").addEventListener("click", e => {
+  if (e.target.closest("#qResetBtn")) { st.qAns = {}; saveState(); renderQuiz100(); return; }
+  const b = e.target.closest("[data-qf]");
+  if (!b) return;
+  qFilter = b.dataset.qf;
+  document.querySelectorAll("#qFilters [data-qf]").forEach(x => x.classList.toggle("btn-primary", x === b));
+  renderQuiz100();
+});
+
+/* ==================== 5. 60 词总表 & 汇报 ==================== */
+function renderVerbTable(kw = ""){
+  const k = kw.trim().toLowerCase();
+  const rows = k ? DATA.verbs.filter(v => (v.masu+v.kana+v.zh+v.dict+v.grp).toLowerCase().includes(k)) : DATA.verbs;
+  document.getElementById("verbTableBody").innerHTML = rows.map(v => `
+    <tr>
+      <td class="jp" lang="ja"><b>${esc(v.masu)}</b><br><span style="font-size:.75rem;color:#475569">${esc(v.kana)} · ${esc(v.zh)}</span> <button class="btn-tts" type="button" data-say="${esc(v.kana)}">🔊</button></td>
+      <td>${esc(v.grp)}</td>
+      <td class="jp" lang="ja">${esc(v.dict)}</td>
+      <td class="jp" lang="ja">${esc(v.nai)}</td>
+      <td class="jp" lang="ja">${esc(v.te)}</td>
+      <td class="jp" lang="ja">${esc(v.ta)}</td>
+      <td class="jp" lang="ja">${esc(v.l22Ex)}<br><span style="font-size:.75rem;color:#475569">${esc(v.l22Zh)}</span> <button class="btn-tts" type="button" data-say="${esc(v.l22Kana)}">🔊</button></td>
+    </tr>
+  `).join("");
+}
+document.getElementById("verbSearchIn").addEventListener("input", e => renderVerbTable(e.target.value));
+
+function refreshStats(){
+  const mc = DATA.verbs.filter(v => st.sm2Master[v.id]).length;
+  const done = DATA.questions.filter(q => st.qAns[q.id] !== undefined).length;
+  const ok = DATA.questions.filter(q => st.qAns[q.id] === q.ans).length;
+  const wrongs = DATA.questions.filter(q => st.qAns[q.id] !== undefined && st.qAns[q.id] !== q.ans).map(q => q.id);
+  document.getElementById("heroSm2Pill").textContent = `SM-2 肌肉反射 ${mc}/${DATA.verbs.length} 词`;
+  document.getElementById("heroQuizPill").textContent = `100题 ${ok}/${done}`;
+
+  document.getElementById("reportStats").innerHTML = `
+    <div class="mini-box"><h4>🧠 闭卷与连击</h4><div>• SM-2 肌肉反射：${mc}/${DATA.verbs.length} 词</div><div>• 同词干连击最高：${st.bestStreak || 0} 连击</div><div>• 7 天打卡：${Object.values(st.schedDone).filter(Boolean).length}/7 天</div></div>
+    <div class="mini-box"><h4>🔥 100 题战绩</h4><div>• 已完成：${done}/100 题（正确 ${ok}）</div><div>• 当前错题数：${wrongs.length}</div></div>
+  `;
+  const now = new Date();
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  document.getElementById("reportPreview").textContent = [
+    `【${mm}/${dd} 《日语动词变形科学训练营》打卡汇报】`,
+    `SM-2 闭卷肌肉反射：${mc}/${DATA.verbs.length} 词｜同词干最高连击：${st.bestStreak || 0}`,
+    `100 题 5 阶战绩：${ok}/${done}（错题：${wrongs.length ? wrongs.slice(0, 15).join(",") : "零错"}）`,
+    st.notes.trim() ? `卡壳笔记：${st.notes.trim()}` : ""
+  ].filter(Boolean).join("\n");
+}
+const notesEl = document.getElementById("studyNotes");
+notesEl.value = st.notes || "";
+notesEl.addEventListener("input", () => { st.notes = notesEl.value; saveState(); });
+document.getElementById("copyReportBtn").addEventListener("click", async () => {
+  const b = document.getElementById("copyReportBtn");
+  try {
+    await navigator.clipboard.writeText(document.getElementById("reportPreview").textContent);
+    b.textContent = "✓ 已复制今日进度汇报";
+    setTimeout(() => { b.textContent = "📋 一键复制今日进度汇报"; }, 2200);
+  } catch { alert("请长按黑框文字手动复制。"); }
+});
+
+/* ==================== INIT ==================== */
+applyRate();
+renderSchedule();
+nextSm2();
+nextDrill();
+renderQuiz100();
+renderVerbTable();
+switchTab(["sm2","drill","pairs","quiz100","report"].includes(st.tab) ? st.tab : "sm2");
+})();
+</script>
+<script src="/cloud-sync.js?v=2"></script>
+</body>
+</html>
