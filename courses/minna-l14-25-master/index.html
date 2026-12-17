@@ -168,7 +168,7 @@ pre.report-preview{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:1
 @page{size:112mm 198mm;margin:5mm}
 @media print{
   .emo{display:none!important}
-  .sticky-bar,.timer-box,.hero-actions,.quiz-toolbar,.mode-tabs,.btn-tts,.recall-toggle-btn,.recall-acts,.fill-in,.p-in,#paper-controls,#paper-footer,#screen-paper-tip,#screen-paper-box,.report-card,.nav-jump,textarea,.report-preview,#copyReportBtn,.morph-wrap,.flash-box,#kanji-sub-cards,#kanji-sub-kana,#kanji-sub-list,#kanji-sub-mistakes,#overviewNavGrid .btn{display:none!important}
+  .sticky-bar,.timer-box,.hero-actions,.quiz-toolbar,.mode-tabs,.btn-tts,.recall-toggle-btn,.recall-acts,.fill-in,.p-in,#paper-controls,#paper-footer,#screen-paper-tip,#screen-paper-box,.report-card,.nav-jump,textarea,.report-preview,#copyReportBtn,.morph-wrap,.flash-box,#kanji-sub-cards,#kanji-sub-kana,#kanji-sub-list,#kanji-sub-mistakes,#overviewNavGrid .btn,#verb22MorphBox,#verb22DrillBox{display:none!important}
   body{background:#fff;font-size:9.5px;line-height:1.5}
   .wrap{margin:0;padding:0;max-width:none}
   .hero{background:#fff!important;color:#0f172a!important;border:1px solid #94a3b8;padding:10px;box-shadow:none}
@@ -195,6 +195,7 @@ pre.report-preview{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:1
     <a class="home-back" href="../../">← 首页</a>
     <div class="tabs" id="mainTabs">
       <button class="tab active" data-tab="overview" type="button">0. 导览&amp;90m</button>
+      <button class="tab" data-tab="verb22" type="button">🔥 动词变形救命&amp;L22</button>
       <button class="tab" data-tab="m1" type="button">1. L14–18地图</button>
       <button class="tab" data-tab="m2" type="button">2. L19–20普通形</button>
       <button class="tab" data-tab="m3" type="button">3. L21–23深讲</button>
@@ -212,7 +213,7 @@ pre.report-preview{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:1
     <h1>《<span class="jp" lang="ja">みんなの日本語 初級Ⅰ（第2版）</span>》L14–25 全贯通精品串联大课件</h1>
     <div class="hero-sub">L14–18 速查地图 → L19–23 重兵精讲（桥接补课与新课）→ L24–25 收官 + 12/17・12/18・12/21 三场考前冲刺</div>
     <div class="hero-actions">
-      <span class="pill" id="heroProgressPill">综合通关 0/7 关</span>
+      <span class="pill" id="heroProgressPill">综合通关 0/8 关</span>
       <span class="pill" id="heroWrongPill">待清零错题 0</span>
       <button class="btn hero-btn" id="furiBtn" type="button">假名：开</button>
       <button class="btn hero-btn" id="rateBtn" type="button"><span class='emo'>🔊</span> 语速：1.0x</button>
@@ -256,6 +257,129 @@ pre.report-preview{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:1
         3. <b>3 秒开机税</b>：现在就选下面任意 1 张卡片点进去，先翻 3 张闪卡或做 2 道回忆题。
       </div>
       <div class="grid-3" id="overviewNavGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 🔥 动词变形救命营 & L22 ==================== -->
+  <section class="panel" id="panel-verb22">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class='emo'>🔥</span> 动词变形防遗忘救命营 &amp; L22 连体修饰打通</h2>
+        <span class="badge b-bad">今日必刷 · 肌肉反射突破</span>
+      </div>
+      <div class="callout ok">
+        <b>先说大白话：为什么死背变形表记不住？</b><br>
+        因为你在背 <b>4 张互不相关的表</b>（辞书形、ない形、て形、た形），脑子记不住孤立符号！其实它们全都挂在 <b>同一根锚点「ます形」</b> 上：<b>1 张 5 层电梯图 + 2 句顺口溜 + 1 分钟 8 词画面故事</b>，就能把 26 个核心动词直接串进第 22 课名词修饰。<br>
+        <span style="font-size:.8rem;color:#475569">※ 本模块全程统一采用《<span class="jp" lang="ja">みんなの日本語</span>》<b>「ます形唯一判类法」</b>（提示：若在辞书形视角下看，<span class="jp" lang="ja">帰る・要る</span> 虽以 <code>eru/iru</code> 结尾但仍属Ⅰ类动词，用「ます形」一看 <code>かえります・いります</code> 便知不会判错）。</span>
+      </div>
+
+      <!-- ① 降维记忆法总图 -->
+      <div class="grid-2">
+        <div class="mini-box" style="background:#f8fbff;border-color:#bfdbfe">
+          <h4><span class='emo'>🛗</span> 五十音 5 层电梯图（从 2 楼「ます形」上下坐电梯）</h4>
+          <div style="display:grid;gap:4px;font-size:.82rem;margin:6px 0">
+            <div style="padding:4px 8px;border-radius:7px;background:#f1f5f9;color:#64748b"><b>5 楼（お段）</b>：意向形（L31+ 再学，先占位）</div>
+            <div style="padding:4px 8px;border-radius:7px;background:#f1f5f9;color:#64748b"><b>4 楼（え段）</b>：可能 / 假定 / 命令形（L27+ 再学）</div>
+            <div style="padding:5px 8px;border-radius:7px;background:#dbeafe;border:1px solid #93c5fd"><b>3 楼（う段）↑ 辞书形（原形）</b>：<span class="jp" lang="ja"><ruby>書<rt>か</rt></ruby>きます → <b><ruby>書<rt>か</rt></ruby>く</b></span>（き→く） <button class="btn-tts" type="button" data-say="かきます、かく">🔊</button></div>
+            <div style="padding:5px 8px;border-radius:7px;background:#fef3c7;border:1px solid #fcd34d"><b>2 楼（い段）★ ます形（唯一中心锚点）</b>：撕掉 <code>ます</code> 看前一字！</div>
+            <div style="padding:5px 8px;border-radius:7px;background:#fee2e2;border:1px solid #fca5a5"><b>1 楼（あ段）↓ ない形（否定）</b>：<span class="jp" lang="ja"><ruby>書<rt>か</rt></ruby>きます → <b><ruby>書<rt>か</rt></ruby>かない</b></span>（き→か） <button class="btn-tts" type="button" data-say="かかない">🔊</button></div>
+          </div>
+          <div style="font-size:.8rem;color:#991b1b;background:#fff;border:1px dashed #fca5a5;border-radius:8px;padding:6px 8px">
+            <b>Ⅰ类 2 条防滑条：</b><br>
+            ① <b>孤零零い → 变 わ</b>：<span class="jp" lang="ja"><ruby>買<rt>か</rt></ruby>います → <b><ruby>買<rt>か</rt></ruby>わない</b></span>（非 <s>買あない</s>）<br>
+            ② <b>超级特例</b>：<span class="jp" lang="ja">あります → <b>ない</b></span>（直接消失，非 <s>あらない</s>）<br>
+            <span style="color:#065f46"><b>Ⅱ类・Ⅲ类</b>：不坐电梯！撕掉 <code>ます</code> 直接加 <code>る / ない / て / た</code>。</span>
+          </div>
+        </div>
+
+        <div class="mini-box" style="background:#faf5ff;border-color:#ddd6fe">
+          <h4><span class='emo'>👯</span> て形 / た形双胞胎顺口溜（1 次记住 2 个）</h4>
+          <ul>
+            <li><b>い・ち・り → って / った</b>（一点力，促一下）：<span class="jp" lang="ja"><ruby>待<rt>ま</rt></ruby>ちます → <ruby>待<rt>ま</rt></ruby><b>って</b>・<ruby>待<rt>ま</rt></ruby><b>った</b></span> <button class="btn-tts" type="button" data-say="まって、まった">🔊</button></li>
+            <li><b>み・び・に → んで / んだ</b>（密闭泥，鼻音嗯）：<span class="jp" lang="ja"><ruby>飲<rt>の</rt></ruby>みます → <ruby>飲<rt>の</rt></ruby><b>んで</b>・<ruby>飲<rt>の</rt></ruby><b>んだ</b></span> <button class="btn-tts" type="button" data-say="のんで、のんだ">🔊</button></li>
+            <li><b>き → いて / いた ｜ ぎ → いで / いだ</b>（带两点就全带两点）：<span class="jp" lang="ja"><ruby>泳<rt>およ</rt></ruby>ぎます → <ruby>泳<rt>およ</rt></ruby><b>いで</b></span> <button class="btn-tts" type="button" data-say="およいで、およいだ">🔊</button></li>
+            <li><b>し → して / した</b>（最老实直接接）：<span class="jp" lang="ja"><ruby>話<rt>はな</rt></ruby>します → <ruby>話<rt>はな</rt></ruby><b>して</b></span> <button class="btn-tts" type="button" data-say="はなして、はなした">🔊</button></li>
+            <li><b style="color:#b91c1c">唯一音便特例</b>：<span class="jp" lang="ja"><ruby>行<rt>い</rt></ruby>きます → <b><ruby>行<rt>い</rt></ruby>って / <ruby>行<rt>い</rt></ruby>った</b></span>（绝非 <s>いいて</s>） <button class="btn-tts" type="button" data-say="いって、いった">🔊</button></li>
+          </ul>
+          <div style="font-size:.8rem;background:#fff;border:1px solid #ddd6fe;border-radius:8px;padding:6px 8px;margin-top:6px">
+            <b>双胞胎口诀：</b>先变 <code>て形</code>，再把 <b>て换た、で换だ</b>，<code>た形</code> 1 秒白捡！
+          </div>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:10px">
+        <b><span class='emo'>🎬</span> 特殊 Ⅱ 类 8 词 1 分钟生活画面故事（长得像Ⅰ类，其实是Ⅱ类，直接去ます！）</b><br>
+        早上 <span class="jp" lang="ja"><b><ruby>起<rt>お</rt></ruby>きます</b></span>(起床) <button class="btn-tts" type="button" data-say="おきます">🔊</button> → <span class="jp" lang="ja"><b><ruby>見<rt>み</rt></ruby>ます</b></span>(看天气) <button class="btn-tts" type="button" data-say="みます">🔊</button> → 没钱 <span class="jp" lang="ja"><b><ruby>借<rt>か</rt></ruby>ります</b></span>(借钱) <button class="btn-tts" type="button" data-say="かります">🔊</button> → <span class="jp" lang="ja"><b><ruby>浴<rt>あ</rt></ruby>びます</b></span>(冲澡去晦气) <button class="btn-tts" type="button" data-say="あびます">🔊</button> → 时间不 <span class="jp" lang="ja"><b><ruby>足<rt>た</rt></ruby>ります</b></span>(足够) <button class="btn-tts" type="button" data-say="たります">🔊</button> → 赶紧 <span class="jp" lang="ja"><b><ruby>降<rt>お</rt></ruby>ります</b></span>(下楼/下车) <button class="btn-tts" type="button" data-say="おります">🔊</button> → 车站 <span class="jp" lang="ja"><b>います</b></span>(有人) <button class="btn-tts" type="button" data-say="います">🔊</button> → <span class="jp" lang="ja"><b><ruby>着<rt>き</rt></ruby>ます</b></span>(穿上外套出发) <button class="btn-tts" type="button" data-say="きます">🔊</button>。<br>
+        <span style="color:#991b1b"><b>⚠️ 两大必杀坑：</b>① <span class="jp" lang="ja"><ruby>要<rt>い</rt></ruby>ります</span>（需要）是 <b>Ⅰ类假二类 → <ruby>要<rt>い</rt></ruby>らない</b>，别和 <span class="jp" lang="ja">います（いない）</span> 混！② <span class="jp" lang="ja"><ruby>来<rt>く</rt></ruby>ます（きます）</span> 是 <b>Ⅲ类三变脸</b>：辞书 <span class="jp" lang="ja"><ruby>来<rt>く</rt></ruby>る</span>、ない <span class="jp" lang="ja"><ruby>来<rt>こ</rt></ruby>ない</span>、て/た <span class="jp" lang="ja"><ruby>来<rt>き</rt></ruby>て・<ruby>来<rt>き</rt></ruby>た</span>！</span>
+      </div>
+
+      <!-- ② 交互式一步步电梯拆解推演器 -->
+      <div class="morph-wrap" id="verb22MorphBox">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+          <b><span class='emo'>🔧</span> 交互式「一步步电梯拆解推演器」（点选任意高频词，看 4 步推演 + L22 例句）</b>
+          <span class="badge b-blue">26 个核心高频词</span>
+        </div>
+        <div class="verb-chips" id="v22Chips"></div>
+        <div class="morph-stage" id="v22Stage"></div>
+      </div>
+
+      <!-- ③ 防遗忘条件反射连击刷题机 -->
+      <div class="morph-wrap" id="verb22DrillBox" style="border-color:#c4b5fd;background:#faf8ff">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <b><span class='emo'>⚡</span> 防遗忘「条件反射连击刷题机」（错题强制回炉，连对 2 次才放行！）</b>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="badge b-ok" id="v22StreakBadge">连击 0</span>
+            <span class="badge b-purple" id="v22BestBadge">最高 0</span>
+            <span class="badge b-bad" id="v22RetryBadge">回炉池 0 题</span>
+          </div>
+        </div>
+        <div class="mode-tabs" id="v22DrillModes">
+          <button class="btn btn-primary" data-dmode="all" type="button">全混合</button>
+          <button class="btn" data-dmode="group" type="button">① 1秒分家</button>
+          <button class="btn" data-dmode="elev" type="button">② 电梯辞书&amp;ない</button>
+          <button class="btn" data-dmode="teta" type="button">③ て/た双胞胎</button>
+          <button class="btn" data-dmode="l22" type="button">④ L22连体修饰</button>
+        </div>
+        <div class="morph-stage" id="v22DrillStage"></div>
+      </div>
+
+      <!-- ④ L22 临门一脚 -->
+      <h3 style="font-size:.96rem;margin:13px 0 6px"><span class='emo'>🎯</span> L22 临门一脚：刚练的 4 种变形，直接接名词！</h3>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4><span class='emo'>🧩</span> 4 态修饰名词公式（从句主语用 <code>が</code> 不用 <code>は</code>！）</h4>
+          <ul>
+            <li><b>现在/将来（辞书形＋名词）</b>：<span class="jp" lang="ja"><ruby>明日<rt>あした</rt></ruby><ruby>行<rt>い</rt></ruby>く<ruby>所<rt>ところ</rt></ruby></span>（明天要去的地方） <button class="btn-tts" type="button" data-say="あしたいくところ">🔊</button></li>
+            <li><b>过去（た形＋名词）</b>：<span class="jp" lang="ja"><ruby>母<rt>はは</rt></ruby><b style="color:#dc2626">が</b><ruby>作<rt>つく</rt></ruby>ったケーキ</span>（妈妈做的蛋糕） <button class="btn-tts" type="button" data-say="ははがつくったけーき">🔊</button></li>
+            <li><b>否定（ない形＋名词）</b>：<span class="jp" lang="ja">お<ruby>金<rt>かね</rt></ruby><b style="color:#dc2626">が</b><ruby>足<rt>た</rt></ruby>りない<ruby>時<rt>とき</rt></ruby></span>（钱不够的时候） <button class="btn-tts" type="button" data-say="おかねがたりないとき">🔊</button></li>
+            <li><b>进行/状态（～ている＋名词）</b>：<span class="jp" lang="ja"><ruby>眼鏡<rt>めがね</rt></ruby>をかけている<ruby>人<rt>ひと</rt></ruby></span>（戴着眼镜的人） <button class="btn-tts" type="button" data-say="めがねをかけているひと">🔊</button></li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4><span class='emo'>👔</span> L22 穿戴 5 动词（从头到脚，全配 <code>～ています</code> 表状态）</h4>
+          <ul>
+            <li><b>头（帽子）</b>：<span class="jp" lang="ja"><ruby>帽子<rt>ぼうし</rt></ruby>を<b>かぶります</b></span>（Ⅰ类→かぶっています） <button class="btn-tts" type="button" data-say="ぼうしをかぶっています">🔊</button></li>
+            <li><b>眼（眼镜）</b>：<span class="jp" lang="ja"><ruby>眼鏡<rt>めがね</rt></ruby>を<b>かけます</b></span>（Ⅱ类→かけています） <button class="btn-tts" type="button" data-say="めがねをかけています">🔊</button></li>
+            <li><b>上身（衣/外套）</b>：<span class="jp" lang="ja">コートを<b><ruby>着<rt>き</rt></ruby>ます</b></span>（特殊Ⅱ类→着ています） <button class="btn-tts" type="button" data-say="こーとをきています">🔊</button></li>
+            <li><b>下身（裤/裙/鞋/袜）</b>：<span class="jp" lang="ja"><ruby>靴<rt>くつ</rt></ruby>を<b>はきます</b></span>（Ⅰ类→はいています） <button class="btn-tts" type="button" data-say="くつをはいています">🔊</button></li>
+            <li><b>饰品（领带/表/带）</b>：<span class="jp" lang="ja">ネクタイを<b>します</b></span>（Ⅲ类→しています） <button class="btn-tts" type="button" data-say="ねくたいをしています">🔊</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ⑤ 16 题通关验收集 -->
+      <div class="quiz-toolbar">
+        <b><span class='emo'>✅</span> 动词变形 &amp; L22 通关验收（16 题：4 档 × 4 题）</b>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="v22FilterBtn" type="button">只刷错题</button>
+          <button class="btn" id="v22ResetBtn" type="button">重置</button>
+        </div>
+      </div>
+      <div id="verb22QuizBox"></div>
+
+      <div class="nav-jump" style="text-align:right;margin-top:10px">
+        <button class="btn btn-ok" data-done-btn="verb22" type="button">动词变形 &amp; L22 已打通 ✓ → 去 L21–23 深讲</button>
+      </div>
     </div>
   </section>
 
@@ -808,7 +932,14 @@ pre.report-preview{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:1
 
   <!-- ==================== 打印专用同源全量词表 ==================== -->
   <section class="print-only">
-    <h2 style="font-size:12px;margin:8px 0 4px"><span class='emo'>📌</span> 附表①：L19–23 核心高频 42 词速查总表</h2>
+    <h2 style="font-size:12px;margin:8px 0 4px"><span class='emo'>📌</span> 附表〇：动词变形救命营 26 核心词全态 &amp; L22 速查总表</h2>
+    <table class="print-table">
+      <colgroup><col style="width:13%"><col style="width:8%"><col style="width:13%"><col style="width:14%"><col style="width:13%"><col style="width:13%"><col style="width:26%"></colgroup>
+      <thead><tr><th>ます形</th><th>类</th><th>辞书形</th><th>ない形</th><th>て形</th><th>た形</th><th>L22 名词修饰例句</th></tr></thead>
+      <tbody id="printVerb22Body"></tbody>
+    </table>
+
+    <h2 style="font-size:12px;margin:8px 0 4px;page-break-before:always"><span class='emo'>📌</span> 附表①：L19–23 核心高频 42 词速查总表</h2>
     <table class="print-table">
       <colgroup><col style="width:11%"><col style="width:24%"><col style="width:13%"><col style="width:22%"><col style="width:30%"></colgroup>
       <thead><tr><th>课次</th><th>词汇</th><th>词性</th><th>中文</th><th>考场避坑</th></tr></thead>
@@ -839,6 +970,8 @@ const DEFAULT_STATE = {
   ttsRate: 1.0,
   doneTabs: {},
   m1Verb: "v1",
+  v22VerbId: 1,
+  verb22Drill: { bestStreak: 0, totalOk: 0, retryIds: [] },
   recallDone: {},
   answers: {},      // qid -> chosen idx or {v, ok}
   stars: {},        // vid -> true
@@ -855,6 +988,7 @@ let st = (() => {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     return Object.assign({}, DEFAULT_STATE, raw, {
       doneTabs: Object.assign({}, raw.doneTabs || {}),
+      verb22Drill: Object.assign({ bestStreak: 0, totalOk: 0, retryIds: [] }, raw.verb22Drill || {}),
       recallDone: Object.assign({}, raw.recallDone || {}),
       answers: Object.assign({}, raw.answers || {}),
       stars: Object.assign({}, raw.stars || {}),
@@ -913,7 +1047,92 @@ document.addEventListener("click", e => {
 });
 
 /* ==================== DATA ==================== */
+/* ==================== VERB22 DATA & ENGINE ==================== */
+const VERB22_VERBS = [
+  { id:1, masu:R("買","か")+"います", masuPlain:"かいます", grp:"Ⅰ类", why:"ます前是 い段「い」，且为单字「い」", dict:R("買","か")+"う", dictP:"かう", nai:R("買","か")+"わない", naiP:"かわない", te:R("買","か")+"って", teP:"かって", ta:R("買","か")+"った", taP:"かった", zh:"买", tip:"防滑条：孤零零 い 变 わ（買わない）；て形 い・ち・り→って。", l22Ex:R("昨日","きのう")+R("買","か")+"った"+R("辞書","じしょ"), l22Plain:"きのうかったじしょ", l22Zh:"昨天买的词典" },
+  { id:2, masu:R("待","ま")+"ちます", masuPlain:"まちます", grp:"Ⅰ类", why:"ます前是 い段「ち」", dict:R("待","ま")+"つ", dictP:"まつ", nai:R("待","ま")+"たない", naiP:"またない", te:R("待","ま")+"って", teP:"まって", ta:R("待","ま")+"った", taP:"まった", zh:"等待", tip:"ち 坐电梯：1楼 た(待たない) / 3楼 つ(待つ)；て形 い・ち・り→って。", l22Ex:R("駅","えき")+"で"+R("待","ま")+"っている"+R("人","ひと"), l22Plain:"えきでまっているひと", l22Zh:"在车站等候的人" },
+  { id:3, masu:R("帰","かえ")+"ります", masuPlain:"かえります", grp:"Ⅰ类", why:"ます前是 い段「り」，且不在8词故事内", dict:R("帰","かえ")+"る", dictP:"かえる", nai:R("帰","かえ")+"らない", naiP:"かえらない", te:R("帰","かえ")+"って", teP:"かえって", ta:R("帰","かえ")+"った", taP:"かえった", zh:"回家/回国", tip:"高频必考：虽像Ⅱ类，但不在8词故事内，实打实是Ⅰ类！", l22Ex:R("国","くに")+"へ"+R("帰","かえ")+"る"+R("友達","ともだち"), l22Plain:"くにへかえるともだち", l22Zh:"要回国的朋友" },
+  { id:4, masu:R("飲","の")+"みます", masuPlain:"のみます", grp:"Ⅰ类", why:"ます前是 い段「み」", dict:R("飲","の")+"む", dictP:"のむ", nai:R("飲","の")+"まない", naiP:"のまない", te:R("飲","の")+"んで", teP:"のんで", ta:R("飲","の")+"んだ", taP:"のんだ", zh:"喝/吃(药)", tip:"口诀：み・び・に 变 んで（鼻音拨音便），た形直接 で→だ。", l22Ex:"いつも"+R("飲","の")+"む"+R("薬","くすり"), l22Plain:"いつものむくすり", l22Zh:"经常吃的药" },
+  { id:5, masu:R("呼","よ")+"びます", masuPlain:"よびます", grp:"Ⅰ类", why:"ます前是 い段「び」", dict:R("呼","よ")+"ぶ", dictP:"よぶ", nai:R("呼","よ")+"ばない", naiP:"よばない", te:R("呼","よ")+"んで", teP:"よんで", ta:R("呼","よ")+"んだ", taP:"よんだ", zh:"叫/呼唤", tip:"み・び・に → んで；ば・び・ぶ，1楼 ば，3楼 ぶ。", l22Ex:"タクシーを"+R("呼","よ")+"んだ"+R("人","ひと"), l22Plain:"たくしーをよんだひと", l22Zh:"叫了出租车的人" },
+  { id:6, masu:R("死","し")+"にます", masuPlain:"しにます", grp:"Ⅰ类", why:"ます前是 い段「に」", dict:R("死","し")+"ぬ", dictP:"しぬ", nai:R("死","し")+"なない", naiP:"しなない", te:R("死","し")+"んで", teP:"しんで", ta:R("死","し")+"んだ", taP:"しんだ", zh:"死", tip:"全日语唯一一个 な行「に」结尾动词，照样走 み・び・に→んで。", l22Ex:R("死","し")+"んだ"+R("魚","さかな"), l22Plain:"しんださかな", l22Zh:"死了的鱼" },
+  { id:7, masu:R("書","か")+"きます", masuPlain:"かきます", grp:"Ⅰ类", why:"ます前是 い段「き」", dict:R("書","か")+"く", dictP:"かく", nai:R("書","か")+"かない", naiP:"かかない", te:R("書","か")+"いて", teP:"かいて", ta:R("書","か")+"いた", taP:"かいた", zh:"写/画", tip:"き 变 いて（无两点）；电梯 1楼 か、3楼 く。", l22Ex:R("父","ちち")+"が"+R("書","か")+"いた"+R("手紙","てがみ"), l22Plain:"ちちがかいたてがみ", l22Zh:"父亲写的信" },
+  { id:8, masu:R("泳","およ")+"ぎます", masuPlain:"およぎます", grp:"Ⅰ类", why:"ます前是 い段「ぎ」", dict:R("泳","およ")+"ぐ", dictP:"およぐ", nai:R("泳","およ")+"がない", naiP:"およがない", te:R("泳","およ")+"いで", teP:"およいで", ta:R("泳","およ")+"いだ", taP:"およいだ", zh:"游泳", tip:"ぎ 带两点，变出来的 いで / いだ 也带两点！", l22Ex:"あそこで"+R("泳","およ")+"いでいる"+R("人","ひと"), l22Plain:"あそこでおよいでいるひと", l22Zh:"在那里游泳的人" },
+  { id:9, masu:R("話","はな")+"します", masuPlain:"はなします", grp:"Ⅰ类", why:"ます前是 い段「し」（非 します 自身）", dict:R("話","はな")+"す", dictP:"はなす", nai:R("話","はな")+"さない", naiP:"はなさない", te:R("話","はな")+"して", teP:"はなして", ta:R("話","はな")+"した", taP:"はなした", zh:"说/交谈", tip:"し 最老实：直接加 て / た；电梯 1楼 さ、3楼 す。", l22Ex:R("先生","せんせい")+"と"+R("話","はな")+"す"+R("学生","がくせい"), l22Plain:"せんせいとはなすがくせい", l22Zh:"和老师说话的学生" },
+  { id:10, masu:R("行","い")+"きます", masuPlain:"いきます", grp:"Ⅰ类特例", why:"ます前是 い段「き」，但て/た形唯一特例", dict:R("行","い")+"く", dictP:"いく", nai:R("行","い")+"かない", naiP:"いかない", te:R("行","い")+"って", teP:"いって", ta:R("行","い")+"った", taP:"いった", zh:"去", tip:"考场第一特例：行きます → 行って / 行った，绝非 いいて！", l22Ex:R("明日","あした")+R("行","い")+"く"+R("所","ところ"), l22Plain:"あしたいくところ", l22Zh:"明天要去的地方" },
+  { id:11, masu:"あります", masuPlain:"あります", grp:"Ⅰ类特例", why:"ます前是 い段「り」，但ない形是唯一特例", dict:"ある", dictP:"ある", nai:"ない", naiP:"ない", te:"あって", teP:"あって", ta:"あった", taP:"あった", zh:"有/在(物)", tip:"超级特例：あります 的否定直接就是「ない」，没有 あらない！", l22Ex:R("時間","じかん")+"がある"+R("時","とき"), l22Plain:"じかんがあるとき", l22Zh:"有时间的时候" },
+  { id:12, masu:R("要","い")+"ります", masuPlain:"いります", grp:"Ⅰ类(假二类)", why:"ます前是 い段「り」，不在8词故事内", dict:R("要","い")+"る", dictP:"いる", nai:R("要","い")+"らない", naiP:"いらない", te:R("要","い")+"って", teP:"いって", ta:R("要","い")+"った", taP:"いった", zh:"需要", tip:"必杀坑：需要(要ります)是Ⅰ类→要らない；存在(います)是Ⅱ类→いない！", l22Ex:"ビザが"+R("要","い")+"る"+R("国","くに"), l22Plain:"びざがいるくに", l22Zh:"需要签证的国家" },
+  { id:13, masu:R("食","た")+"べます", masuPlain:"たべます", grp:"Ⅱ类", why:"ます前是 え段「べ」", dict:R("食","た")+"べる", dictP:"たべる", nai:R("食","た")+"べない", naiP:"たべない", te:R("食","た")+"べて", teP:"たべて", ta:R("食","た")+"べた", taP:"たべた", zh:"吃", tip:"标准Ⅱ类（え段）：撕掉 ます，直接加 る / ない / て / た。", l22Ex:R("昨日","きのう")+R("食","た")+"べた"+R("料理","りょうり"), l22Plain:"きのうたべたりょうり", l22Zh:"昨天吃的菜" },
+  { id:14, masu:R("起","お")+"きます", masuPlain:"おきます", grp:"特殊Ⅱ类", why:"8词故事①「早上起床」", dict:R("起","お")+"きる", dictP:"おきる", nai:R("起","お")+"きない", naiP:"おきない", te:R("起","お")+"きて", teP:"おきて", ta:R("起","お")+"きた", taP:"おきた", zh:"起床", tip:"特殊Ⅱ类：不坐电梯，直接去 ます 加 る / ない / て / た。", l22Ex:R("早","はや")+"く"+R("起","お")+"きた"+R("朝","あさ"), l22Plain:"はやくおきたあさ", l22Zh:"起得很早的早晨" },
+  { id:15, masu:R("見","み")+"ます", masuPlain:"みます", grp:"特殊Ⅱ类", why:"8词故事②「看窗外」", dict:R("見","み")+"る", dictP:"みる", nai:R("見","み")+"ない", naiP:"みない", te:R("見","み")+"て", teP:"みて", ta:R("見","み")+"た", taP:"みた", zh:"看", tip:"特殊Ⅱ类单音节：直接去 ます 加 る / ない / て / た。", l22Ex:R("昨日","きのう")+R("見","み")+"た"+R("映画","えいが"), l22Plain:"きのうみたえいが", l22Zh:"昨天看的电影" },
+  { id:16, masu:R("借","か")+"ります", masuPlain:"かります", grp:"特殊Ⅱ类", why:"8词故事③「借钱」", dict:R("借","か")+"りる", dictP:"かりる", nai:R("借","か")+"りない", naiP:"かりない", te:R("借","か")+"りて", teP:"かりて", ta:R("借","か")+"りた", taP:"かりた", zh:"借入", tip:"注意：借ります(借入)是特殊Ⅱ类→借りない；貸します(借出)是Ⅰ类！", l22Ex:R("図書館","としょかん")+"で"+R("借","か")+"りた"+R("本","ほん"), l22Plain:"としょかんでかりたほん", l22Zh:"在图书馆借的书" },
+  { id:17, masu:R("浴","あ")+"びます", masuPlain:"あびます", grp:"特殊Ⅱ类", why:"8词故事④「冲澡去晦气」", dict:R("浴","あ")+"びる", dictP:"あびる", nai:R("浴","あ")+"びない", naiP:"あびない", te:R("浴","あ")+"びて", teP:"あびて", ta:R("浴","あ")+"びた", taP:"あびた", zh:"淋浴", tip:"易错E4：特殊Ⅱ类！浴びて / 浴びない，绝非 浴びんで！", l22Ex:"シャワーを"+R("浴","あ")+"びる"+R("時間","じかん"), l22Plain:"しゃわーをあびるじかん", l22Zh:"冲淋浴的时间" },
+  { id:18, masu:R("足","た")+"ります", masuPlain:"たります", grp:"特殊Ⅱ类", why:"8词故事⑤「时间不足」", dict:R("足","た")+"りる", dictP:"たりる", nai:R("足","た")+"りない", naiP:"たりない", te:R("足","た")+"りて", teP:"たりて", ta:R("足","た")+"りた", taP:"たりた", zh:"足够", tip:"特殊Ⅱ类：足りて / 足りない（钱不够：お金が足りない）。", l22Ex:"お"+R("金","かね")+"が"+R("足","た")+"りない"+R("時","とき"), l22Plain:"おかねがたりないとき", l22Zh:"钱不够的时候" },
+  { id:19, masu:R("降","お")+"ります", masuPlain:"おります", grp:"特殊Ⅱ类", why:"8词故事⑥「下楼/下车」", dict:R("降","お")+"りる", dictP:"おりる", nai:R("降","お")+"りない", naiP:"おりない", te:R("降","お")+"りて", teP:"おりて", ta:R("降","お")+"りた", taP:"おりた", zh:"下(车/楼)", tip:"下车「おります」是特殊Ⅱ类；下雨「ふります」是Ⅰ类！", l22Ex:"バスを"+R("降","お")+"りる"+R("人","ひと"), l22Plain:"ばすをおりるひと", l22Zh:"下公交车的人" },
+  { id:20, masu:"います", masuPlain:"います", grp:"特殊Ⅱ类", why:"8词故事⑦「车站有人」", dict:"いる", dictP:"いる", nai:"いない", naiP:"いない", te:"いて", teP:"いて", ta:"いた", taP:"いた", zh:"有/在(人·动物)", tip:"特殊Ⅱ类：いない / いて / いた（区分Ⅰ类 要ります→要らない）。", l22Ex:R("子供","こども")+"がいる"+R("人","ひと"), l22Plain:"こどもがいるひと", l22Zh:"有孩子的人" },
+  { id:21, masu:R("来","き")+"ます", masuPlain:"きます", grp:"Ⅲ类", why:"全日语仅有的 2 个Ⅲ类动词之一", dict:R("来","く")+"る", dictP:"くる", nai:R("来","こ")+"ない", naiP:"こない", te:R("来","き")+"て", teP:"きて", ta:R("来","き")+"た", taP:"きた", zh:"来", tip:"变脸王：原形 くる、否定 こない、ます/て/た 读 き！", l22Ex:R("友達","ともだち")+"が"+R("来","く")+"る"+R("日","ひ"), l22Plain:"ともだちがくるひ", l22Zh:"朋友要来的日子" },
+  { id:22, masu:"します", masuPlain:"します", grp:"Ⅲ类", why:"全日语仅有的 2 个Ⅲ类动词之一（含动名词）", dict:"する", dictP:"する", nai:"しない", naiP:"しない", te:"して", teP:"して", ta:"した", taP:"した", zh:"做/佩戴(领带·表)", tip:"L22 领带/手表也用 します；名词+します 全是Ⅲ类。", l22Ex:"ネクタイをしている"+R("人","ひと"), l22Plain:"ねくたいをしているひと", l22Zh:"打着领带的人" },
+  { id:23, masu:R("着","き")+"ます", masuPlain:"きます", grp:"特殊Ⅱ类", why:"8词故事⑧「穿上外套出发」", dict:R("着","き")+"る", dictP:"きる", nai:R("着","き")+"ない", naiP:"きない", te:R("着","き")+"て", teP:"きて", ta:R("着","き")+"た", taP:"きた", zh:"穿(上衣/大衣)", tip:"L22 穿戴①（上身）：着る / 着ています。", l22Ex:R("赤","あか")+"いコートを"+R("着","き")+"ている"+R("人","ひと"), l22Plain:"あかいこーとをきているひと", l22Zh:"穿着红色大衣的人" },
+  { id:24, masu:"はきます", masuPlain:"はきます", grp:"Ⅰ类", why:"ます前是 い段「き」", dict:"はく", dictP:"はく", nai:"はかない", naiP:"はかない", te:"はいて", teP:"はいて", ta:"はいた", taP:"はいた", zh:"穿(裤/鞋/袜)", tip:"L22 穿戴②（下身）：はきます→はいて（き变いて）。", l22Ex:R("黒","くろ")+"い"+R("靴","くつ")+"をはいている"+R("人","ひと"), l22Plain:"くろいくつをはいているひと", l22Zh:"穿着黑鞋的人" },
+  { id:25, masu:"かぶります", masuPlain:"かぶります", grp:"Ⅰ类", why:"ます前是 い段「り」，不在8词故事内", dict:"かぶる", dictP:"かぶる", nai:"かぶらない", naiP:"かぶらない", te:"かぶって", teP:"かぶって", ta:"かぶった", taP:"かぶった", zh:"戴(帽子)", tip:"L22 穿戴③（头）：かぶります→かぶって（い・ち・り→って）。", l22Ex:R("白","しろ")+"い"+R("帽子","ぼうし")+"をかぶっている"+R("人","ひと"), l22Plain:"しろいぼうしをかぶっているひと", l22Zh:"戴着白帽子的人" },
+  { id:26, masu:"かけます", masuPlain:"かけます", grp:"Ⅱ类", why:"ます前是 え段「け」", dict:"かける", dictP:"かける", nai:"かけない", naiP:"かけない", te:"かけて", teP:"かけて", ta:"かけた", taP:"かけた", zh:"戴(眼镜)", tip:"L22 穿戴④（眼）：标准Ⅱ类，かけています。", l22Ex:R("眼鏡","めがね")+"をかけている"+R("人","ひと"), l22Plain:"めがねをかけているひと", l22Zh:"戴着眼镜的人" }
+];
+
+const VERB22_QUIZ = [
+  { id:"v22_1", tag:"1秒分家", stem:"「<span class='jp' lang='ja'>貸（か）します</span>（借出）」属于哪一类动词？", say:"かします",
+    opts:["Ⅰ类动词","Ⅱ类动词","Ⅲ类动词","特例动词"], ans:0,
+    exp:"ます前是 い段「し」，且不在特殊Ⅱ类8词故事内，因此是标准的Ⅰ类动词。" },
+  { id:"v22_2", tag:"1秒分家", stem:"「<span class='jp' lang='ja'>降（お）ります</span>（下车）」属于哪一类动词？", say:"おります",
+    opts:["Ⅰ类动词","Ⅱ类（特殊Ⅱ类）","Ⅲ类动词","假二类"], ans:1,
+    exp:"8词故事⑥「赶紧降ります(下楼/下车)」，属于特殊Ⅱ类，直接去ます变形（降りて・降りない）。" },
+  { id:"v22_3", tag:"1秒分家", stem:"「<span class='jp' lang='ja'>コピーします</span>」属于哪一类动词？", say:"こぴーします",
+    opts:["Ⅰ类动词","Ⅱ类动词","Ⅲ类动词","不能确定"], ans:2,
+    exp:"「名词 / 外来语 + します」全部是Ⅲ类动词（する・しない・して・した）。" },
+  { id:"v22_4", tag:"1秒分家", stem:"「<span class='jp' lang='ja'>要（い）ります</span>（需要）」和「<span class='jp' lang='ja'>います</span>（有人）」分别是哪一类？", say:"いります、います",
+    opts:["都是Ⅰ类","都是Ⅱ类","前者Ⅱ类、后者Ⅰ类","前者Ⅰ类、后者Ⅱ类"], ans:3,
+    exp:"必杀对照：「要ります（需要）」是Ⅰ类假二类→要らない；「います（有人）」是特殊Ⅱ类→いない！" },
+
+  { id:"v22_5", tag:"电梯辞书&ない", stem:"「<span class='jp' lang='ja'>買（か）います</span>」的「ない形」是什么？", say:"かいます",
+    opts:["買わない","買あない","買いない","買えない"], ans:0,
+    exp:"防滑条①：ます前是孤零零的「い」，下1楼变ない形时「い→わ」，即 買わない。" },
+  { id:"v22_6", tag:"电梯辞书&ない", stem:"「<span class='jp' lang='ja'>あります</span>（有・物）」的「ない形」是什么？", say:"あります",
+    opts:["あらない","ありない","ない","いない"], ans:2,
+    exp:"防滑条②：あります是超级特例，ない形直接就是「ない」（非 あらない）。" },
+  { id:"v22_7", tag:"电梯辞书&ない", stem:"「<span class='jp' lang='ja'>来（き）ます</span>」的辞书形怎么读？", say:"きます",
+    opts:["きくる","くる","こる","きいる"], ans:1,
+    exp:"Ⅲ类三变脸：ます形 きます → 辞书形「くる」 → ない形「こない」。" },
+  { id:"v22_8", tag:"电梯辞书&ない", stem:"「<span class='jp' lang='ja'>待（ま）ちます</span>」坐电梯上 3 楼，辞书形是？", say:"まちます",
+    opts:["待る","待ちる","待う","待つ"], ans:3,
+    exp:"た行 5 层电梯：た(1楼) ← ち(2楼) → つ(3楼)，所以 待ちます → 待つ。" },
+
+  { id:"v22_9", tag:"て/た双胞胎", stem:"「<span class='jp' lang='ja'>飲（の）みます</span>」的「て形」是？", say:"のみます",
+    opts:["飲んで","飲いて","飲って","飲みて"], ans:0,
+    exp:"口诀：み・び・に → んで（鼻音拨音便），所以 飲みます → 飲んで。" },
+  { id:"v22_10", tag:"て/た双胞胎", stem:"「<span class='jp' lang='ja'>行（い）きます</span>」的「た形」是？", say:"いきます",
+    opts:["行いた","行きた","行った","行した"], ans:2,
+    exp:"考场唯一特例：行きます 不走「き→いた」，而是促音便「行って / 行った」！" },
+  { id:"v22_11", tag:"て/た双胞胎", stem:"「<span class='jp' lang='ja'>泳（およ）ぎます</span>」的「て形」是？", say:"およぎます",
+    opts:["泳いて","泳いで","泳んで","泳ぎて"], ans:1,
+    exp:"き变いて、ぎ变いで（带两点变出来也带两点），所以 泳ぎます → 泳いで。" },
+  { id:"v22_12", tag:"て/た双胞胎", stem:"「<span class='jp' lang='ja'>帰（かえ）ります</span>」的「た形」是？", say:"かえります",
+    opts:["帰りた","帰んだ","帰いた","帰った"], ans:3,
+    exp:"帰ります 属于Ⅰ类（不在8词故事内），い・ち・り→って/った，即 帰った。" },
+
+  { id:"v22_13", tag:"L22连体修饰", stem:"「昨天妈妈做的蛋糕」的正确表达是？", say:"きのうははがつくったけーき",
+    opts:["昨日母は作ったケーキ","昨日母が作ったケーキ","昨日母を作るケーキ","昨日母が作ってケーキ"], ans:1,
+    exp:"L22 两条铁律：已发生的动作修饰名词用「た形」，且修饰从句里的主语必须用「が」不能用「は」！"},
+  { id:"v22_14", tag:"L22穿戴5动词", stem:"「戴着眼镜的人」应填：<span class='jp' lang='ja'>眼鏡（めがね）を（　）いる人</span>", say:"めがねをかけているひと",
+    opts:["かぶって","着て","かけて","はいて"], ans:2,
+    exp:"眼镜（架在鼻梁/耳朵上）用「かけます」（Ⅱ类→かけて）。" },
+  { id:"v22_15", tag:"L22连体修饰", stem:"「钱不够的时候」的正确日语是？", say:"おかねがたりないとき",
+    opts:["お金が足りない時","お金を足りるない時","お金は足りてない時","お金が足りません時"], ans:0,
+    exp:"「足ります」是特殊Ⅱ类→ない形「足りない」，直接修饰名词「時」，且主语用「が」。" },
+  { id:"v22_16", tag:"L22穿戴5动词", stem:"「穿着白鞋的人」的「穿（鞋/裤/袜）」用哪个动词？", say:"しろいくつをはいているひと",
+    opts:["着ています","かぶっています","しています","はいています"], ans:3,
+    exp:"下身衣物与鞋袜（裤子、裙子、鞋、袜子）全部用「はきます」（Ⅰ类→はいて）。" }
+];
+
 const OVERVIEW_CARDS = [
+  { tab:"verb22", title:"🔥 动词变形救命&L22", badge:"今天必刷", desc:"5层电梯图 + 2句顺口溜 + 8词故事 + 错题回炉连击机 + L22穿戴与修饰。" },
   { tab:"m1", title:"1. L14–18 前置地图", badge:"5–10m 查漏", desc:"ます形判类 + 8个特殊Ⅱ类 + て/ない/辞书形速查 + 8题回忆。" },
   { tab:"m2", title:"2. L19–20 普通形", badge:"重点精讲①", desc:"た形镜像 + 普通形四态总表 + 白板13句型四口袋 + 10词默写 + 12题。" },
   { tab:"m3", title:"3. L21–23 深讲", badge:"25m预习+主战", desc:"と思います(E2)/と言いました + 连体修饰(が)+穿戴5动词 + とき/と/を + 42词闪卡 + 15题。" },
@@ -1302,7 +1521,7 @@ document.addEventListener("click", e => {
 });
 
 function updateDoneUI(){
-  const trackTabs = ["m1","m2","m3","m4","exam1217","essay1218","kanji1221"];
+  const trackTabs = ["verb22","m1","m2","m3","m4","exam1217","essay1218","kanji1221"];
   let doneCnt = 0;
   trackTabs.forEach(t => {
     const ok = !!st.doneTabs[t];
@@ -1312,7 +1531,7 @@ function updateDoneUI(){
     const db = document.querySelector(`[data-done-btn="${t}"]`);
     if (db) db.textContent = ok ? "✓ 本模块已标记通关（点击取消）" : db.textContent.replace(/^✓ 本模块已标记通关.*/, "标记本模块已通关 ✓");
   });
-  document.getElementById("heroProgressPill").textContent = `综合通关 ${doneCnt}/7 关`;
+  document.getElementById("heroProgressPill").textContent = `综合通关 ${doneCnt}/8 关`;
 }
 
 /* ==================== OVERVIEW & 90m TIMER ==================== */
@@ -1446,7 +1665,7 @@ document.addEventListener("click", e => {
 });
 
 /* ==================== GENERIC QUIZ ENGINE (MCQ + FILL) ==================== */
-const quizFilters = { m2:"all", m3:"all", m4:"all", exam:"all" };
+const quizFilters = { v22:"all", m2:"all", m3:"all", m4:"all", exam:"all" };
 function renderQuizBox(boxId, items, keyPrefix){
   const box = document.getElementById(boxId);
   const fMode = quizFilters[keyPrefix] || "all";
@@ -1529,7 +1748,7 @@ document.addEventListener("click", e => {
     const [boxId, keyPrefix, qid, oiStr] = pk.getAttribute("data-q-pick").split(":");
     st.answers[qid] = Number(oiStr);
     saveState();
-    const map = { m2:M2_QUIZ, m3:M3_QUIZ, m4:M4_QUIZ, exam:EXAM_1217 };
+    const map = { v22:VERB22_QUIZ, m2:M2_QUIZ, m3:M3_QUIZ, m4:M4_QUIZ, exam:EXAM_1217 };
     renderQuizBox(boxId, map[keyPrefix], keyPrefix);
     return;
   }
@@ -1940,6 +2159,7 @@ function countQuizStats(items){
 }
 
 function refreshReport(){
+  const sV22 = countQuizStats(VERB22_QUIZ);
   const sM2 = countQuizStats(M2_QUIZ);
   const sM3 = countQuizStats(M3_QUIZ);
   const sM4 = countQuizStats(M4_QUIZ);
@@ -1953,11 +2173,12 @@ function refreshReport(){
   const kKnown = KANJI_WORDS.filter(w => st.kMastered[w.id]).length;
   const kMiss = KANJI_WORDS.filter(w => st.kMistakes[w.id]).map(w => `${w.k}(${w.r})`);
 
-  const totalWrongCount = sM2.wrongs.length + sM3.wrongs.length + sM4.wrongs.length + sEx.wrongs.length + recallBad.length + kMiss.length;
+  const totalWrongCount = sV22.wrongs.length + sM2.wrongs.length + sM3.wrongs.length + sM4.wrongs.length + sEx.wrongs.length + recallBad.length + kMiss.length;
   document.getElementById("heroWrongPill").textContent = `待清零错题 ${totalWrongCount}`;
   document.getElementById("kMistakeCnt").textContent = kMiss.length;
 
   const doneLabels = [
+    st.doneTabs.verb22 && "动词变形救命&L22",
     st.doneTabs.m1 && "M1(L14-18地图)",
     st.doneTabs.m2 && "M2(L19-20普通形)",
     st.doneTabs.m3 && "M3(L21-23深讲)",
@@ -1971,6 +2192,7 @@ function refreshReport(){
     <div class="mini-box">
       <h4>📘 语法与考卷进度</h4>
       <div>• 主动回忆遮罩：已确认想起 ${recallOk}/${M1_RECALL.length + M2_RECALL.length + ESSAY_SKELETON.length} 项</div>
+      <div>• 🔥 动词救命&amp;L22：${sV22.ok}/${sV22.done}（共${sV22.total}题｜连击最高 ${st.verb22Drill.bestStreak}）</div>
       <div>• M2(L19–20)：${sM2.ok}/${sM2.done}（共${sM2.total}题）</div>
       <div>• M3(L21–23)：${sM3.ok}/${sM3.done}（共${sM3.total}题）</div>
       <div>• M4(L24–25)：${sM4.ok}/${sM4.done}（共${sM4.total}题）</div>
@@ -1985,7 +2207,7 @@ function refreshReport(){
     </div>
   `;
 
-  const allWrongItems = [...sM2.wrongs, ...sM3.wrongs, ...sM4.wrongs, ...sEx.wrongs];
+  const allWrongItems = [...sV22.wrongs, ...sM2.wrongs, ...sM3.wrongs, ...sM4.wrongs, ...sEx.wrongs];
   document.getElementById("allWrongSummary").innerHTML =
     (allWrongItems.length ? `<div><b>题目错题：</b>${allWrongItems.join("、")}</div>` : `<div>题目零错题 🎉</div>`) +
     (recallBad.length ? `<div><b>回忆卡壳：</b>${recallBad.join("、")}</div>` : "") +
@@ -1998,8 +2220,8 @@ function refreshReport(){
   const dd = String(now.getDate()).padStart(2, "0");
   document.getElementById("reportPreview").textContent = [
     `【${mm}/${dd} 《大家的日语 L14–25 全贯通大课件》打卡汇报】`,
-    `已完成模块（${doneLabels.length}/7）：${doneLabels.length ? doneLabels.join("、") : "暂未标记"}`,
-    `刷题战绩：M2 ${sM2.ok}/${sM2.done}｜M3 ${sM3.ok}/${sM3.done}｜M4 ${sM4.ok}/${sM4.done}｜12/17大考 ${sEx.ok}/${sEx.done}｜漢字 ${st.kLastScore}`,
+    `已完成模块（${doneLabels.length}/8）：${doneLabels.length ? doneLabels.join("、") : "暂未标记"}`,
+    `刷题战绩：动词救命 ${sV22.ok}/${sV22.done}(最高连击${st.verb22Drill.bestStreak})｜M2 ${sM2.ok}/${sM2.done}｜M3 ${sM3.ok}/${sM3.done}｜M4 ${sM4.ok}/${sM4.done}｜12/17大考 ${sEx.ok}/${sEx.done}｜漢字 ${st.kLastScore}`,
     `词卡掌握：L19–23(${m3Known}/${M3_VOCAB.length})｜漢字U16–20(${kKnown}/${KANJI_WORDS.length})｜回忆确认 ${recallOk} 项`,
     `错题/标星：${allWrongItems.length ? allWrongItems.join(", ") : "题目零错"}${m3Miss.length ? "｜没想起词:" + m3Miss.join("、") : ""}${kMiss.length ? "｜汉字错:" + kMiss.join("、") : ""}${stars.length ? "｜标星:" + stars.join("、") : ""}`,
     st.notes.trim() ? `备注：${st.notes.trim()}` : ""
@@ -2021,7 +2243,170 @@ document.getElementById("copyReportBtn").addEventListener("click", async () => {
   }
 });
 
+/* ==================== VERB22 INTERACTIVE ENGINE ==================== */
+function renderVerb22Morph(){
+  const chipsEl = document.getElementById("v22Chips");
+  const stageEl = document.getElementById("v22Stage");
+  if (!chipsEl || !stageEl) return;
+  const cur = VERB22_VERBS.find(v => v.id === st.v22VerbId) || VERB22_VERBS[0];
+  chipsEl.innerHTML = VERB22_VERBS.map(v => `
+    <button class="vchip ${v.id === cur.id ? "active" : ""}" data-v22id="${v.id}" type="button"><span class="jp" lang="ja">${v.masu}</span></button>
+  `).join("");
+  stageEl.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <div>
+        <strong class="jp" lang="ja" style="font-size:1.15rem">${cur.masu}</strong>
+        <span style="color:#475569;font-size:.86rem">（${cur.zh}）</span>
+        <span class="badge b-purple">${cur.grp}</span>
+      </div>
+      <button class="btn-tts" type="button" data-say="${cur.masuPlain}、${cur.dictP}、${cur.naiP}、${cur.teP}、${cur.taP}">🔊 连读5态</button>
+    </div>
+    <div style="font-size:.83rem;color:#334155;background:#f8fafc;padding:7px 10px;border-radius:8px;margin-bottom:8px">
+      <b>① 1秒分家理由：</b>${cur.why} ｜ <b>救命口诀：</b>${cur.tip}
+    </div>
+    <div class="morph-grid">
+      <div class="m-cell"><span class="m-tag">② 3楼 辞书形</span><span class="m-word jp" lang="ja">${cur.dict}</span><button class="btn-tts" type="button" data-say="${cur.dictP}">🔊</button></div>
+      <div class="m-cell"><span class="m-tag">② 1楼 ない形</span><span class="m-word jp" lang="ja">${cur.nai}</span><button class="btn-tts" type="button" data-say="${cur.naiP}">🔊</button></div>
+      <div class="m-cell"><span class="m-tag">③ て形</span><span class="m-word jp" lang="ja">${cur.te}</span><button class="btn-tts" type="button" data-say="${cur.teP}">🔊</button></div>
+      <div class="m-cell"><span class="m-tag">③ た形</span><span class="m-word jp" lang="ja">${cur.ta}</span><button class="btn-tts" type="button" data-say="${cur.taP}">🔊</button></div>
+      <div class="m-cell"><span class="m-tag">④ L22 修饰</span><span class="m-word jp" lang="ja" style="font-size:.86rem">${cur.l22Ex}</span><button class="btn-tts" type="button" data-say="${cur.l22Plain}">🔊</button></div>
+    </div>
+    <div style="font-size:.82rem;color:#1e3a8a;margin-top:8px"><b>L22 中文意思：</b>${cur.l22Zh}</div>
+  `;
+}
+document.getElementById("v22Chips")?.addEventListener("click", e => {
+  const b = e.target.closest("[data-v22id]");
+  if (!b) return;
+  st.v22VerbId = Number(b.getAttribute("data-v22id"));
+  saveState();
+  renderVerb22Morph();
+});
+
+let v22DrillMode = "all", v22CurStreak = 0, v22CurQ = null, v22Answered = false;
+function pickRandomDistractors(pool, correctVal, count){
+  const uniq = [...new Set(pool.filter(x => x && x !== correctVal))];
+  for (let i = uniq.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [uniq[i], uniq[j]] = [uniq[j], uniq[i]];
+  }
+  return uniq.slice(0, count);
+}
+function buildDrillQuestion(){
+  const retryList = st.verb22Drill.retryIds || [];
+  let v;
+  if (retryList.length && Math.random() < 0.55){
+    const rid = retryList[Math.floor(Math.random() * retryList.length)];
+    v = VERB22_VERBS.find(x => x.id === rid) || VERB22_VERBS[0];
+  } else {
+    v = VERB22_VERBS[Math.floor(Math.random() * VERB22_VERBS.length)];
+  }
+  let m = v22DrillMode;
+  if (m === "all") m = ["group","elev","teta","l22"][Math.floor(Math.random() * 4)];
+  if (m === "group"){
+    const ansText = v.grp.includes("Ⅱ") ? "Ⅱ类动词" : (v.grp.includes("Ⅲ") ? "Ⅲ类动词" : "Ⅰ类动词");
+    const opts = ["Ⅰ类动词","Ⅱ类动词","Ⅲ类动词","不能判断"];
+    return { vid:v.id, say:v.masuPlain, prompt:`【1秒分家】「${v.masu}（${v.zh}）」属于哪一类？`, opts, ansText, exp:`${v.why}。${v.tip}` };
+  }
+  if (m === "elev"){
+    const askNai = Math.random() < 0.55;
+    const ansText = askNai ? v.nai : v.dict;
+    const ansSay = askNai ? v.naiP : v.dictP;
+    const pool = VERB22_VERBS.map(x => askNai ? x.nai : x.dict);
+    const dist = pickRandomDistractors(pool, ansText, 3);
+    const opts = [ansText, ...dist].sort(() => Math.random() - 0.5);
+    return { vid:v.id, say:v.masuPlain, ansSay, prompt:`【电梯变形】「${v.masu}（${v.zh}）」的「${askNai ? "ない形" : "辞书形"}」是？`, opts, ansText, exp:v.tip };
+  }
+  if (m === "teta"){
+    const askTa = Math.random() < 0.5;
+    const ansText = askTa ? v.ta : v.te;
+    const ansSay = askTa ? v.taP : v.teP;
+    const pool = VERB22_VERBS.map(x => askTa ? x.ta : x.te);
+    const dist = pickRandomDistractors(pool, ansText, 3);
+    const opts = [ansText, ...dist].sort(() => Math.random() - 0.5);
+    return { vid:v.id, say:v.masuPlain, ansSay, prompt:`【て/た双胞胎】「${v.masu}（${v.zh}）」的「${askTa ? "た形" : "て形"}」是？`, opts, ansText, exp:v.tip };
+  }
+  const ansText = v.l22Ex;
+  const dist = pickRandomDistractors(VERB22_VERBS.map(x => x.l22Ex), ansText, 3);
+  const opts = [ansText, ...dist].sort(() => Math.random() - 0.5);
+  return { vid:v.id, say:v.l22Plain, ansSay:v.l22Plain, prompt:`【L22修饰】哪一句表示「${v.l22Zh}」？`, opts, ansText, exp:`${v.l22Ex} ＝ ${v.l22Zh}（${v.tip}）` };
+}
+function updateDrillBadges(){
+  document.getElementById("v22StreakBadge").textContent = `连击 ${v22CurStreak}`;
+  document.getElementById("v22BestBadge").textContent = `最高 ${st.verb22Drill.bestStreak || 0}`;
+  document.getElementById("v22RetryBadge").textContent = `回炉池 ${(st.verb22Drill.retryIds || []).length} 题`;
+}
+function renderNextDrill(){
+  v22CurQ = buildDrillQuestion();
+  v22Answered = false;
+  updateDrillBadges();
+  const stage = document.getElementById("v22DrillStage");
+  if (!stage) return;
+  stage.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px">
+      <div style="font-weight:800;font-size:.96rem">${v22CurQ.prompt}</div>
+      <button class="btn-tts" type="button" data-say="${v22CurQ.say}">🔊 听题</button>
+    </div>
+    <div class="q-opts">
+      ${v22CurQ.opts.map((o, i) => `<button class="q-opt jp" lang="ja" data-dopt="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}
+    </div>
+    <div id="v22DrillFeedback" class="q-exp" style="margin-top:9px"></div>
+    <div style="text-align:right;margin-top:8px">
+      <button class="btn btn-primary" id="v22NextDrillBtn" type="button">下一题 →</button>
+    </div>
+  `;
+}
+document.getElementById("v22DrillModes")?.addEventListener("click", e => {
+  const b = e.target.closest("[data-dmode]");
+  if (!b) return;
+  v22DrillMode = b.getAttribute("data-dmode");
+  document.querySelectorAll("#v22DrillModes .btn").forEach(x => x.classList.toggle("btn-primary", x === b));
+  renderNextDrill();
+});
+document.getElementById("v22DrillStage")?.addEventListener("click", e => {
+  if (e.target.closest("#v22NextDrillBtn")){
+    renderNextDrill();
+    return;
+  }
+  const optBtn = e.target.closest("[data-dopt]");
+  if (!optBtn || v22Answered || !v22CurQ) return;
+  v22Answered = true;
+  const idx = Number(optBtn.getAttribute("data-dopt"));
+  const chosen = v22CurQ.opts[idx];
+  const isOk = chosen === v22CurQ.ansText;
+  document.querySelectorAll("#v22DrillStage [data-dopt]").forEach((btn, i) => {
+    if (v22CurQ.opts[i] === v22CurQ.ansText) btn.classList.add("selected-ok");
+    else if (i === idx && !isOk) btn.classList.add("selected-bad");
+  });
+  const retries = st.verb22Drill.retryIds || [];
+  if (isOk){
+    v22CurStreak++;
+    st.verb22Drill.totalOk = (st.verb22Drill.totalOk || 0) + 1;
+    if (v22CurStreak > (st.verb22Drill.bestStreak || 0)) st.verb22Drill.bestStreak = v22CurStreak;
+    const rIdx = retries.indexOf(v22CurQ.vid);
+    if (rIdx !== -1) retries.splice(rIdx, 1);
+    if (v22CurQ.ansSay) speakJa(v22CurQ.ansSay);
+  } else {
+    v22CurStreak = 0;
+    retries.push(v22CurQ.vid, v22CurQ.vid);
+  }
+  st.verb22Drill.retryIds = retries.slice(0, 20);
+  saveState();
+  updateDrillBadges();
+  const fb = document.getElementById("v22DrillFeedback");
+  fb.classList.add("show");
+  fb.innerHTML = `${isOk ? "<b style='color:#059669'>✓ 反射正确！</b>" : "<b style='color:#dc2626'>✗ 已加倍塞入回炉池（需连对2次清零）！</b>"} ${v22CurQ.exp}`;
+});
+
+document.getElementById("printVerb22Body").innerHTML = VERB22_VERBS.map(v => `
+  <tr><td class="jp" lang="ja"><b>${v.masu}</b></td><td>${v.grp}</td><td class="jp" lang="ja">${v.dict}</td><td class="jp" lang="ja">${v.nai}</td><td class="jp" lang="ja">${v.te}</td><td class="jp" lang="ja">${v.ta}</td><td class="jp" lang="ja">${v.l22Ex}<br><span style="color:#475569">${v.l22Zh}</span></td></tr>
+`).join("");
+
 /* ==================== INIT ==================== */
+renderVerb22Morph();
+renderNextDrill();
+renderQuizBox("verb22QuizBox", VERB22_QUIZ, "v22");
+setupQuizControls("v22FilterBtn", "v22ResetBtn", "verb22QuizBox", VERB22_QUIZ, "v22");
+
 renderM1Morph();
 renderRecallList("m1RecallBox", M1_RECALL);
 renderRecallList("m2RecallBox", M2_RECALL);
@@ -2057,7 +2442,7 @@ refreshReport();
 
 // URL ?tab= / #tab 路由
 (function initRoute(){
-  const valid = new Set(["overview","m1","m2","m3","m4","exam1217","essay1218","kanji1221","report"]);
+  const valid = new Set(["overview","verb22","m1","m2","m3","m4","exam1217","essay1218","kanji1221","report"]);
   const qTab = new URLSearchParams(location.search).get("tab");
   const hTab = (location.hash || "").replace(/^#(?:tab=)?/, "");
   const target = valid.has(qTab) ? qTab : (valid.has(hTab) ? hTab : (valid.has(st.tab) ? st.tab : "overview"));
